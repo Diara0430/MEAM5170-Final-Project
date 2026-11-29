@@ -1,0 +1,4 @@
+seed,case,outcome,shadow_held,active_held,shadow_first_floor_ms,shadow_first_finger_gap_after_300_ms,shadow_first_drift_over25_ms,shadow_drift_mm,active_first_floor_ms,active_first_finger_gap_after_300_ms,active_first_drift_over25_ms,active_drift_mm
+1452,1,gain,0,1,,304.0000000000003,,3.268857435488188,,,,17.833944103773632
+1452,4,loss,1,0,,,,5.476405694455862,,,558.0000000000003,28.04564183548355
+1452,5,loss,1,0,,,,4.531899486663321,,440.0000000000004,404.00000000000034,48.88670667567291

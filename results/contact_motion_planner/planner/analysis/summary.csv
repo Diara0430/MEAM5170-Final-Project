@@ -1,0 +1,3 @@
+profile,launches,accepted,no_solver_calls,no_returned_plan,all_returned_plans_late,ontime_plan_not_applied,planner_ticks,ticks_over_20ms,ticks_with_feasible_candidates,ticks_returned_plan,returned_plan_ticks_late,returned_plan_ticks_ontime,median_wall_ms,p90_wall_ms
+noisy,8,7,0,0,1,0,353,224,240,240,176,64,26.20799996657297,40.78423997852951
+normal,8,8,0,0,0,0,361,242,298,298,230,68,25.76970000518486,42.4203000147827
