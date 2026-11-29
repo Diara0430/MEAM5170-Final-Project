@@ -1,0 +1,5 @@
+profile,comparison,captures,applied_captures,pairs,baseline_held,variant_held,hold_gains,hold_losses,baseline_qualified,variant_qualified,variant_nonzero_action_cases,median_delta_rebound_0_80_m_s,median_delta_rebound_80_200_m_s,median_delta_peak_normal_first100ms_N,median_delta_proximal_peak_speed_rad_s,median_delta_drift_mm,median_delta_peak_accel,median_delta_middle_peak_positive_joint_actuation_Nm,median_delta_ring_peak_positive_joint_actuation_Nm
+noisy,shadow_vs_original,6,0,0,0,0,0,0,0,0,0,,,,,,,,
+noisy,active_vs_shadow,6,0,0,0,0,0,0,0,0,0,,,,,,,,
+normal,shadow_vs_original,6,1,1,0,0,0,0,0,0,0,0.0,-0.06464340272322944,0.0,-0.024564709169226262,-187.6969796008761,-157.67284952958698,0.0,0.0
+normal,active_vs_shadow,6,1,1,0,0,0,0,0,0,1,-0.04057636496256506,-0.03979362028751954,-1.654329067403296,-3.4403230635420368,80.80249593154161,-607.7176059283738,0.0,0.0
