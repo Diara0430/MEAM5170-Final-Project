@@ -1,0 +1,5 @@
+profile,policy,captures,applied_captures,pairs,baseline_held,variant_held,hold_gains,hold_losses,full_window_pairs,median_delta_rebound_80_200_m_s,median_delta_peak_normal_first100ms_N,median_delta_proximal_peak_rad,median_delta_drift_mm,median_delta_peak_accel
+noisy,all_short,6,6,6,6,3,0,3,6,-0.01195447269030775,0.18039589952883262,-0.21500906961576893,-1.067441643162053,0.0
+noisy,index_short,6,6,6,6,6,0,0,6,-0.00016153857527004267,-0.01100695081044023,7.474580547262022e-05,0.19078402176527032,0.0
+normal,all_short,6,6,6,6,4,0,2,6,-0.01281782862450799,0.053824042199835276,-0.2606151459745803,0.7249692481195685,0.0
+normal,index_short,6,6,6,6,6,0,0,6,-0.0001701473820874544,-0.011917189549933482,-6.409263185713776e-05,0.06425405753017766,0.0
