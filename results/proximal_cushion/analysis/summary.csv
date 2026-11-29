@@ -1,0 +1,9 @@
+profile,variant,trials,accepted,held,qualified,applied_peak_force_median_N,applied_rebound_80_200_median_m_s,applied_retreat_200_median_mm,buffer_steps,buffer_over_2ms,buffer_qp_failed
+noisy,combined,6,0,0,0,,,,4652,4562,0
+noisy,cushion,6,0,0,0,,,,4349,4295,0
+noisy,original,6,1,1,0,602.7535364934224,0.38097192955406867,54.78931679416619,0,0,0
+noisy,shorter,6,1,1,1,617.56339361347,0.31814657727561,61.539872531644626,0,0,0
+normal,combined,6,2,0,0,343.74677085954545,0.30274990094557463,44.96697315779235,3732,3166,67
+normal,cushion,6,0,0,0,,,,4728,4039,0
+normal,original,6,0,0,0,,,,0,0,0
+normal,shorter,6,0,0,0,,,,0,0,0
