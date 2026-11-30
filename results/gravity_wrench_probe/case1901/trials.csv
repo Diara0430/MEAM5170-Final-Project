@@ -1,0 +1,9 @@
+seed,case,profile,capture,policy,held,qualified,floor_s,first_contact_s,first_state_max_abs_diff,deadline_misses,probe_frames
+1901,3,noisy,1,original,1,0,,1.1620000000000008,0.0,0,41
+1901,3,noisy,1,shadow,1,0,,1.1620000000000008,0.0,0,41
+1901,3,noisy,1,active,0,0,1.7480000000000013,1.1620000000000008,0.0,0,30
+1901,3,noisy,1,original_repeat,1,0,,1.1620000000000008,0.0,0,41
+1901,3,noisy,2,shadow,1,0,,1.1620000000000008,0.0,0,41
+1901,3,noisy,2,active,0,0,1.7480000000000013,1.1620000000000008,0.0,0,30
+1901,3,noisy,2,original_repeat,1,0,,1.1620000000000008,0.0,0,41
+1901,3,noisy,2,original,1,0,,1.1620000000000008,0.0,0,41
