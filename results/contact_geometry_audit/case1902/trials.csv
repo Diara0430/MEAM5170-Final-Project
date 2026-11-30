@@ -1,0 +1,9 @@
+capture,policy,held,qualified,first_contact_s,first_state_max_abs_diff,deadline_misses,contact_rows
+1,active,0,0,0.9720000000000008,0.0,0,383
+1,original_repeat,0,0,0.9720000000000008,0.0,0,299
+1,original,0,0,0.9720000000000008,0.0,0,299
+1,shadow,0,0,0.9720000000000008,0.0,0,299
+2,original_repeat,0,0,0.9740000000000008,0.0,0,324
+2,original,0,0,0.9740000000000008,0.0,0,324
+2,shadow,0,0,0.9740000000000008,0.0,0,324
+2,active,0,0,0.9740000000000008,0.0,0,385
