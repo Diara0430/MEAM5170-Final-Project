@@ -1,0 +1,2 @@
+first_contact_s,first_floor_s,floor_after_contact,floor_before_contact,end_time_s,observed_after_contact_s,hold_observation_s,max_drift_mm,max_relative_rotation_deg,first_finger_gap_s,longest_finger_gap_ms,total_finger_gap_ms,first_drift_over_limit_s,observation_complete
+0.9760000000000008,,0,0,3.275999999999861,2.29999999999986,1.99999999999986,6.4735989293049085,17.223130524927317,,0.0,0.0,,1
