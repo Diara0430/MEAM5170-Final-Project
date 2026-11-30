@@ -13,6 +13,7 @@ import numpy as np
 
 from controllers.catching_mpc import CatchingMPC
 from controllers.rolling_reuse import ExperimentalRollingReuse
+from controllers.checked_reuse import ExperimentalCheckedReuse
 from experiments.intercept_tracking import initial
 from experiments.observed_long_arc import capture_center, throws
 from experiments.proximal_cushion_study import save
@@ -81,6 +82,7 @@ def main():
     p.add_argument('--cases', nargs='+', type=int, required=True)
     p.add_argument('--profiles', nargs='+', choices=['normal', 'noisy'], default=['normal', 'noisy'])
     p.add_argument('--output-dir', type=Path, required=True)
+    p.add_argument('--checked', action='store_true', help='Use the isolated checked-update prototype')
     args = p.parse_args()
     model = build_scene('box'); center = capture_center(initial(model)); snapshots = []; runs = []
     args.output_dir.mkdir(parents=True, exist_ok=True)
@@ -96,7 +98,8 @@ def main():
     rows = []; candidates = []
     for seed, case, profile, i, snap in snapshots:
         a, af, ar, _ = run(model, snap, CatchingMPC)
-        b, bf, br, experimental = run(model, snap, ExperimentalRollingReuse)
+        cls = ExperimentalCheckedReuse if args.checked else ExperimentalRollingReuse
+        b, bf, br, experimental = run(model, snap, cls)
         identity = dict(seed=seed, case=case, profile=profile, snapshot=i, time_s=snap['now'])
         matched = len(ar) == len(br)
         for j in range(max(len(ar), len(br))):
@@ -123,7 +126,9 @@ def main():
                          reuse_feasible=bf, fresh_matches_captured=int(live), same_selected_plan=int(same),
                          same_target=int(target_same), max_plan_delta=plan_delta,
                          candidate_agreement=int(matched), cache_hits=experimental.workspace.hits,
-                         cache_misses=experimental.workspace.misses))
+                         cache_misses=experimental.workspace.misses,
+                         update_fallbacks=getattr(experimental.workspace, 'fallbacks', 0),
+                         last_fallback=getattr(experimental.workspace, 'last_fallback', None)))
     save(args.output_dir/'runs.csv', runs); save(args.output_dir/'snapshots.csv', rows)
     if candidates: save(args.output_dir/'candidates.csv', candidates)
     print('Snapshots', len(rows), 'captured match', sum(r['fresh_matches_captured'] for r in rows),
