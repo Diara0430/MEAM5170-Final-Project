@@ -15,20 +15,29 @@ from scene_setup.scene import build_scene
 POLICIES=('original','shadow','active','original_repeat')
 
 
-def run_branch(model,seed,case,pos,vel,profile,policy,capture):
+def run_branch(model,seed,case,pos,vel,profile,policy,capture,*,observation_s=.8):
+    if not np.isfinite(observation_s) or not 0. < observation_s <= 2.3:
+        raise ValueError("observation_s must be in (0, 2.3]")
     motion=ContactMotionAudit(model);joints=[];hands=[]
     original=contact_preview.run_case
     class TracePhase(ContactPhaseClosure):
         def __init__(self,*args,**kwargs):
             super().__init__(*args,**kwargs);hands.append(self)
     class TraceDigits(matched_contact_audit.DigitAudit):
+        def __init__(self, model):
+            super().__init__(model);self.hold_rotation_reference=None
         def record(self,m,d,info,observer,tracker):
             super().record(m,d,info,observer,tracker)
             onset=info['first_contact_s']
-            if onset is None or d.time-onset>.80000001:return
+            if onset is None or d.time-onset>observation_s+1e-8:return
             palm=d.body('hand/palm_lower');obj=d.body('projectile')
-            rel=palm.xmat.reshape(3,3).T@(obj.xpos-palm.xpos)
-            row=dict(ms=1000.*(float(d.time)-onset),finger_contact=int(info['finger_contact']),
+            palm_rotation=palm.xmat.reshape(3,3)
+            rel=palm_rotation.T@(obj.xpos-palm.xpos)
+            relative_rotation=palm_rotation.T@obj.xmat.reshape(3,3)
+            if d.time-onset>=.3-1e-9 and self.hold_rotation_reference is None:
+                self.hold_rotation_reference=relative_rotation.copy()
+            angle=None if self.hold_rotation_reference is None else float(np.degrees(np.arccos(np.clip((np.trace(self.hold_rotation_reference.T@relative_rotation)-1.)/2.,-1.,1.))))
+            row=dict(hold_rotation_deg=angle,ms=1000.*(float(d.time)-onset),finger_contact=int(info['finger_contact']),
                      floor=int(info['floor']),drift_mm=float(info['drift_mm']),
                      obj_palm_x_mm=1000.*float(rel[0]),obj_palm_y_mm=1000.*float(rel[1]),
                      obj_palm_z_mm=1000.*float(rel[2]))
@@ -46,7 +55,7 @@ def run_branch(model,seed,case,pos,vel,profile,policy,capture):
         previous=kwargs.get('step_observer')
         def observe(*x):
             if previous is not None:previous(*x)
-            if x[2]-x[3] <= .80000001:motion.observe(*x)
+            if x[2]-x[3] <= observation_s+1e-8:motion.observe(*x)
         kwargs['step_observer']=observe
         return original(*args,**kwargs)
     # 与现有接触、手指、臂控制回调并行观测；不修改控制器反馈。
@@ -133,3 +142,4 @@ def main():
 
 
 if __name__=='__main__':main()
+

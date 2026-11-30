@@ -1,7 +1,9 @@
 """Validate signed distances, clipping and sampled loss event semantics."""
 import unittest
 import mujoco
-from experiments.collision_gap_audit import closest_group
+from experiments.collision_gap_audit import closest_group, GapAudit
+from scene_setup.scene import build_scene
+import numpy as np
 from experiments.analyze_collision_gap import event
 
 
@@ -16,6 +18,17 @@ class CollisionGapTests(unittest.TestCase):
         self.assertEqual(geom,a);self.assertFalse(censored)
         distance,geom,censored=closest_group(model,data,b,[a],.02)
         self.assertAlmostEqual(distance,.02);self.assertIsNone(geom);self.assertTrue(censored)
+
+    def test_observation_duration_and_live_state(self):
+        model=build_scene('box');data=mujoco.MjData(model);mujoco.mj_forward(model,data)
+        audit=GapAudit(model)
+        before=np.concatenate((data.qpos.copy(),data.qvel.copy(),data.ctrl.copy()))
+        audit.observe(model,data,1.,0.,0.,data.qvel.copy(),None)
+        self.assertEqual(len(audit.gaps),0)
+        audit.max_duration_s=2.3
+        audit.observe(model,data,1.,0.,0.,data.qvel.copy(),None)
+        self.assertEqual(audit.gaps[0]['ms'],1000.)
+        np.testing.assert_array_equal(before,np.concatenate((data.qpos,data.qvel,data.ctrl)))
 
     def test_loss_is_sampled_and_floor_censored(self):
         def gap(t,mask):

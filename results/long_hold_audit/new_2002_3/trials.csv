@@ -1,0 +1,5 @@
+seed,case,profile,policy,held,qualified,first_contact_s,first_state_max_abs_diff,deadline_misses,gap_rows,floor_s,finger_gap_after_settle_s,over25_after_settle_s,drift_mm
+2002,5,normal,original_repeat,1,0,1.1200000000000008,0.0,0,0,,,,1.3108913856987412
+2002,5,normal,original,1,0,1.1200000000000008,0.0,0,230,,,,1.3108913856987412
+2002,5,normal,shadow,1,0,1.1200000000000008,0.0,0,230,,,,1.3108913856987412
+2002,5,normal,active,1,0,1.1200000000000008,0.0,0,230,,,,1.3108913857032167
