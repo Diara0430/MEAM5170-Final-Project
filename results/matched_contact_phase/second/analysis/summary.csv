@@ -1,0 +1,5 @@
+policy,eligible_captures,held,qualified,floor,gains,losses,runs_gated,runs_modified,max_delay_ms,median_rebound_delta_m_s,median_proximal_speed_delta_rad_s,median_normal_delta_N,deadline_misses
+original,8,6,4,1,0,0,0,0,0.0,0.0,0.0,0.0,1
+original_repeat,8,6,4,1,0,0,0,0,0.0,0.0,0.0,0.0,0
+shadow,8,6,4,1,0,0,8,0,37.499999999999865,0.0,0.0,0.0,0
+active,8,6,4,1,0,0,8,8,37.499999999999865,-0.00251392954487107,-0.004157425082829569,-0.05570367573177748,0
