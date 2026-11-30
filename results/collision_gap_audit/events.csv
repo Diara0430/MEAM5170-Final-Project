@@ -1,0 +1,13 @@
+seed,case,profile,policy,held,qualified,first_state_max_abs_diff,first_floor_post_step_ms,first_no_load_step_start_ms,next_loaded_step_start_ms,observation_end_step_start_ms,index_distance_mm,index_censored,middle_distance_mm,middle_censored,ring_distance_mm,ring_censored,thumb_distance_mm,thumb_censored,palm_distance_mm,palm_censored
+2002,5,normal,original,0,0,0.0,,,,800.0,,,,,,,,,,
+2002,5,normal,shadow,0,0,0.0,,,,800.0,,,,,,,,,,
+2002,5,normal,active,1,1,0.0,,,,800.0,,,,,,,,,,
+2003,1,noisy,original,0,0,0.0,672.0,150.0,160.0,660.0,11.17959783768259,0,0.5477923142282886,0,3.0624072046542063,0,8.885732910854736,0,3.9136560517604786,0
+2003,1,noisy,shadow,0,0,0.0,672.0,150.0,160.0,660.0,11.17959783768259,0,0.5477923142282886,0,3.0624072046542063,0,8.885732910854736,0,3.9136560517604786,0
+2003,1,noisy,active,0,0,0.0,,,,800.0,,,,,,,,,,
+2003,4,noisy,original,1,0,0.0,,,,800.0,,,,,,,,,,
+2003,4,noisy,shadow,1,0,0.0,,,,800.0,,,,,,,,,,
+2003,4,noisy,active,1,0,0.0,,,,800.0,,,,,,,,,,
+2003,7,noisy,active,1,1,0.0,,,,800.0,,,,,,,,,,
+2003,7,noisy,original,1,1,0.0,,,,800.0,,,,,,,,,,
+2003,7,noisy,shadow,1,1,0.0,,,,800.0,,,,,,,,,,
