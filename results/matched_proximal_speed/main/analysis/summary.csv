@@ -1,0 +1,6 @@
+variant,eligible_captures,held,qualified,floor,gains,losses,median_speed_delta_rad_s,median_angle_delta_rad,median_rebound_delta_m_s,median_peak_force_delta_N,total_deadline_misses
+control,8,5,3,3,0,0,0.0,0.0,0.0,0.0,1
+control_repeat,8,5,3,3,0,0,0.0,0.0,0.0,0.0,0
+angle_85,8,4,2,4,0,1,-1.080372048763305,-0.09490991833535256,-0.0013594718463868782,-0.4835048963584825,1
+duration_150,8,4,2,4,0,1,-0.625173700065349,-0.1729483115112322,-0.00419823985204229,-6.353866069554101,0
+duration_200,8,4,2,4,0,1,-3.351750055629885,-0.4036342135616286,-0.022552763887116967,-6.9225511149764145,0

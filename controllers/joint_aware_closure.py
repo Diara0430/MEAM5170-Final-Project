@@ -103,6 +103,10 @@ class JointAwareClosure:
         tau=np.where(target>self.blend,.010,.040)
         self.blend+=(target-self.blend)*(1.-np.exp(-model.opt.timestep/tau))
 
+    def adjust_shape_reference(self, elapsed):
+        """Experiment hook; the standard controller leaves every reference unchanged."""
+        pass
+
     def command(self,model,data,elapsed):
         c=self.config
         if self.close_start is None:
@@ -118,6 +122,7 @@ class JointAwareClosure:
             displacement,speed,accel=trapezoid(elapsed,self.goals[i]-self.close_start[i],c.middle_speed,c.middle_accel,self.close_speed[i])
             self.shape[joint]=self.close_start[i]+displacement;self.shape_velocity[joint]=speed
             self.shape_acceleration[joint]=accel
+        self.adjust_shape_reference(elapsed)
         target=self.shape.copy()
         self.effective_stiffness=self.kp.copy()
         blend=np.zeros(4)
