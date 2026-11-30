@@ -1,0 +1,5 @@
+seed,case,profile,accepted,snapshots
+1483,0,normal,1,4
+1483,0,noisy,1,4
+1483,1,normal,1,4
+1483,1,noisy,1,4
