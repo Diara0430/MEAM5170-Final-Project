@@ -1,0 +1,17 @@
+seed,case,profile,snapshots,accepted,held
+1501,0,normal,4,1,1
+1501,0,noisy,4,1,1
+1501,1,normal,4,1,1
+1501,1,noisy,4,1,1
+1501,2,normal,4,1,1
+1501,2,noisy,4,1,1
+1501,3,normal,4,1,1
+1501,3,noisy,4,1,1
+1502,0,normal,4,1,0
+1502,0,noisy,4,1,1
+1502,1,normal,4,1,1
+1502,1,noisy,4,1,1
+1502,2,normal,4,1,1
+1502,2,noisy,4,1,0
+1502,3,normal,4,1,1
+1502,3,noisy,4,1,1
