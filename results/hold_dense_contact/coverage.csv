@@ -1,0 +1,13 @@
+seed,shape,case,policy,held,qualified,selection_ms,applied_steps
+1306,rock,6,shadow,0,0,800,0
+1306,rock,6,active,1,1,800,749
+1306,rock,6,shadow_repeat,0,0,800,0
+1305,box,0,shadow,0,0,600,0
+1305,box,0,active,0,0,600,849
+1305,box,0,shadow_repeat,0,0,600,0
+1309,box,7,shadow,0,0,600,0
+1309,box,7,active,0,0,600,849
+1309,box,7,shadow_repeat,0,0,600,0
+1304,box,7,shadow,0,0,,0
+1304,box,7,active,0,0,,0
+1304,box,7,shadow_repeat,0,0,,0

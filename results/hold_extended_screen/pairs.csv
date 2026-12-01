@@ -1,0 +1,13 @@
+seed,shape,case,shadow_held,active_held,shadow_qualified,active_qualified,same_first_contact_time,both_no_contact,repeat_frame_hash_equal,intervention_applied,shadow_gap,active_gap,shadow_floor,active_floor,shadow_drift_over25,active_drift_over25
+1401,box,0,1,1,0,0,1,0,1,1,0,0,0,0,0,0
+1401,box,1,1,1,1,1,1,0,1,0,0,0,0,0,0,0
+1401,box,4,0,0,0,0,1,0,1,0,1,1,1,1,1,1
+1401,rock,0,0,0,0,0,1,0,1,1,1,1,0,0,0,0
+1401,rock,1,1,1,1,1,1,0,1,1,0,0,0,0,0,0
+1401,rock,4,0,0,0,0,1,0,1,1,1,1,0,0,0,0
+1402,box,0,1,1,1,1,1,0,1,1,0,0,0,0,0,0
+1402,box,1,1,1,1,1,1,0,1,1,0,0,0,0,0,0
+1402,box,4,0,0,0,0,1,0,1,1,1,1,0,0,0,0
+1402,rock,0,0,0,0,0,1,0,1,1,0,0,0,0,1,1
+1402,rock,1,0,0,0,0,,1,,0,,,,,,
+1402,rock,4,0,1,0,0,1,0,1,1,1,0,0,0,0,0

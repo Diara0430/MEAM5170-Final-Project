@@ -1,0 +1,4 @@
+policy,accepted,held,qualified,drift_mm,first_contact_s,selection_ms,x_deg,y_deg,duration_s,state_captured,applied_steps
+shadow,1,0,0,5.911597848500145,0.9820000000000008,800,0,-10,0.8,1,0
+active,1,1,1,5.911597848500145,0.9820000000000008,800,0,-10,0.8,1,749
+shadow_repeat,1,0,0,5.911597848500145,0.9820000000000008,800,0,-10,0.8,1,0

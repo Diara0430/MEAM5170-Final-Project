@@ -1,0 +1,13 @@
+policy,phase,steps,peak_accel,peak_joint,peak_pre_step_ms,steps_over4
+shadow,pre_contact,462,3.7759321792504714,6,-410.0,0
+shadow,first_contact_step,1,11.656036770886862,6,0.0,1
+shadow,post_contact_before_selection,200,3.692084981397031,6,14.0,0
+shadow,after_selection,949,0.060392919567307295,6,630.0,0
+active,pre_contact,462,3.7759321792504714,6,-410.0,0
+active,first_contact_step,1,11.656036770886862,6,0.0,1
+active,post_contact_before_selection,200,3.692084981397031,6,14.0,0
+active,after_selection,949,2.278491131105287,4,572.0,0
+shadow_repeat,pre_contact,462,3.7759321792504714,6,-410.0,0
+shadow_repeat,first_contact_step,1,11.656036770886862,6,0.0,1
+shadow_repeat,post_contact_before_selection,200,3.692084981397031,6,14.0,0
+shadow_repeat,after_selection,949,0.060392919567307295,6,630.0,0

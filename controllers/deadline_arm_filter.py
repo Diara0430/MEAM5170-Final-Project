@@ -54,13 +54,28 @@ class DeadlineArmFilter(ContactPreviewFilter):
         high = np.minimum.reduce([np.full(7, c.acceleration), (c.speed-v)/dt,
                                   (self.upper-q-v*dt)/dt**2])
 
+        # Robust mode (``scenarios`` set by RobustContactFilter): the same torque is checked
+        # in several object states and the worst constraint violation counts.
+        views = getattr(self, "scenarios", None) or (data,)
+
+        weights = getattr(self, "scenario_weights", None)
+
         def predicted(candidate):
-            mujoco.mj_copyData(self.probe, model, data)
-            self.probe.ctrl[self.ids] = q+(candidate+self.kd*v)/self.kp
-            mujoco.mj_step(model, self.probe)
-            acceleration = (self.probe.qvel[self.dofs]-v)/dt
-            error = max(0., float(np.max(low-acceleration)), float(np.max(acceleration-high)))
-            return acceleration, error
+            results = []
+            for view in views:
+                mujoco.mj_copyData(self.probe, model, view)
+                self.probe.ctrl[self.ids] = q+(candidate+self.kd*v)/self.kp
+                mujoco.mj_step(model, self.probe)
+                acceleration = (self.probe.qvel[self.dofs]-v)/dt
+                error = max(0., float(np.max(low-acceleration)), float(np.max(acceleration-high)))
+                results.append((acceleration, error))
+            if len(results) == 1:
+                return results[0]
+            if weights is None:                       # worst case
+                return max(results, key=lambda r: r[1])
+            # Expected violation; the correction step follows the weighted mean acceleration.
+            return (sum(w * a for w, (a, _) in zip(weights, results)),
+                    float(sum(w * e for w, (_, e) in zip(weights, results))))
 
         acceleration, error = predicted(torque)
         if error > 1e-4:

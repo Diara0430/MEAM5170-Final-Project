@@ -1,0 +1,5 @@
+seed,case,shape,policy,held,qualified,first_finger_gap_after300_ms,no_finger_steps_after300,first_drift_over25_ms,first_floor_ms,final_ms,final_max_drift_mm
+1305,0,box,shadow,0,0,,0,1944.0,,2300.0,30.309379303409273
+1305,0,box,active,0,0,,0,1252.0,,2300.0,43.16195882442065
+1306,6,rock,shadow,0,0,1056.0,5,,,2300.0,5.911597848500145
+1306,6,rock,active,1,1,,0,,,2300.0,5.911597848500145

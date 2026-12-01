@@ -85,6 +85,7 @@ def run_case(model,p,v,scenario,kind,seed,mode,step_observer=None,solver_schedul
     margin=float("inf")
     overrun=applied=0
     solves=[];trace=[]
+    switches=[]   # (time, intercept point, intercept time, max |joint accel jump|) per applied plan
     dt=model.opt.timestep
     tick=round(mpc.period/dt)
     if frame_observer is not None:
@@ -130,6 +131,11 @@ def run_case(model,p,v,scenario,kind,seed,mode,step_observer=None,solver_schedul
             if not braking and isinstance(reference,AccelerationReference) and t>=reference.intercept_time-1e-10:
                 reference=stop_reference(t);pending=None;braking=True
             if pending is not None and t>=pending.observation_time-1e-10:
+                # Diagnostics only: commanded joint-acceleration jump at the plan switch.
+                old_acc = reference.reference(t)[2] if isinstance(reference, AccelerationReference) else None
+                new_acc = pending.reference(t)[2]
+                switches.append((t, pending.point.copy(), pending.intercept_time,
+                                 None if old_acc is None else float(np.max(np.abs(new_acc-old_acc)))))
                 reference=pending;pending=None;accepted=True;applied+=1
                 last_applied = reference
                 if hasattr(mpc, "on_applied"):
@@ -245,6 +251,7 @@ def run_case(model,p,v,scenario,kind,seed,mode,step_observer=None,solver_schedul
                 applied_reference=last_applied))
         if grounded:break
     physically_held = first_contact is not None and not grounded and continuous and drift <= .025
+    diagnostics_late = late_replanning(switches, first_contact)
     held = accepted and physically_held
     qualified=held and peak_speed<=1. and peak_accel<=4. and margin>=0 and force_fraction<=1.000001
     diagnostics = {}
@@ -263,11 +270,32 @@ def run_case(model,p,v,scenario,kind,seed,mode,step_observer=None,solver_schedul
             predicted_match=None if last_applied is None else last_applied.predicted_match,
             predicted_normal_speed=None if last_applied is None else last_applied.predicted_normal_speed,
             planned_stop_margin_rad=None if last_applied is None else last_applied.stop_margin)
-    return dict(**diagnostics,seed=seed,scenario=scenario,kind=kind,mode=mode,accepted=int(accepted),contacted=int(first_contact is not None),
+    return dict(**diagnostics,**diagnostics_late,seed=seed,scenario=scenario,kind=kind,mode=mode,accepted=int(accepted),contacted=int(first_contact is not None),
         held=int(held),qualified=int(qualified),first_contact_s=first_contact,close_s=close,
         first_normal_relative_speed_m_s=normal_speed,peak_normal_first100ms_N=peak_force,normal_impulse_first100ms_Ns=impulse,
         drift_mm=1000*drift,peak_speed=peak_speed,peak_accel=peak_accel,force_fraction=force_fraction,
         joint_margin_rad=margin,stop_fallbacks=stop_fallbacks,qp_calls=len(solves),qp_overruns=overrun,plans_applied=applied),solves,trace
+
+
+def late_replanning(switches, contact, window=.2):
+    """How much the plan was still changing in the last ``window`` seconds before contact."""
+    empty = dict(late_switches=None, late_target_shift_mm=None, late_time_shift_ms=None,
+                 late_max_accel_jump=None, last_switch_lead_ms=None)
+    if contact is None or not switches:
+        return empty
+    before = [s for s in switches if s[0] < contact]
+    if not before:
+        return empty
+    late = [s for s in before if s[0] >= contact - window]
+    anchor = [s for s in before if s[0] < contact - window]
+    reference = anchor[-1] if anchor else before[0]
+    final = before[-1]
+    jumps = [s[3] for s in late if s[3] is not None]
+    return dict(late_switches=len(late),
+                late_target_shift_mm=1000*float(np.linalg.norm(final[1]-reference[1])),
+                late_time_shift_ms=1000*abs(final[2]-reference[2]),
+                late_max_accel_jump=max(jumps) if jumps else 0.,
+                last_switch_lead_ms=1000*(contact-final[0]))
 
 
 def summarize(rows,solves):

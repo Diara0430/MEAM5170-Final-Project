@@ -11,6 +11,8 @@ from controllers.box_contact_grasp import ContactGrasp
 from controllers.box_grasp import BoxGrasp
 from controllers.box_rotation import BoxExtent, RotationTrack, as_wxyz, from_wxyz
 from controllers.rigid_rotation import SupportExtent, TorqueFreeTrack, body_inertia
+from controllers.palm_balance import PalmBalanceFilter
+from controllers.robust_contact_filter import RobustContactFilter, TightenedContactFilter
 from controllers.catch_approach import CatchApproach
 from controllers.fixed_point_trim import FixedPointTrim
 from controllers.impact_spot import ImpactSpot
@@ -29,7 +31,7 @@ from scene_setup.scene import build_scene
 from controllers import timing
 
 
-METHODS = ("center", "pose", "euler", "support", "extent", "single", "early_lock", "nonlinear", "stop",
+METHODS = ("center", "pose", "euler", "support", "robust", "robust_wide", "robust_mean", "tight30", "tight25", "balance", "balance_shadow", "extent", "single", "early_lock", "nonlinear", "stop",
            "trim", "short", "spot", "inertia", "preview", "rank", "prepare")
 
 
@@ -117,7 +119,7 @@ class ShapeAudit(ContactTrace):
 
 
 def simulate(model, seed, case, p, v, profile, method, *, grasp="original", record_frame=None,
-             shape="box", spins=SPINS):
+             shape="box", spins=SPINS, balance=None):
     so = dict(launch_rotation=box_launch(seed, case, spins))
     if method == "single":
         so["heights"] = (0.,)
@@ -126,7 +128,7 @@ def simulate(model, seed, case, p, v, profile, method, *, grasp="original", reco
     if method in ("rank", "prepare"):
         so["velocity_selection"] = VelocitySelection(prepare_early=method=="prepare")
     selector = {"axis_lever": WristLeverAim, "axis_lever_shadow": partial(WristLeverAim, shadow=True),
-                "extent": BoxExtent, "support": SupportExtent, "trim": FixedPointTrim, "short": ShortImpact,
+                "extent": BoxExtent, "support": SupportExtent, "robust": SupportExtent, "robust_wide": SupportExtent, "robust_mean": SupportExtent, "tight30": SupportExtent, "tight25": SupportExtent, "balance": SupportExtent, "balance_shadow": SupportExtent, "trim": FixedPointTrim, "short": ShortImpact,
                 "spot": ImpactSpot, "inertia": partial(InterceptImpact, method="inertia"),
                 "preview": partial(InterceptImpact, method="preview")}.get(method)
     observer = hand = None
@@ -134,7 +136,7 @@ def simulate(model, seed, case, p, v, profile, method, *, grasp="original", reco
     def sensor(*args, **kwargs):
         nonlocal observer
         observer = BoxObserver(*args, use_pose=method!="center",
-                               inertia=body_inertia(model) if method in ("euler", "support") else None, **kwargs)
+                               inertia=body_inertia(model) if method in ("euler", "support", "robust", "robust_wide", "robust_mean", "tight30", "tight25", "balance", "balance_shadow") else None, **kwargs)
         return observer
 
     if grasp in ("aperture", "aperture_slip"):
@@ -162,6 +164,29 @@ def simulate(model, seed, case, p, v, profile, method, *, grasp="original", reco
             record_frame(*args)
     options = {}
     tracker = None
+    if method in ("robust", "robust_wide", "robust_mean"):
+        shift, tilt = (.010, 6.) if method == "robust_wide" else (.006, 4.)
+        aggregate = "mean" if method == "robust_mean" else "worst"
+
+        def make_tracker(*args, **kwargs):
+            nonlocal tracker
+            tracker = RobustContactFilter(*args, **kwargs, shift_m=shift, tilt_deg=tilt, aggregate=aggregate)
+            return tracker
+        options["tracker_type"] = make_tracker
+    if method in ("tight30", "tight25"):
+        bound = 3. if method == "tight30" else 2.5
+
+        def make_tracker(*args, **kwargs):
+            nonlocal tracker
+            tracker = TightenedContactFilter(*args, **kwargs, tight=bound)
+            return tracker
+        options["tracker_type"] = make_tracker
+    if method in ("balance", "balance_shadow"):
+        def make_tracker(*args, **kwargs):
+            nonlocal tracker
+            tracker = PalmBalanceFilter(*args, **kwargs, shadow=method == "balance_shadow", **(balance or {}))
+            return tracker
+        options["tracker_type"] = make_tracker
     if method == "axis_preload":
         def make_tracker(*args, **kwargs):
             nonlocal tracker

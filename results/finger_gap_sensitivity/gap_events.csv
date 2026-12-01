@@ -1,0 +1,4 @@
+source,seed,case,shape,policy,historical_held,start_ms,end_sample_ms,duration_ms,right_censored,contact_recovers_ms,followup_200ms_complete,max_move_after_recovery_mm,floor_within_200ms
+rock1306,1306,6,rock,shadow,0,1056.0,1062.0,8,0,1064.0,1,0.13570845627207637,0
+rock1306,1306,6,rock,shadow,0,1162.0,1162.0,2,0,1164.0,1,0.016064785895458306,0
+new_2003,2003,1,box,active,0,300.0,584.0,286,1,,0,,
