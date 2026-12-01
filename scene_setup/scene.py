@@ -5,6 +5,7 @@ import time
 
 import mujoco
 import numpy as np
+from scipy.spatial import ConvexHull
 
 
 MODELS = Path(__file__).resolve().parent / "models"
@@ -34,18 +35,56 @@ def build_scene(shape):
                    size=[2, 2, 0.02], rgba=[0.28, 0.33, 0.38, 1])
     obj = world.add_body(name="projectile")
     obj.add_freejoint(name="flight")
-    geom_type, size = {
-        "ball": (mujoco.mjtGeom.mjGEOM_SPHERE, [0.025, 0, 0]),
-        "box": (mujoco.mjtGeom.mjGEOM_BOX, [0.032, 0.021, 0.017]),
-    }[shape]
+    if shape not in SHAPES:
+        raise ValueError(f"Unknown object shape: {shape}")
+    geom_type, size = SHAPES[shape]
+    extra = {}
+    if shape == "rock":
+        arm.add_mesh(name="rock", uservert=rock_vertices().ravel())
+        extra = dict(meshname="rock")
+    # One geom named "projectile": the experiments detect contact by this geom id.
     obj.add_geom(name="projectile", type=geom_type, size=size, mass=0.06,
-                 friction=[0.8, 0.005, 0.0001], rgba=[1, 0.45, 0.05, 1])
-    return arm.compile()
+                 friction=[0.8, 0.005, 0.0001], rgba=[1, 0.45, 0.05, 1], **extra)
+    model = arm.compile()
+    # Observers measure the body origin and treat it as the centre of mass.
+    if np.linalg.norm(model.body("projectile").ipos) > 1e-6:
+        raise AssertionError("Projectile centre of mass must sit at the body origin")
+    return model
+
+
+# Single-geom objects, 60 g each. The last three have three distinct principal inertias,
+# so their free rotation is not a constant-rate spin (Euler's equations).
+SHAPES = {
+    "ball": (mujoco.mjtGeom.mjGEOM_SPHERE, [0.025, 0, 0]),
+    "box": (mujoco.mjtGeom.mjGEOM_BOX, [0.032, 0.021, 0.017]),
+    "cylinder": (mujoco.mjtGeom.mjGEOM_CYLINDER, [0.021, 0.042, 0]),     # bottle-like, 84 mm long
+    "ellipsoid": (mujoco.mjtGeom.mjGEOM_ELLIPSOID, [0.038, 0.026, 0.018]),
+    "rock": (mujoco.mjtGeom.mjGEOM_MESH, [0, 0, 0]),                    # irregular convex mesh
+}
+
+
+def rock_vertices(count=40, seed=7):
+    """Fixed irregular convex polytope (about 70 x 50 x 38 mm). MuJoCo collides with the
+    convex hull of a mesh and recentres it so its centre of mass is the geom origin."""
+    rng = np.random.default_rng(seed)
+    directions = rng.normal(size=(count, 3))
+    directions /= np.linalg.norm(directions, axis=1, keepdims=True)
+    radii = np.array([0.035, 0.025, 0.019]) * rng.uniform(0.8, 1.1, size=(count, 1))
+    # A lopsided bulge moves the centre of mass and tilts the principal axes.
+    bulge = 1 + 0.25 * np.clip(directions @ np.array([0.6, 0.5, 0.6]), 0, None)[:, None]
+    points = directions * radii * bulge
+    # Shift so the solid hull's centroid is the origin (MuJoCo would otherwise offset the geom).
+    hull = ConvexHull(points)
+    inside = points[hull.vertices].mean(axis=0)
+    tetra = points[hull.simplices] - inside
+    volume = np.abs(np.einsum("ij,ij->i", tetra[:, 0], np.cross(tetra[:, 1], tetra[:, 2])))
+    centroid = inside + (volume[:, None] * tetra.sum(axis=1) / 4).sum(axis=0) / volume.sum()
+    return points - centroid
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--object", choices=["ball", "box"], default="ball")
+    parser.add_argument("--object", choices=list(SHAPES), default="ball")
     parser.add_argument("--seed", type=int, default=1)
     parser.add_argument("--gust", action="store_true")
     parser.add_argument("--headless", action="store_true")

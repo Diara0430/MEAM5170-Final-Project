@@ -12,7 +12,7 @@ python scene_setup/scene.py --object box --gust --seed 1  # 场景演示，见 s
 
 ## 测试
 ```sh
-python -m unittest experiments.test_ball_observer experiments.test_disturbance_observer experiments.test_wind_profiles experiments.test_mpc_fallback
+python -m unittest experiments.test_ball_observer experiments.test_disturbance_observer experiments.test_wind_profiles experiments.test_mpc_fallback experiments.test_rigid_rotation
 ```
 `test_disturbance_observer`、`test_wind_profiles` 只依赖 numpy，不需要 MuJoCo。
 
@@ -60,6 +60,13 @@ python experiments/wind_catch.py --output-dir results/wind_reach --profiles stro
 - `infeasible_ticks`、`no_contact` 用来判断失败是否来自可达范围不足。`strong` 风况下这类失败占多数时，再考虑加移动底座。
 - `--fallback-tolerance .08`：没有满足 ±5 mm 终端约束的接点时，让掌心尽量靠近球，而不是继续执行旧计划。`reject_*` 列记录候选被拒绝的原因。
 - 结果与计时问题（OSQP 后端探测、多线程 BLAS）见 [results/wind_catch](results/wind_catch/README.md)。
+
+## 不规则物体接取
+场景支持 `ball`、`box`、`cylinder`、`ellipsoid`、`rock`（`build_scene(shape)`），均为 60 g 单几何体。
+```sh
+python -m experiments.shape_catch --seed 1301 --profile normal --methods center pose euler support --shape rock --spins 2 5 10 --output-dir runs/rock_1301
+```
+`euler` 用已知惯量按欧拉方程（角动量守恒）预测翻滚姿态，`support` 再按预测姿态的支撑距离调整接点。12 个种子的最终结果：不规则物体上 `support` 的完全合规数为 174/288，`pose` 为 159/288（p=0.12，趋势为正但不显著）；长方体上为 57/96 对 53/96。此前“长方体上变差”是计时引起的随机性，已修正。详见 [results/irregular_catch](results/irregular_catch/README.md)。
 
 ## 感知假设
 | 模块 | 使用的信息 | 状态 |

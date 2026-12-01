@@ -60,8 +60,14 @@ class InterceptPlanner:
             self.radius = float(np.linalg.norm(projectile.size))
         elif projectile.type[0] == mujoco.mjtGeom.mjGEOM_SPHERE:
             self.radius = float(projectile.size[0])
+        elif projectile.type[0] in (mujoco.mjtGeom.mjGEOM_CYLINDER, mujoco.mjtGeom.mjGEOM_ELLIPSOID,
+                                    mujoco.mjtGeom.mjGEOM_MESH):
+            # Irregular objects: MuJoCo's bounding-sphere radius about the geom centre.
+            if np.linalg.norm(projectile.pos) > 1e-6:
+                raise ValueError("Projectile geom must be centred on the body")
+            self.radius = float(projectile.rbound[0])
         else:
-            raise ValueError("Expected a spherical or cuboid projectile")
+            raise ValueError("Unsupported projectile geometry")
         self.local_capture=np.array([0.,-.055,-.08])
         # 串联旋转关节链的保守几何上界，先过滤显然过远的目标。
         self.reach_bound=float(np.linalg.norm(self.local_capture))

@@ -10,6 +10,7 @@ from scipy.spatial.transform import Rotation
 from controllers.box_contact_grasp import ContactGrasp
 from controllers.box_grasp import BoxGrasp
 from controllers.box_rotation import BoxExtent, RotationTrack, as_wxyz, from_wxyz
+from controllers.rigid_rotation import SupportExtent, TorqueFreeTrack, body_inertia
 from controllers.catch_approach import CatchApproach
 from controllers.fixed_point_trim import FixedPointTrim
 from controllers.impact_spot import ImpactSpot
@@ -27,7 +28,7 @@ from experiments.rolling_success import StudyTrack
 from scene_setup.scene import build_scene
 
 
-METHODS = ("center", "pose", "extent", "single", "early_lock", "nonlinear", "stop",
+METHODS = ("center", "pose", "euler", "support", "extent", "single", "early_lock", "nonlinear", "stop",
            "trim", "short", "spot", "inertia", "preview", "rank", "prepare")
 
 
@@ -40,18 +41,24 @@ GRASPS = ("original", "aperture", "aperture_slip", *CONTACT_GRASPS, *PRESHAPES,
 
 
 class BoxObserver(StudyTrack):
-    def __init__(self, *args, seed, case, profile, use_pose, **kwargs):
+    def __init__(self, *args, seed, case, profile, use_pose, inertia=None, **kwargs):
         super().__init__(*args, seed=seed, case=case, profile=profile, **kwargs)
         rng = np.random.default_rng(np.random.SeedSequence([seed, case, 110]))
-        self.rotation_track = RotationTrack(rng, self.latency_s, 1. if profile == "normal" else 2.)
+        noise = 1. if profile == "normal" else 2.
+        # Same frames and fit either way; with the inertia, forecasts follow Euler's equations.
+        self.rotation_track = (RotationTrack(rng, self.latency_s, noise) if inertia is None
+                               else TorqueFreeTrack(rng, self.latency_s, noise, inertia))
         self.preview_rotation = self.rotation_track if use_pose else None
 
 
-def box_launch(seed, case):
+SPINS = (0., .8, 2., 3.)
+
+
+def box_launch(seed, case, spins=SPINS):
     rng = np.random.default_rng(np.random.SeedSequence([seed, case, 420]))
     attitude = Rotation.random(random_state=rng)
     axis = rng.normal(size=3)
-    spin = (0., .8, 2., 3.)[(case//2 + seed) % 4]
+    spin = spins[(case//2 + seed) % len(spins)]
     return as_wxyz(attitude), spin*axis/np.linalg.norm(axis)
 
 
@@ -78,7 +85,8 @@ class ShapeAudit(ContactTrace):
             if round(t/model.opt.timestep) % round(.020/model.opt.timestep) == 1:
                 r = observer.rotation_track.at(t)
                 if r is not None and observer.estimate is not None:
-                    self.history.append((t, r, observer.rotation_track.rate.copy(), observer.estimate))
+                    # Store the tracker's own 100 ms forecast (constant-rate or torque-free).
+                    self.history.append((t, r, observer.rotation_track.at(t+.100), observer.estimate))
             return
         actual = from_wxyz(data.joint("flight").qpos[3:])
         if not self.observed_contact:
@@ -87,9 +95,10 @@ class ShapeAudit(ContactTrace):
             if estimated is not None:
                 self.error = np.rad2deg((actual.inv()*estimated).magnitude())
             if self.history:
-                stamp, rot, rate, estimate = min(self.history, key=lambda x: abs(t-x[0]-.100))
+                stamp, rot, ahead, estimate = min(self.history, key=lambda x: abs(t-x[0]-.100))
                 if abs(t-stamp-.100) <= .010001:
-                    predicted_rot = rot * Rotation.from_rotvec(rate*(t-stamp))
+                    # Forecast for stamp + 100 ms; contact is within one camera tick of it.
+                    predicted_rot = ahead
                     self.future_error = np.rad2deg((actual.inv()*predicted_rot).magnitude())
                     self.position_error = 1000*np.linalg.norm(data.joint("flight").qpos[:3]-estimate.at(t)[0])
         if t >= onset+.3-1e-10:
@@ -106,8 +115,9 @@ class ShapeAudit(ContactTrace):
                     forecast_100ms_position_mm=self.position_error, hold_rotation_deg=self.max_rotation)
 
 
-def simulate(model, seed, case, p, v, profile, method, *, grasp="original", record_frame=None):
-    so = dict(launch_rotation=box_launch(seed, case))
+def simulate(model, seed, case, p, v, profile, method, *, grasp="original", record_frame=None,
+             shape="box", spins=SPINS):
+    so = dict(launch_rotation=box_launch(seed, case, spins))
     if method == "single":
         so["heights"] = (0.,)
     if method in ("nonlinear", "stop"):
@@ -115,14 +125,15 @@ def simulate(model, seed, case, p, v, profile, method, *, grasp="original", reco
     if method in ("rank", "prepare"):
         so["velocity_selection"] = VelocitySelection(prepare_early=method=="prepare")
     selector = {"axis_lever": WristLeverAim, "axis_lever_shadow": partial(WristLeverAim, shadow=True),
-                "extent": BoxExtent, "trim": FixedPointTrim, "short": ShortImpact,
+                "extent": BoxExtent, "support": SupportExtent, "trim": FixedPointTrim, "short": ShortImpact,
                 "spot": ImpactSpot, "inertia": partial(InterceptImpact, method="inertia"),
                 "preview": partial(InterceptImpact, method="preview")}.get(method)
     observer = hand = None
 
     def sensor(*args, **kwargs):
         nonlocal observer
-        observer = BoxObserver(*args, use_pose=method!="center", **kwargs)
+        observer = BoxObserver(*args, use_pose=method!="center",
+                               inertia=body_inertia(model) if method in ("euler", "support") else None, **kwargs)
         return observer
 
     if grasp in ("aperture", "aperture_slip"):
@@ -164,7 +175,7 @@ def simulate(model, seed, case, p, v, profile, method, *, grasp="original", reco
     if isinstance(hand, ContactGrasp):
         row.update(hand.diagnostics())
     quat, omega = so["launch_rotation"]
-    return dict(**row, **trace.summary(row), shape="box", method=method, grasp=grasp,
+    return dict(**row, **trace.summary(row), shape=shape, method=method, grasp=grasp,
                 box_width_mm=None if not isinstance(hand, BoxGrasp) or hand.width is None else 1000*hand.width,
                 slip_steps=hand.slip.active_steps if isinstance(hand, BoxGrasp) and hand.slip else 0,
                 spin_rad_s=np.linalg.norm(omega), **{f"launch_q{i}": x for i,x in enumerate(quat)})
@@ -177,16 +188,20 @@ def main():
     parser.add_argument("--methods", nargs="+", choices=METHODS+TRANSFER_METHODS, required=True)
     parser.add_argument("--grasp", choices=GRASPS, default="original")
     parser.add_argument("--output-dir", required=True, type=Path)
+    parser.add_argument("--shape", choices=("box", "cylinder", "ellipsoid", "rock"), default="box")
+    parser.add_argument("--spins", type=float, nargs="+", default=list(SPINS),
+                        help="launch spin magnitudes (rad/s), cycled over the throws")
     args = parser.parse_args()
     if len(set(args.methods)) != len(args.methods):
         parser.error("Specify each method once")
-    model = build_scene("box")
+    model = build_scene(args.shape)
     center = capture_center(initial(model))
     rows = []
     for case, p, v, *_ in throws(center, model.opt.gravity, args.seed):
         shift = (args.seed+case) % len(args.methods)
         for method in args.methods[shift:]+args.methods[:shift]:
-            rows.append(simulate(model, args.seed, case, p, v, args.profile, method, grasp=args.grasp))
+            rows.append(simulate(model, args.seed, case, p, v, args.profile, method, grasp=args.grasp,
+                                 shape=args.shape, spins=tuple(args.spins)))
     columns = dict.fromkeys(k for r in rows for k in r)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     save_csv(args.output_dir/"trials.csv", [{**columns, **r} for r in rows])
