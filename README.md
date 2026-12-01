@@ -4,7 +4,7 @@ MuJoCo 中 xArm7 + LEAP Hand 在带噪声、延迟的观测和飞行阶段风扰
 项目只使用控制与优化方法（滤波、QP/MPC、接触力学），不使用学习。
 
 ## 最终结果
-在没有用过的新种子（4001–4012）上，用运行前固定的配置评估，详见 [results/final](results/final/README.md)。抓稳 / 完全合规，接球每种风况 96 球，正常相机：
+在没有用过的新种子（4001–4012）上，用运行前固定的配置评估，详见 [results/final](results/final/README.md)。报告用图见 [results/figures](results/figures/README.md)，可用 `python -m experiments.make_figures` 从归档 CSV 重新生成。代表性投掷的动画见 [results/videos](results/videos/README.md)。抓稳 / 完全合规，接球每种风况 96 球，正常相机：
 
 | 任务 | 基线 | 最终 |
 |---|---:|---:|

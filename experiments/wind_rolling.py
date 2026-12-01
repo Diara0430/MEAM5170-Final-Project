@@ -44,7 +44,8 @@ OBSERVERS = {"track": (StudyTrack, None), "wind": (WindTrack, WindAwarePlanner)}
 
 
 def run(model, seed, case, start, velocity, duration, profile, hand, camera="normal", observer="track",
-        fallback_tolerance=None, *, hand_factory=None, contact_detection_delay=0., post_contact_object="truth"):
+        fallback_tolerance=None, *, hand_factory=None, contact_detection_delay=0., post_contact_object="truth",
+        record_frame=None):
     wind = wind_for(profile, seed, case, duration)
     push = WindForce(wind)
     sensors = []
@@ -57,7 +58,8 @@ def run(model, seed, case, start, velocity, duration, profile, hand, camera="nor
         return sensors[-1]
 
     row = compare(model, seed, case, start, velocity, camera, CORE, True,
-                  record_frame=lambda m, d, info, *_: push(m, d, info),
+                  record_frame=lambda m, d, info, *rest: (push(m, d, info),
+                                                          record_frame and record_frame(m, d, info, *rest)),
                   trial_options=dict(hand_controller_factory=hand_factory or HANDS[hand],
                                      contact_detection_delay=contact_detection_delay,
                                      post_contact_object=post_contact_object),
