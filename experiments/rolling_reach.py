@@ -15,7 +15,8 @@ from scene_setup.scene import build_scene
 
 
 def compare(model, seed, case, start, velocity, profile, core, recovery, *, selector_factory=None, record_frame=None,
-            tracker_type=DeadlineArmFilter, sensor_type=StudyTrack, rule_name="rolling", trial_options=None):
+            tracker_type=DeadlineArmFilter, sensor_type=StudyTrack, rule_name="rolling", trial_options=None,
+            planner_mixin=None):
     factors = set(core.split("_"))
     observer = planner = None
 
@@ -34,6 +35,8 @@ def compare(model, seed, case, start, velocity, profile, core, recovery, *, sele
     def controller(*args, **kwargs):
         nonlocal planner
         cls = PalmAimRecovery if recovery else TimingMPC
+        if planner_mixin is not None:
+            cls = type(planner_mixin.__name__ + cls.__name__, (planner_mixin, cls), {})
         if selector_factory is not None:
             kwargs["contact_selector"] = selector_factory(model, observer)
         planner = cls(*args, observer=observer, rule=RULES[rule_name], **kwargs,

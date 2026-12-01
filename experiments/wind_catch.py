@@ -35,6 +35,7 @@ from controllers.discrete_arm_filter import DiscreteArmFilter
 from controllers.disturbance_observer import DisturbanceObserver, WindGatedObserver
 from controllers.ball_observer import BallObserver
 from controllers.follow_through import FollowThrough
+from controllers.lead_closure import LeadClosure
 from controllers.sphere_cage import SphereCageClosure
 from experiments.contact_impulse import write_rows
 from experiments.intercept_tracking import initial
@@ -112,8 +113,14 @@ class Recorder:
         return float(np.linalg.norm(predicted - ball))
 
 
+# "original": closure starts at first contact (all archived wind results).
+# "early_close": closure starts DEFAULT_LEAD (115 ms) before the predicted arrival
+# (controllers/lead_closure.py, results/cushion).
+HANDS = {"original": SphereCageClosure, "early_close": LeadClosure}
+
+
 def run_trial(model, center, seed, case, start, velocity, duration, profile, name, kf_min_frames,
-              fallback_tolerance=None):
+              fallback_tolerance=None, hand="original"):
     wind = wind_for(profile, seed, case, duration)
     observer = make_observer(name, model.opt.gravity, seed, case, kf_min_frames)
     recorder = Recorder(observer, wind, center)
@@ -127,7 +134,7 @@ def run_trial(model, center, seed, case, start, velocity, duration, profile, nam
         return mpc
 
     row, calls, _ = run_case(model, start, velocity, case, "wind", seed, "mpc_match",
-        tracker_factory=DiscreteArmFilter, hand_controller_factory=SphereCageClosure,
+        tracker_factory=DiscreteArmFilter, hand_controller_factory=HANDS[hand],
         mpc_acceleration_limit=3., follow_through=FollowThrough(),
         approach=CatchApproach(fraction=.30), observer=observer,
         height_offsets=STRATEGIES["seven_heights"], frame_observer=WindForce(wind, recorder),
@@ -136,7 +143,7 @@ def run_trial(model, center, seed, case, start, velocity, duration, profile, nam
     last = recorder.history[-1][1] if recorder.history else None
     true_wind = wind.at(recorder.history[-1][0]) if recorder.history else None
     row.update(
-        profile=profile, observer=name, case=case, fallback_tolerance_m=fallback_tolerance, home_crossing_s=duration,
+        profile=profile, observer=name, hand=hand, case=case, fallback_tolerance_m=fallback_tolerance, home_crossing_s=duration,
         wind_onset_s=wind.onset, wind_length_s=min(wind.length, 9.),
         wind_ax=wind.acceleration[0], wind_ay=wind.acceleration[1],
         equivalent_wind_m_s=equivalent_wind_speed(wind.acceleration),
@@ -209,6 +216,8 @@ def main():
     parser.add_argument("--fallback-tolerance", type=float, default=None,
                         help="best-effort MPC: when no intercept meets the 5 mm terminal bound, move the "
                              "palm as close as possible within this distance (m); off by default")
+    parser.add_argument("--hand", choices=tuple(HANDS), default="original",
+                        help="finger closure: at first contact (original) or 115 ms before predicted arrival")
     parser.add_argument("--timing", choices=timing.MODES, default="measured",
                         help="fixed: deadlines never missed, so paired results do not depend on CPU load; "
                              "measured CPU time is still reported (median_qp_ms, p95_qp_ms, cpu_over_budget)")
@@ -230,7 +239,7 @@ def main():
                 k = case % len(args.observers)
                 for name in args.observers[k:] + args.observers[:k]:
                     row = run_trial(model, center, seed, case, start, velocity, duration,
-                                    profile, name, args.kf_min_frames, args.fallback_tolerance)
+                                    profile, name, args.kf_min_frames, args.fallback_tolerance, args.hand)
                     rows.append(row)
                     print(seed, case, profile, name, "held", row["held"], "qualified", row["qualified"],
                           "f200 mm", None if row["forecast200_at_touch_mm"] is None

@@ -12,7 +12,7 @@ python scene_setup/scene.py --object box --gust --seed 1  # 场景演示，见 s
 
 ## 测试
 ```sh
-python -m unittest experiments.test_ball_observer experiments.test_disturbance_observer experiments.test_wind_profiles experiments.test_mpc_fallback experiments.test_rigid_rotation experiments.test_timing experiments.test_robust_contact_filter experiments.test_late_replanning experiments.test_palm_balance experiments.test_drop_timing experiments.test_catch_geometry experiments.test_finger_model experiments.test_lead_closure
+python -m unittest experiments.test_ball_observer experiments.test_disturbance_observer experiments.test_wind_profiles experiments.test_mpc_fallback experiments.test_rigid_rotation experiments.test_timing experiments.test_robust_contact_filter experiments.test_late_replanning experiments.test_palm_balance experiments.test_drop_timing experiments.test_catch_geometry experiments.test_finger_model experiments.test_lead_closure experiments.test_wind_track
 ```
 `test_disturbance_observer`、`test_wind_profiles` 只依赖 numpy，不需要 MuJoCo。
 
@@ -63,6 +63,13 @@ python experiments/wind_catch.py --output-dir results/wind_reach --profiles stro
 - `infeasible_ticks`、`no_contact` 用来判断失败是否来自可达范围不足。`strong` 风况下这类失败占多数时，再考虑加移动底座。
 - `--fallback-tolerance .08`：没有满足 ±5 mm 终端约束的接点时，让掌心尽量靠近球，而不是继续执行旧计划。`reject_*` 列记录候选被拒绝的原因。
 - 结果与计时问题（OSQP 后端探测、多线程 BLAS）见 [results/wind_catch](results/wind_catch/README.md)。
+- `--hand early_close` 换用提前闭指，默认 `original`，与归档结果一致。
+
+**换用最佳接球流程（`experiments/wind_rolling.py`）：** `wind_catch` 的旧配置首触加速度中位数约 23 rad/s²，所以完全合规始终为 0。把无风时最好的 `track_reserve_edge` 滚动流程放到同样的抛球和风下（种子 950–961，每种风况 96 球）：无风时完全合规 0 → 72/96，有风时 0 → 31/192，这是有风情况下第一次出现完全合规。但有风时抓稳从 110 降到 75，因为这个流程按纯重力外推，球偏离接点后从手边缘滑落。加上提前闭指，有风抓稳回到 106/192（p<0.001），完全合规为 25（与 31 相比不显著）。
+
+**加入风估计（`controllers/wind_track.py`）：** 在滚动流程的观测上加入与 `gated` 相同的多模型检验。检出常值风后，接触预览、穿越时间和规划器都按 g + a_w 预测。新种子（962–973）确认：有风时完全合规 33 → 56/192（p=0.001），持续风 22 → 44/96，无风结果不变。推荐的接球配置是“滚动 + 风估计 + 接触后闭指”：无风 91 抓稳 / 81 合规，持续风 57 / 44，阵风 33 / 12（每种风况 96 球）。旧流程在所有风况下完全合规都是 0。提前闭指在接球上会让无风抓稳显著下降（91 → 75），所以接球不用它。阵风仍是主要缺口。
+
+**阵风：尽力而为回退。** 阵风把球推偏后，在加速度上限内修正不了剩余偏差，规划器在接触前 0.2–0.4 s 起找不到可行解，手臂执行的是过时的计划。于是把旧风扰实验的软终端回退（容差 0.08 m，未重新调整）接入滚动流程（`controllers/wind_track.best_effort`）。新种子上有风抓稳 90 → 105/192（p=0.044），阵风合规 12 → 20/96（p=0.096；两批合并 22 → 39，p=0.005），无风不变。推荐配置更新为“滚动 + 风估计 + 回退 + 接触后闭指”，新种子结果：无风 90 / 81，持续风 62 / 45，阵风 43 / 20（抓稳 / 合规，每种风况 96 球）。阵风剩余的失败来自可达范围和加速度上限。见 [results/wind_rolling](results/wind_rolling/README.md)。
 
 ## 不规则物体接取
 场景支持 `ball`、`box`、`cylinder`、`ellipsoid`、`rock`（`build_scene(shape)`），均为 60 g 单几何体。
