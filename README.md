@@ -26,7 +26,7 @@ python scene_setup/scene.py --object box --gust --seed 1  # 场景演示，见 s
 
 ## 测试
 ```sh
-python -m unittest experiments.test_ball_observer experiments.test_disturbance_observer experiments.test_wind_profiles experiments.test_mpc_fallback experiments.test_rigid_rotation experiments.test_timing experiments.test_robust_contact_filter experiments.test_late_replanning experiments.test_palm_balance experiments.test_drop_timing experiments.test_catch_geometry experiments.test_finger_model experiments.test_lead_closure experiments.test_wind_track experiments.test_tactile_ablation
+python -m unittest experiments.test_ball_observer experiments.test_disturbance_observer experiments.test_wind_profiles experiments.test_mpc_fallback experiments.test_rigid_rotation experiments.test_timing experiments.test_robust_contact_filter experiments.test_late_replanning experiments.test_palm_balance experiments.test_drop_timing experiments.test_catch_geometry experiments.test_finger_model experiments.test_lead_closure experiments.test_wind_track experiments.test_tactile_ablation experiments.test_scanned
 ```
 `test_disturbance_observer`、`test_wind_profiles` 只依赖 numpy，不需要 MuJoCo。
 
@@ -92,6 +92,9 @@ python -m experiments.shape_catch --seed 1301 --profile normal --methods center 
 ```
 `euler` 用已知惯量按欧拉方程（角动量守恒）预测翻滚姿态，`support` 再按预测姿态的支撑距离调整接点。固定计时下的最终结果（12 个种子，四种物体合计）：`support` 的完全合规数为 244/384，`pose` 为 221/384（p=0.03）。此前“长方体上变差”是计时引起的随机性，已修正。详见 [results/irregular_catch](results/irregular_catch/README.md)。
 
+## 扫描物体泛化测试
+加入 16 个真实扫描物品（Google Scanned Objects，凸包，`scan_<名字>`），预先分成开发组和测试组各 8 个。在可实现配置下，抓稳分别为 268/384 和 272/384。越薄的物体越容易落下；约一半的“落下”其实是物体停在靠掌根的位置、手指够不到。随厚度自适应的手指开口没有效果。把接球点按厚度向手指方向移动，在开发组上显著提高（抓稳 268 → 293，p=0.015），但在测试组上没有变化（272 → 272），原四种物体上反而变差，所以没有采用。按预测接触姿态移动落点，在开发组上也没有效果。诊断表明，物体大多是接住之后在保持阶段向掌根滑动，接触前的调整解决不了这个问题。见 [results/scanned](results/scanned/README.md)。
+
 ## 首触加速度超限
 已接住但不合规的球，失败原因全部是首次接触那一步的关节加速度超过 4 rad/s²（85 % 在第 6 轴）。原因是首触时刻和接触点的估计误差，不是撞击强度。在固定计时下重测团队已有的撞击方法，没有一个比 `pose` 好；新的场景鲁棒滤波反而明显更差（完全合规 147 对 244/384）。依据文献（tube MPC、Wang & Kheddar）在首触附近把加速度上限收紧到 2.5，768 球完全合规 503 对 480（p=0.01，留出组单独 p=0.21），能把略超的情况减半。晚期重规划已排查：最后 200 ms 目标只移动约 1 mm，与超限无关。详见 [results/contact_accel](results/contact_accel/README.md)。
 
@@ -99,7 +102,7 @@ python -m experiments.shape_catch --seed 1301 --profile normal --methods center 
 `support` 的 98 次评分失败中，只有 43 次物体真正落地，且全部是首次接触后约 0.2 s 内从手侧面滑出；其余 55 次到 2.3 s 记录结束时物体仍在手中（多为手指合拢把物体抬进拳心导致漂移超过 25 mm，或手指短暂离开），见 [results/drop_timing](results/drop_timing/README.md)。按测得的掌内位移做反馈来倾斜手掌（球板平衡式，`controllers/palm_balance.py`），在 384 次配对中没有任何参数优于 `support`，提前开始则显著更差，见 [results/palm_balance](results/palm_balance/README.md)。
 针对真正的掉落（侧向滑出），在接触前移动接球点或抬高掌根，在 384 次配对中都没有优于 `support`：向掌心移动或倾斜手掌明显更差，向指根移 15 mm 持平，见 [results/anti_slide](results/anti_slide/README.md)。
 
-**仿真真实度风险：** 保持阶段几十到几百牛的接触力来自物体撞手时嵌入手部网格 5–19 mm（MuJoCo 默认接触时间常数 0.02 s），不是手指电机。给手指加官方 LEAP 仿真的 0.95 N·m 力矩上限，结果不变；但把接触改硬到 0.008 s 或 0.004 s，同一控制器“仍在手中”从 341/384 降到 152 和 82，首触腕部加速度几乎全部超限。现有成功率依赖软接触的缓冲：按部位比较，相当于整只手掌侧包着约 20 mm 压入量（3 m/s 撞击时）的软垫；只软手掌和指尖（原装 LEAP 只有指尖软）基本接不住。真机需要加整手软垫或软手套并用落球实验标定，见 [results/finger_model](results/finger_model/README.md)。
+**仿真真实度风险：** 保持阶段几十到几百牛的接触力来自物体撞手时嵌入手部网格 5–19 mm（MuJoCo 默认接触时间常数 0.02 s），不是手指电机。给手指加官方 LEAP 仿真的 0.95 N·m 力矩上限，结果不变；但把接触改硬到 0.008 s 或 0.004 s，同一控制器“仍在手中”从 341/384 降到 152 和 82，首触腕部加速度几乎全部超限。现有成功率依赖软接触的缓冲：按部位比较，相当于整只手掌侧包着约 20 mm 压入量（3 m/s 撞击时）的软垫；只软手掌和指尖（原装 LEAP 只有指尖软）基本接不住。真机需要加整手软垫或软手套并用落球实验标定，见 [results/finger_model](results/finger_model/README.md)。动画中可见的穿模（5–20 mm）就是这一软接触假设的表现，所有最终结果都在此假设下得到，见 [results/final](results/final/README.md#接触模型假设穿模)。
 
 **提前闭指：** 在预测到达前 130 ms 开始闭指（`controllers/lead_closure.py`），留出组（种子 1331–1342）中默认模型抓稳 276 → 299（p=0.014），较硬接触（0.01 s）下 115 → 262，原装 LEAP（仅指尖软）下 62 → 170，噪声观测下同样显著；完全合规在默认模型上没有显著变化。提前到 160 ms 以上手指会提前合上挡住物体，急剧变差。见 [results/cushion](results/cushion/README.md)。
 

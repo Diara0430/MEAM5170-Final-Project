@@ -168,3 +168,41 @@ class SupportExtent:
     def summary(self):
         return {"extent_plans": self.deliveries,
                 "median_support_shift_mm": 1000 * float(np.median(self.shifts)) if self.shifts else None}
+
+
+class InPalmShift(SupportExtent):
+    """``SupportExtent`` plus a pose-based shift of the landing point along the palm.
+
+    Scanned objects that are lost mostly come to rest near the palm heel (palm -x), out of the
+    fingers' reach, or hit the heel edge with their trailing end (``results/scanned``). With the
+    forecast orientation R at the intercept time, the object's extent towards the heel is
+    h_heel = h(-x_palm). When it exceeds ``reference`` (the 25 mm ball the hand was designed for)
+    the palm is placed so the object centre lands ``gain * (h_heel - reference)`` further towards
+    the fingers, capped at ``limit`` (15 mm: larger fixed shifts were worse on DEV objects).
+    Uses only the forecast pose and the known object model."""
+
+    uses_orientation = True
+
+    def __init__(self, model, observer, *, reference=.025, gain=1., limit=.015, **kwargs):
+        super().__init__(model, observer, **kwargs)
+        if not (reference > 0 and gain > 0 and limit > 0):
+            raise ValueError("Positive shift parameters required")
+        self.reference, self.gain, self.limit = reference, gain, limit
+        self.palm_shifts = []
+
+    def adjust_target(self, point, normal, stamp, orientation=None):
+        point = super().adjust_target(point, normal, stamp)
+        rotation = None if self.track is None else self.track.at(stamp)
+        if rotation is None or orientation is None:
+            return point
+        toward_fingers = np.asarray(orientation, float)[:, 0]
+        heel = self.support(rotation, -toward_fingers)
+        shift = float(np.clip(self.gain * (heel - self.reference), 0., self.limit))
+        self.palm_shifts.append(shift)
+        # Bring the palm's capture point ``shift`` behind the object centre, so the object lands
+        # that far towards the fingers (as a capture offset of +shift along palm x would).
+        return point - shift * toward_fingers
+
+    def summary(self):
+        return dict(super().summary(),
+                    median_palm_shift_mm=1000 * float(np.median(self.palm_shifts)) if self.palm_shifts else None)

@@ -150,7 +150,10 @@ class CatchingMPC:
             if fixed_target is not None:
                 point, incoming = fixed_target
             elif adjust_target is not None:
-                point = adjust_target(point, self.orientation[:, 2], now + flight_time)
+                if getattr(self.contact_selector, "uses_orientation", False):
+                    point = adjust_target(point, self.orientation[:, 2], now + flight_time, orientation=self.orientation)
+                else:
+                    point = adjust_target(point, self.orientation[:, 2], now + flight_time)
             if point[2]<ck.radius+.005 or np.linalg.norm(point)>ck.reach_bound+.002:
                 reject["reach_bound"]+=1;continue
             if incoming@self.orientation[:,2]<.05:

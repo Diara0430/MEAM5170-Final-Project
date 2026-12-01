@@ -9,6 +9,7 @@ from scipy.spatial import ConvexHull
 
 
 MODELS = Path(__file__).resolve().parent / "models"
+SCANNED = Path(__file__).resolve().parent / "scanned_objects"
 ARM_HOME = [0, -0.247, 0, 0.909, 0, 1.15644, 0]
 
 
@@ -42,6 +43,9 @@ def build_scene(shape):
     if shape == "rock":
         arm.add_mesh(name="rock", uservert=rock_vertices().ravel())
         extra = dict(meshname="rock")
+    elif shape.startswith("scan_"):
+        arm.add_mesh(name=shape, uservert=scanned_vertices(shape).ravel())
+        extra = dict(meshname=shape)
     # One geom named "projectile": the experiments detect contact by this geom id.
     obj.add_geom(name="projectile", type=geom_type, size=size, mass=0.06,
                  friction=[0.8, 0.005, 0.0001], rgba=[1, 0.45, 0.05, 1], **extra)
@@ -61,6 +65,17 @@ SHAPES = {
     "ellipsoid": (mujoco.mjtGeom.mjGEOM_ELLIPSOID, [0.038, 0.026, 0.018]),
     "rock": (mujoco.mjtGeom.mjGEOM_MESH, [0, 0, 0]),                    # irregular convex mesh
 }
+# Convex hulls of Google Scanned Objects (CC-BY 4.0), longest side 70 mm, 60 g; see
+# scene_setup/scanned_objects/ATTRIBUTION.md and scene_setup/import_scanned.py.
+SCANNED_SHAPES = tuple(f"scan_{p.stem}" for p in sorted(SCANNED.glob("*.obj")))
+SHAPES.update({name: (mujoco.mjtGeom.mjGEOM_MESH, [0, 0, 0]) for name in SCANNED_SHAPES})
+
+
+def scanned_vertices(shape):
+    """Vertices of a converted scanned object (already centred on the solid hull's centroid)."""
+    path = SCANNED / f"{shape.removeprefix('scan_')}.obj"
+    rows = [line.split()[1:4] for line in path.read_text(encoding="ascii").splitlines() if line.startswith("v ")]
+    return np.array(rows, dtype=float)
 
 
 def rock_vertices(count=40, seed=7):

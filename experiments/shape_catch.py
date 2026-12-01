@@ -124,7 +124,7 @@ class ShapeAudit(ContactTrace):
 
 def simulate(model, seed, case, p, v, profile, method, *, grasp="early_close", record_frame=None,
              shape="box", spins=SPINS, balance=None, hand_factory=None, contact_detection_delay=0.,
-             post_contact_object="truth"):
+             post_contact_object="truth", selector_factory=None):
     so = dict(launch_rotation=box_launch(seed, case, spins))
     if contact_detection_delay:
         so["contact_detection_delay"] = contact_detection_delay
@@ -215,7 +215,7 @@ def simulate(model, seed, case, p, v, profile, method, *, grasp="early_close", r
             return tracker
         options["tracker_type"] = make_tracker
     row = compare(model, seed, case, p, v, profile, "track_reserve", True,
-                  record_frame=record, selector_factory=selector, sensor_type=sensor,
+                  record_frame=record, selector_factory=selector_factory or selector, sensor_type=sensor,
                   rule_name="stable4" if method=="early_lock" else "rolling", trial_options=so, **options)
     if tracker is not None:
         row.update(tracker.summary())
