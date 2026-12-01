@@ -4,6 +4,8 @@ MuJoCo 中 xArm7 + LEAP Hand 在带噪声、延迟的观测和飞行阶段风扰
 项目只使用控制与优化方法（滤波、QP/MPC、接触力学），不使用学习。
 
 ## 最终结果
+整合与调用说明（包括给移动底座的接口）见 [HANDOFF.md](HANDOFF.md)，统一入口为 `python -m experiments.final_catch`。
+
 在没有用过的新种子（4001–4012）上，用运行前固定的配置评估，详见 [results/final](results/final/README.md)。报告用图见 [results/figures](results/figures/README.md)，可用 `python -m experiments.make_figures` 从归档 CSV 重新生成。代表性投掷的动画见 [results/videos](results/videos/README.md)。抓稳 / 完全合规，接球每种风况 96 球，正常相机：
 
 | 任务 | 基线 | 最终 |
@@ -26,7 +28,7 @@ python scene_setup/scene.py --object box --gust --seed 1  # 场景演示，见 s
 
 ## 测试
 ```sh
-python -m unittest experiments.test_ball_observer experiments.test_disturbance_observer experiments.test_wind_profiles experiments.test_mpc_fallback experiments.test_rigid_rotation experiments.test_timing experiments.test_robust_contact_filter experiments.test_late_replanning experiments.test_palm_balance experiments.test_drop_timing experiments.test_catch_geometry experiments.test_finger_model experiments.test_lead_closure experiments.test_wind_track experiments.test_tactile_ablation experiments.test_scanned experiments.test_cradle
+python -m unittest experiments.test_ball_observer experiments.test_disturbance_observer experiments.test_wind_profiles experiments.test_mpc_fallback experiments.test_rigid_rotation experiments.test_timing experiments.test_robust_contact_filter experiments.test_late_replanning experiments.test_palm_balance experiments.test_drop_timing experiments.test_catch_geometry experiments.test_finger_model experiments.test_lead_closure experiments.test_wind_track experiments.test_tactile_ablation experiments.test_scanned experiments.test_cradle experiments.test_base_interface
 ```
 `test_disturbance_observer`、`test_wind_profiles` 只依赖 numpy，不需要 MuJoCo。
 
