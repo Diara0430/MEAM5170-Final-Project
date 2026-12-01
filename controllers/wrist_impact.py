@@ -1,5 +1,5 @@
 """Test one-axis contact uncertainty compensation inside the existing 2 ms deadline."""
-import time
+from controllers.timing import clock
 
 import mujoco
 import numpy as np
@@ -20,7 +20,7 @@ class WristImpactFilter(DeadlineArmFilter):
         model = self.model
         dt = model.opt.timestep
         deadline = self.command_start + .90*dt
-        if time.perf_counter() > self.command_start + .60*dt:
+        if clock() > self.command_start + .60*dt:
             return
         idx = self.ids[self.wrist]
         q, v = data.qpos[self.qadr], data.qvel[self.dofs]
@@ -45,7 +45,7 @@ class WristImpactFilter(DeadlineArmFilter):
         initial = np.array([predict(shift, 0.) for shift in phases])
         wrist = initial[:,self.wrist]
         worst = float(np.max(np.abs(wrist)))
-        if worst <= 3.8 or time.perf_counter() >= deadline:
+        if worst <= 3.8 or clock() >= deadline:
             return
         self.scored_steps += 1
         perturb = min(.08, hi)
@@ -58,7 +58,7 @@ class WristImpactFilter(DeadlineArmFilter):
             return
         delta = float(np.clip(-.5*(max(wrist)+min(wrist))/sensitivity, max(lo,-1.), min(hi,1.)))
         for fraction in (1., .45):
-            if time.perf_counter() >= deadline:
+            if clock() >= deadline:
                 break
             shift_torque = fraction*delta
             checked = np.array([predict(shift, shift_torque) for shift in phases])

@@ -1,5 +1,5 @@
 """Use a delayed ball track only inside the arm filter's pre-contact dynamics model."""
-import time
+from controllers.timing import clock
 
 import mujoco
 import numpy as np
@@ -24,7 +24,7 @@ class ContactPreviewFilter(DiscreteArmFilter):
         super().command(data, plan, t)
 
     def command(self, data, plan, t):
-        start = time.perf_counter()
+        start = clock()
         estimate = self.observer.estimate
         if self.touched or estimate is None:
             return self.apply_filter(data, plan, t)
@@ -52,4 +52,4 @@ class ContactPreviewFilter(DiscreteArmFilter):
             data.ctrl[self.ids] = view.ctrl[self.ids]
         else:
             self.apply_filter(data, plan, t)
-        self.near_times_ms.append(1000*(time.perf_counter()-start))
+        self.near_times_ms.append(1000*(clock()-start))

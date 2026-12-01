@@ -1,6 +1,6 @@
 """Use remaining joint headroom to increase incoming-direction speed at the same endpoint."""
 from dataclasses import replace
-import time
+from controllers.timing import clock
 
 import mujoco
 import numpy as np
@@ -24,7 +24,7 @@ class FixedPointTrim:
             return plan
         self.attempts += 1
         cutoff = deadline-.0006
-        if time.perf_counter() >= cutoff-.0005:
+        if clock() >= cutoff-.0005:
             self.budget += 1
             return plan
         ck, m, d = mpc.checker, self.model, self.probe
@@ -71,11 +71,11 @@ class FixedPointTrim:
             if not mpc.follow_through.fits(end_q,end_v+delta,ck.lower,ck.upper):
                 continue
             if not self._check(alt,mpc,cutoff):
-                if time.perf_counter()>=cutoff:
+                if clock()>=cutoff:
                     self.budget += 1
                     break
                 continue
-            if time.perf_counter()>=cutoff:
+            if clock()>=cutoff:
                 self.budget += 1
                 break
             q_final,v_final,_ = alt.reference(alt.intercept_time)
@@ -106,7 +106,7 @@ class FixedPointTrim:
                 or max(abs(a))>mpc.acceleration_limit+1e-6):
                 return False
         for fraction in np.linspace(0,1,7):
-            if time.perf_counter()>=cutoff:
+            if clock()>=cutoff:
                 return False
             t = plan.observation_time+2*h*fraction
             q,v,a = plan.reference(t)

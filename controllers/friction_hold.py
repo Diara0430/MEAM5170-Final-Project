@@ -5,7 +5,7 @@ normal模式仅对摩擦极限附近的实际滑动响应；wrench模式还抑�
 接触力经过手指雅可比映射成原执行器的力矩修正，不给物体直接施力。
 """
 from dataclasses import dataclass
-import time
+from controllers.timing import clock
 
 import mujoco
 import numpy as np
@@ -100,7 +100,7 @@ class FrictionHoldClosure(JointAwareClosure):
         self.support_time=self.support_time+model.opt.timestep if self.support.holding else 0.
 
     def solve_hold(self,model,data,base_torque):
-        started=time.perf_counter();c=self.hold_config;contacts=self.contact_states
+        started=clock();c=self.hold_config;contacts=self.contact_states
         risk=any(s["eta"]>=c.risk_utilization and s["slip"]>=c.risk_slip_speed for s in contacts)
         info=dict(qp_failed=0,qp_called=0,risk=int(risk),wrench_residual=0.,wall_ms=0.)
         if self.hold_mode=="normal" and not risk:return np.zeros(16),info
@@ -147,7 +147,7 @@ class FrictionHoldClosure(JointAwareClosure):
         else:
             delta=j@solution
             info["wrench_residual"]=float(np.linalg.norm(task@solution-target))
-        info["wall_ms"]=1000.*(time.perf_counter()-started)
+        info["wall_ms"]=1000.*(clock()-started)
         return delta,info
 
     def command(self,model,data,elapsed):

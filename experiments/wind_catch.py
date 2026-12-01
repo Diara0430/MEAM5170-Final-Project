@@ -43,6 +43,7 @@ from experiments.observed_long_arc import STRATEGIES, capture_center, throws
 from experiments.wind_profiles import (DEFAULT_PROFILES, PROFILES, FrozenObserver, WindForce,
                                       equivalent_wind_speed, paired_comparison, wilson, wind_for)
 from scene_setup.scene import build_scene
+from controllers import timing
 
 
 OBSERVERS = ("frozen", "ls", "gated", "kf")
@@ -148,7 +149,9 @@ def run_trial(model, center, seed, case, start, velocity, duration, profile, nam
         wind_model_ticks=getattr(observer, "wind_ticks", getattr(observer, "gust_count", None)),
         infeasible_ticks=sum(r["feasible"] == 0 for r in calls),
         max_feasible=max((r["feasible"] for r in calls), default=0),
-        median_qp_ms=float(np.median([r["wall_ms"] for r in calls])) if calls else None)
+        median_qp_ms=float(np.median([r["cpu_ms"] for r in calls])) if calls else None,
+        p95_qp_ms=float(np.percentile([r["cpu_ms"] for r in calls], 95)) if calls else None,
+        cpu_over_budget=sum(r["cpu_ms"] > 20. for r in calls), timing=timing.mode())
     # Why candidates were rejected (diagnostic only; see CatchingMPC.solve).
     rejections = planners[0].rejections if planners else {}
     row.update({f"reject_{k}": rejections.get(k, 0) for k in REJECTION_REASONS})
@@ -206,8 +209,12 @@ def main():
     parser.add_argument("--fallback-tolerance", type=float, default=None,
                         help="best-effort MPC: when no intercept meets the 5 mm terminal bound, move the "
                              "palm as close as possible within this distance (m); off by default")
+    parser.add_argument("--timing", choices=timing.MODES, default="measured",
+                        help="fixed: deadlines never missed, so paired results do not depend on CPU load; "
+                             "measured CPU time is still reported (median_qp_ms, p95_qp_ms, cpu_over_budget)")
     parser.add_argument("--smoke", action="store_true", help="one seed, two throws, steady wind only")
     args = parser.parse_args()
+    timing.set_mode(args.timing)
     if args.smoke:
         args.seeds, args.cases, args.profiles = [950], [0, 1], ["steady"]
     args.output_dir.mkdir(parents=True, exist_ok=False)

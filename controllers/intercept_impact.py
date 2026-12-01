@@ -1,6 +1,6 @@
 """Compare the two best feasible rolling intercepts using only delivered observations."""
 from dataclasses import dataclass
-import time
+from controllers.timing import clock
 
 import mujoco
 import numpy as np
@@ -88,7 +88,7 @@ class InterceptImpact:
         reference = plan
         peak_a = peak_f = impulse = 0.
         for _ in range(round(.082/dt)):
-            if time.perf_counter() >= deadline:
+            if clock() >= deadline:
                 return None
             t = float(d.time)
             if onset is None and t > stamp+.036:
@@ -132,13 +132,13 @@ class InterceptImpact:
         deadline -= .0006
         predictions = []
         for plan in (first,second):
-            if time.perf_counter() >= deadline:
+            if clock() >= deadline:
                 self.timeouts += 1
                 return first
             mujoco.mj_copyData(self.probe,self.model,data)
             outcome = (self.preview(plan,deadline) if self.method=="preview"
                        else self.inertia(plan,deadline))
-            if time.perf_counter() >= deadline:
+            if clock() >= deadline:
                 self.timeouts += 1
                 return first
             if outcome is None:

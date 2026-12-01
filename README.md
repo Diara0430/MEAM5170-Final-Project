@@ -12,7 +12,7 @@ python scene_setup/scene.py --object box --gust --seed 1  # 场景演示，见 s
 
 ## 测试
 ```sh
-python -m unittest experiments.test_ball_observer experiments.test_disturbance_observer experiments.test_wind_profiles experiments.test_mpc_fallback experiments.test_rigid_rotation
+python -m unittest experiments.test_ball_observer experiments.test_disturbance_observer experiments.test_wind_profiles experiments.test_mpc_fallback experiments.test_rigid_rotation experiments.test_timing
 ```
 `test_disturbance_observer`、`test_wind_profiles` 只依赖 numpy，不需要 MuJoCo。
 
@@ -45,6 +45,9 @@ python -m unittest experiments.test_ball_observer experiments.test_disturbance_o
 
 `kf` 多估一个加速度：无风时方差翻倍，阵风结束后还会继续外推，所以只作对照。只有位置观测时，短阵风在结束前基本测不出来，这部分要靠重规划和接取余量来吸收。
 
+## 计时模式
+控制器的截止时间判断都通过 `controllers/timing.py`。默认 `measured` 按墙钟判断，结果会随机器负载变化；`--timing fixed`（或环境变量 `MEAM_TIMING=fixed`）冻结判断用的时钟，重复运行结果逐位相同，适合做配对比较。两种模式都会另外记录规划器的真实 CPU 时间。`wind_catch.py` 和 `shape_catch.py` 都支持 `--timing`。
+
 ## 风扰动接球实验
 ```sh
 python experiments/wind_catch.py --output-dir results/wind_catch_smoke --smoke     # 1 个种子、2 次抛球、持续风
@@ -66,7 +69,7 @@ python experiments/wind_catch.py --output-dir results/wind_reach --profiles stro
 ```sh
 python -m experiments.shape_catch --seed 1301 --profile normal --methods center pose euler support --shape rock --spins 2 5 10 --output-dir runs/rock_1301
 ```
-`euler` 用已知惯量按欧拉方程（角动量守恒）预测翻滚姿态，`support` 再按预测姿态的支撑距离调整接点。12 个种子的最终结果：不规则物体上 `support` 的完全合规数为 174/288，`pose` 为 159/288（p=0.12，趋势为正但不显著）；长方体上为 57/96 对 53/96。此前“长方体上变差”是计时引起的随机性，已修正。详见 [results/irregular_catch](results/irregular_catch/README.md)。
+`euler` 用已知惯量按欧拉方程（角动量守恒）预测翻滚姿态，`support` 再按预测姿态的支撑距离调整接点。固定计时下的最终结果（12 个种子，四种物体合计）：`support` 的完全合规数为 244/384，`pose` 为 221/384（p=0.03）。此前“长方体上变差”是计时引起的随机性，已修正。详见 [results/irregular_catch](results/irregular_catch/README.md)。
 
 ## 感知假设
 | 模块 | 使用的信息 | 状态 |

@@ -4,7 +4,7 @@
 顺来球方向采用质量-阻尼退让，无回弹弹簧；侧向和掌面朝向反馈保持。
 """
 from dataclasses import dataclass
-import time
+from controllers.timing import clock
 
 import mujoco
 import numpy as np
@@ -81,7 +81,7 @@ class MeasuredContactReference:
         return plan
 
     def update(self,model,data,now):
-        start=time.perf_counter();self.current=self.state_plan(model,data,now,record=True)
-        self.rows[-1]["wall_ms"]=1000.*(time.perf_counter()-start)
+        start=clock();self.current=self.state_plan(model,data,now,record=True)
+        self.rows[-1]["wall_ms"]=1000.*(clock()-start)
 
     def reference(self,t):return self.current.reference(t)

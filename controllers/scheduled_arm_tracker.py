@@ -4,7 +4,7 @@
 预测只读当前状态，冻结尚未知的未来手指命令；不读取真实未来轨迹。
 固定延迟压力测试不等于完整硬件/调度器实时认证。
 """
-import time
+from controllers.timing import clock
 
 import mujoco
 import numpy as np
@@ -28,7 +28,7 @@ class ScheduledArmTracker:
     def forecast_extra(self,data,t):return {}
 
     def command(self,data,plan,t):
-        started=time.perf_counter();m=self.model;dt=m.opt.timestep;step=round(t/dt)
+        started=clock();m=self.model;dt=m.opt.timestep;step=round(t/dt)
         if self.current is None:self.current=data.ctrl[self.ids].copy()
         # 先交付到期的旧指令，计算本轮新命令时不能把它提前作用于真实系统。
         due=[x for x in self.pending if x["due"]<=step]
@@ -62,7 +62,7 @@ class ScheduledArmTracker:
         self.pending.append(item)
         if not self.delay_steps:self.applied=item;self.current=candidate.copy();self.pending.clear()
         data.ctrl[self.ids]=self.current
-        wall=time.perf_counter()-started
+        wall=clock()-started
         age=-1 if self.applied is None else step-self.applied["generated"]
         error_q=error_v=None
         if self.applied is not None and self.applied["predicted_state"] is not None:

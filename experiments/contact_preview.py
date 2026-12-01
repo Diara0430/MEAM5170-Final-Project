@@ -57,7 +57,7 @@ def trial(model, seed, case, p, v, preview, tracker_factory=ContactPreviewFilter
             accel = (data.qvel[tracker.dofs]-previous[tracker.dofs]) / model.opt.timestep
             peak_20 = max(peak_20, float(np.max(np.abs(accel))))
 
-    result, _, _ = run_case(model, p, v, case, "long_arc", seed, "mpc_match",
+    result, solves, _ = run_case(model, p, v, case, "long_arc", seed, "mpc_match",
         tracker_factory=lambda m: tracker, hand_controller_factory=hand_controller_factory,
         mpc_acceleration_limit=3., follow_through=FollowThrough(), approach=approach if approach is not None else CatchApproach(fraction=.30),
         observer=observer, height_offsets=STRATEGIES["seven_heights"] if heights is None else heights,
@@ -73,6 +73,11 @@ def trial(model, seed, case, p, v, preview, tracker_factory=ContactPreviewFilter
                   near_overruns=sum(t>1000*model.opt.timestep for t in times),
                   near_p95_ms=float(np.percentile(times, 95)) if times else None,
                   last_near_step_ms=precursor_ms, onset_poststep_error_mm=capture_error)
+    cpu_ms = [r["cpu_ms"] for r in solves]
+    # Real planner CPU time (reported in both timing modes; decisions use controllers.timing).
+    result.update(median_qp_cpu_ms=float(np.median(cpu_ms)) if cpu_ms else None,
+                  p95_qp_cpu_ms=float(np.percentile(cpu_ms, 95)) if cpu_ms else None,
+                  qp_cpu_over_budget=sum(t > 20. for t in cpu_ms))
     if hasattr(tracker, "deadline_misses"):
         result.update(deadline_misses=tracker.deadline_misses, command_count=tracker.command_count,
                       onset_deadline_missed=tracker.onset_missed)

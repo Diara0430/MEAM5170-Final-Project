@@ -1,7 +1,7 @@
 """Decide whether an applied intercept should keep a fixed world point and time."""
 from collections import deque
 from dataclasses import dataclass
-import time
+from controllers.timing import clock, cpu
 
 import numpy as np
 
@@ -126,7 +126,8 @@ class TimingMPC(CatchingMPC):
         return self.unlock_streak >= 2
 
     def solve(self, data, p, v, now, previous, durations=None):
-        start = time.perf_counter()
+        start = clock()
+        cpu_start = cpu()
         estimate = self.observer.estimate
         self.history.append(estimate)
         self.proposal = None
@@ -149,5 +150,6 @@ class TimingMPC(CatchingMPC):
                     raise AssertionError("Locked target changed")
             else:
                 plan, info = None, dict(feasible_candidates=0)
-        info["wall_s"] = time.perf_counter()-start
+        info["wall_s"] = clock()-start
+        info["cpu_s"] = cpu()-cpu_start
         return plan, info

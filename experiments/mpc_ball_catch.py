@@ -152,7 +152,7 @@ def run_case(model,p,v,scenario,kind,seed,mode,step_observer=None,solver_schedul
                 missed=measured_overrun if solver_schedule is None or extending else solver_schedule[step]
                 overrun+=int(missed)
                 solves.append(dict(seed=seed,scenario=scenario,kind=kind,mode=mode,time_s=t,
-                    wall_ms=1000*info["wall_s"],feasible=info["feasible_candidates"],overrun=int(missed),
+                    wall_ms=1000*info["wall_s"],cpu_ms=1000*info.get("cpu_s",info["wall_s"]),feasible=info["feasible_candidates"],overrun=int(missed),
                     measured_overrun=int(measured_overrun),decision_source="measured_extension" if extending else "measured" if solver_schedule is None else "recorded"))
                 if not missed and plan is not None:
                     pending=plan

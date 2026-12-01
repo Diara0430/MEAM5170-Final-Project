@@ -1,5 +1,5 @@
 """Before first contact, test axial wrist torque against an early and a late arrival."""
-import time
+from controllers.timing import clock
 
 import mujoco
 import numpy as np
@@ -29,7 +29,7 @@ class WristOnsetFilter(DeadlineArmFilter):
         m = self.model
         dt = m.opt.timestep
         deadline = self.command_start + .86*dt
-        if time.perf_counter() >= deadline:
+        if clock() >= deadline:
             return
         p, v = self.observer.estimate.at(t)
         speed = np.linalg.norm(v)
@@ -60,7 +60,7 @@ class WristOnsetFilter(DeadlineArmFilter):
         def predict(delta):
             values = []
             for scene in self.scenes:
-                if time.perf_counter() >= deadline:
+                if clock() >= deadline:
                     return None
                 mujoco.mj_copyData(self.roll, m, scene)
                 self.roll.ctrl[j] = nominal + delta/self.kp[joint]
@@ -98,7 +98,7 @@ class WristOnsetFilter(DeadlineArmFilter):
         if abs(delta) < .001:
             return
         candidate = predict(delta)
-        if candidate is None or time.perf_counter() >= deadline:
+        if candidate is None or clock() >= deadline:
             self.timeouts += 1
             return
         speed_after = velocity + dt*candidate

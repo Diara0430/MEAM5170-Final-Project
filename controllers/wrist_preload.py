@@ -1,5 +1,5 @@
 """Bounded positive wrist acceleration shortly before the measured negative onset shock."""
-import time
+from controllers.timing import clock
 
 import mujoco
 import numpy as np
@@ -33,7 +33,7 @@ class WristPreload(DeadlineArmFilter):
         m = self.model
         dt = m.opt.timestep
         deadline = self.command_start + .88*dt
-        if time.perf_counter() >= deadline:
+        if clock() >= deadline:
             return
         # Contact distance is computed on the DELAYED estimate in this private view.
         if not any(mujoco.mj_geomDistance(m,data,self.projectile,g,.030,None) < .027
@@ -73,12 +73,12 @@ class WristPreload(DeadlineArmFilter):
         delta = min(upper, (target-free[wrist])/response)
         estimated = predict(data, 0.)
         for scale in (1., .5):
-            if time.perf_counter() >= deadline:
+            if clock() >= deadline:
                 self.late += 1
                 return
             move = scale*delta
             free_new, estimated_new = predict(self.free, move), predict(data, move)
-            if time.perf_counter() >= deadline:
+            if clock() >= deadline:
                 self.late += 1
                 return
             if np.any(abs(free_new)>self.config.acceleration):

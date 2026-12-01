@@ -1,5 +1,5 @@
 """Try a small tangential palm offset while waiting for the first centered intercept."""
-import time
+from controllers.timing import clock, cpu
 
 import numpy as np
 
@@ -29,7 +29,8 @@ class PalmAimRecovery(TimingMPC):
             self.center_delivered = True
 
     def solve(self, data, p, v, now, previous, durations=None):
-        started = time.perf_counter()
+        started = clock()
+        cpu_started = cpu()
         aim = np.zeros(3)
         if not self.center_delivered and self.try_offset and durations is not None and len(durations):
             palm = data.body(self.checker.palm)
@@ -63,5 +64,6 @@ class PalmAimRecovery(TimingMPC):
         if plan is not None and spot is not None:
             plan.impact_offset = True
         self.pending_aim = (plan, shifted) if plan is not None else None
-        info["wall_s"] = time.perf_counter()-started
+        info["wall_s"] = clock()-started
+        info["cpu_s"] = cpu()-cpu_started
         return plan, info

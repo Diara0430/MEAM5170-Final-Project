@@ -26,6 +26,7 @@ from experiments.observed_long_arc import capture_center, throws
 from experiments.rolling_reach import compare
 from experiments.rolling_success import StudyTrack
 from scene_setup.scene import build_scene
+from controllers import timing
 
 
 METHODS = ("center", "pose", "euler", "support", "extent", "single", "early_lock", "nonlinear", "stop",
@@ -189,9 +190,12 @@ def main():
     parser.add_argument("--grasp", choices=GRASPS, default="original")
     parser.add_argument("--output-dir", required=True, type=Path)
     parser.add_argument("--shape", choices=("box", "cylinder", "ellipsoid", "rock"), default="box")
+    parser.add_argument("--timing", choices=timing.MODES, default="measured",
+                        help="fixed: no deadline is ever missed, so repeated runs agree")
     parser.add_argument("--spins", type=float, nargs="+", default=list(SPINS),
                         help="launch spin magnitudes (rad/s), cycled over the throws")
     args = parser.parse_args()
+    timing.set_mode(args.timing)
     if len(set(args.methods)) != len(args.methods):
         parser.error("Specify each method once")
     model = build_scene(args.shape)
@@ -202,6 +206,7 @@ def main():
         for method in args.methods[shift:]+args.methods[:shift]:
             rows.append(simulate(model, args.seed, case, p, v, args.profile, method, grasp=args.grasp,
                                  shape=args.shape, spins=tuple(args.spins)))
+            rows[-1]["timing"] = args.timing
     columns = dict.fromkeys(k for r in rows for k in r)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     save_csv(args.output_dir/"trials.csv", [{**columns, **r} for r in rows])

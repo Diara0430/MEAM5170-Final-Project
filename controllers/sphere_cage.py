@@ -5,7 +5,7 @@
 静态探针候选与实际动力学结果分别记录。
 """
 from dataclasses import dataclass
-import time
+from controllers.timing import clock
 
 import mujoco
 import numpy as np
@@ -117,7 +117,7 @@ class SphereCageClosure(JointAwareClosure):
         return depths
 
     def plan(self,model,data):
-        start=time.perf_counter();c=self.cage_config;probe=self.probe
+        start=clock();c=self.cage_config;probe=self.probe
         probe.qpos[:]=data.qpos;probe.qvel[:]=0.;mujoco.mj_forward(model,probe)
         measured=probe.qpos[self.thumb_qadr].copy();base_depth=self.self_depths(model,probe)
         constraints=[];limits=[]
@@ -166,7 +166,7 @@ class SphereCageClosure(JointAwareClosure):
                 score=end_gap+.0005*float(np.linalg.norm(proposed-measured))
                 if best is None or score<best[0]:best=(score,proposed.copy())
                 break
-        wall=time.perf_counter()-start
+        wall=clock()-start
         step=round(data.time/model.opt.timestep);measured_overrun=wall>c.period_s
         if self.plan_schedule is not None and step not in self.plan_schedule:raise ValueError("Missing recorded thumb-planner decision")
         overrun=measured_overrun if self.plan_schedule is None else self.plan_schedule[step]

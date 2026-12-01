@@ -1,5 +1,5 @@
 """Compare arm torque filters under a measured two-millisecond command deadline."""
-import time
+from controllers.timing import clock
 
 import mujoco
 import numpy as np
@@ -21,11 +21,11 @@ class DeadlineArmFilter(ContactPreviewFilter):
         self.input_axes = np.eye(model.nv)[:, self.dofs]
 
     def command(self, data, plan, t):
-        start = time.perf_counter()
+        start = clock()
         self.command_start = start
         last = data.ctrl[self.ids].copy()
         super().command(data, plan, t)
-        self.last_missed = time.perf_counter()-start > self.model.opt.timestep
+        self.last_missed = clock()-start > self.model.opt.timestep
         self.command_count += 1
         if self.last_missed:
             # Withhold the late position-actuator command. The physical simulation
@@ -86,15 +86,15 @@ class DeadlineArmFilter(ContactPreviewFilter):
             # Preserve the best already verified torque while time remains. A change
             # of friction regime can invalidate the inertia-only approximation.
             deadline = self.command_start + .80 * dt
-            if self.last_torque is not None and time.perf_counter() < deadline:
+            if self.last_torque is not None and clock() < deadline:
                 previous = np.clip(self.last_torque, lo, hi)
                 prev_acc, prev_error = predicted(previous)
                 if prev_error < error:
                     torque, acceleration, error = previous, prev_acc, prev_error
-            if error > 1e-4 and time.perf_counter() < deadline:
+            if error > 1e-4 and clock() < deadline:
                 jac = np.zeros((7, 7))
                 for joint in range(7):
-                    if time.perf_counter() >= deadline:
+                    if clock() >= deadline:
                         break
                     delta = min(c.difference_torque, hi[joint]-torque[joint])
                     if delta < 1e-6:
@@ -104,7 +104,7 @@ class DeadlineArmFilter(ContactPreviewFilter):
                         shifted[joint] += delta
                         jac[:, joint] = (predicted(shifted)[0] - acceleration) / delta
                 else:
-                    if time.perf_counter() < deadline:
+                    if clock() < deadline:
                         target = np.clip(np.clip(acceleration, -3., 3.), low, high) - acceleration
                         correction = np.linalg.lstsq(jac, target, rcond=1e-4)[0]
                         candidate = np.clip(torque+correction, lo, hi)

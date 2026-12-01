@@ -1,5 +1,5 @@
 """Locate first contact geometrically before spending the rollout budget on impact."""
-import time
+from controllers.timing import clock
 
 import mujoco
 import numpy as np
@@ -40,7 +40,7 @@ class ShortImpact(InterceptImpact):
         m, d = self.model, self.probe
         dt, stamp = m.opt.timestep, plan.intercept_time
         for k in range(-12,19,2):
-            if time.perf_counter() >= deadline:
+            if clock() >= deadline:
                 return None
             when = stamp + k*dt
             self._state(plan,when)
@@ -64,7 +64,7 @@ class ShortImpact(InterceptImpact):
         peak_a = peak_f = impulse = 0.
         wrench = np.empty(6)
         for _ in range(round(.036/dt)):
-            if time.perf_counter() >= deadline:
+            if clock() >= deadline:
                 return None
             t = float(d.time)
             d.ctrl[tr.ids] = np.clip(target+(t-start)*v,limits[:,0],limits[:,1])

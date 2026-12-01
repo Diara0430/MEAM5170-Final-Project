@@ -1,6 +1,6 @@
 """A shared, observation-derived target for paired terminal-speed experiments."""
 from dataclasses import dataclass, field
-import time
+from controllers.timing import clock
 
 import mujoco
 import numpy as np
@@ -56,7 +56,7 @@ class CalibrationMPC(CatchingMPC):
         ahead_p = p + reserve*v + .5*reserve**2*self.model.opt.gravity
         ahead_v = v + reserve*self.model.opt.gravity
         remaining = [t-reserve for t in durations if t-reserve >= .10]
-        start = time.perf_counter()
+        start = clock()
         nominal, _ = super().solve(data, ahead_p, ahead_v, release, previous, durations=remaining)
         if nominal is None:
             self.next_attempt = now + reserve
@@ -85,7 +85,7 @@ class CalibrationMPC(CatchingMPC):
                         speed_request=(f.projection, speed))
             if plan is not None:
                 f.levels.append(float(speed))
-        f.preparation_ms = 1000*(time.perf_counter()-start)
+        f.preparation_ms = 1000*(clock()-start)
         if f.preparation_ms > reserve*1000:
             f.reason = "calibration_deadline"
         else:

@@ -5,7 +5,7 @@ K=0 避免恢复弹簧主动把手掌弹回；缓冲结束后保持已经达到�
 七变量 QP 把掌部任务转换成有关节和模型力矩约束的加速度参考。
 参考约束不等于碰撞中的实际状态约束，实验另行记录实际超限。
 """
-import time
+from controllers.timing import clock
 
 import mujoco
 import numpy as np
@@ -61,7 +61,7 @@ class ContactAdmittance:
         return force
 
     def update(self,model,data,now):
-        started=time.perf_counter();dt=model.opt.timestep
+        started=clock();dt=model.opt.timestep
         elapsed=now-self.last
         # 先把上一步参考积分到当前时刻，避免参考位置提前一个物理步。
         self.q+=self.v*elapsed+.5*self.a*elapsed**2
@@ -143,7 +143,7 @@ class ContactAdmittance:
             target_retreat_mm=1000.*self.s,target_speed_m_s=self.sv,qp_failed=int(solution is None),
             reference_speed=float(max(abs(self.v))),reference_accel=float(max(abs(self.a))),
             reference_margin=float(min(np.r_[self.q-self.lower,self.upper-self.q])),
-            wall_ms=1000.*(time.perf_counter()-started)))
+            wall_ms=1000.*(clock()-started)))
 
     def reference(self,t):
         tail=max(0.,t-self.last)

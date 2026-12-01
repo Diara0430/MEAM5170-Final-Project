@@ -4,7 +4,7 @@
 每个候选优化14个变量，状态使用双积分模型；实际机器人由逆动力学反馈跟踪。
 """
 from dataclasses import dataclass
-import time
+from controllers.timing import clock, cpu
 from collections import Counter
 
 import mujoco
@@ -108,7 +108,7 @@ class CatchingMPC:
         return solver
 
     def solve(self,data,p,v,now,previous,durations=None, *, fixed_target=None, speed_request=None, _relaxed=False):
-        start=time.perf_counter()
+        start=clock();cpu_start=cpu()
         terminal_tolerance=self.fallback_tolerance if _relaxed else .005
         m=self.model
         ck=self.checker
@@ -282,7 +282,7 @@ class CatchingMPC:
             if best is not None:
                 best.fallback=True
                 self.rejections["fallback_used"]+=1
-        return best,dict(wall_s=time.perf_counter()-start,feasible_candidates=solved,
+        return best,dict(wall_s=clock()-start,cpu_s=cpu()-cpu_start,feasible_candidates=solved,
                          fallback=int(best is not None and best.fallback))
 
 

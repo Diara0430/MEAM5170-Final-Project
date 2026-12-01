@@ -5,7 +5,7 @@
 这是已知仿真模型下的控制实验，不是未知接触/实机的安全保证。
 """
 from dataclasses import dataclass
-import time
+from controllers.timing import clock
 
 import mujoco
 import numpy as np
@@ -45,7 +45,7 @@ class DiscreteArmFilter(ArmReferenceTracker):
         self.a_rows=np.array(a_rows);self.a_cols=np.array(a_cols)
 
     def command(self,data,plan,t):
-        started=time.perf_counter();m=self.model;c=self.config;dt=m.opt.timestep
+        started=clock();m=self.model;c=self.config;dt=m.opt.timestep
         # 第一步：保留原跟踪器作为名义命令，历史默认路径不变。
         super().command(data,plan,t)
         q=data.qpos[self.qadr].copy();v=data.qvel[self.dofs].copy()
@@ -116,7 +116,7 @@ class DiscreteArmFilter(ArmReferenceTracker):
         _,torque,acc=best
         self.last_torque=torque.copy()
         data.ctrl[self.ids]=q+(torque+self.kd*v)/self.kp
-        wall=time.perf_counter()-started
+        wall=clock()-started
         self.rows.append(dict(time_s=t,nominal_peak_accel=float(max(abs(nominal_acc))),
             predicted_peak_accel=float(max(abs(acc))),predicted_violation=violation(acc),
             torque_correction_Nm=float(max(abs(torque-nominal))),max_slack=max_slack,
