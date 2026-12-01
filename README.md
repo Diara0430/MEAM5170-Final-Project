@@ -26,7 +26,7 @@ python scene_setup/scene.py --object box --gust --seed 1  # 场景演示，见 s
 
 ## 测试
 ```sh
-python -m unittest experiments.test_ball_observer experiments.test_disturbance_observer experiments.test_wind_profiles experiments.test_mpc_fallback experiments.test_rigid_rotation experiments.test_timing experiments.test_robust_contact_filter experiments.test_late_replanning experiments.test_palm_balance experiments.test_drop_timing experiments.test_catch_geometry experiments.test_finger_model experiments.test_lead_closure experiments.test_wind_track experiments.test_tactile_ablation experiments.test_scanned
+python -m unittest experiments.test_ball_observer experiments.test_disturbance_observer experiments.test_wind_profiles experiments.test_mpc_fallback experiments.test_rigid_rotation experiments.test_timing experiments.test_robust_contact_filter experiments.test_late_replanning experiments.test_palm_balance experiments.test_drop_timing experiments.test_catch_geometry experiments.test_finger_model experiments.test_lead_closure experiments.test_wind_track experiments.test_tactile_ablation experiments.test_scanned experiments.test_cradle
 ```
 `test_disturbance_observer`、`test_wind_profiles` 只依赖 numpy，不需要 MuJoCo。
 
@@ -93,7 +93,7 @@ python -m experiments.shape_catch --seed 1301 --profile normal --methods center 
 `euler` 用已知惯量按欧拉方程（角动量守恒）预测翻滚姿态，`support` 再按预测姿态的支撑距离调整接点。固定计时下的最终结果（12 个种子，四种物体合计）：`support` 的完全合规数为 244/384，`pose` 为 221/384（p=0.03）。此前“长方体上变差”是计时引起的随机性，已修正。详见 [results/irregular_catch](results/irregular_catch/README.md)。
 
 ## 扫描物体泛化测试
-加入 16 个真实扫描物品（Google Scanned Objects，凸包，`scan_<名字>`），预先分成开发组和测试组各 8 个。在可实现配置下，抓稳分别为 268/384 和 272/384。越薄的物体越容易落下；约一半的“落下”其实是物体停在靠掌根的位置、手指够不到。随厚度自适应的手指开口没有效果。把接球点按厚度向手指方向移动，在开发组上显著提高（抓稳 268 → 293，p=0.015），但在测试组上没有变化（272 → 272），原四种物体上反而变差，所以没有采用。按预测接触姿态移动落点，在开发组上也没有效果。诊断表明，物体大多是接住之后在保持阶段向掌根滑动，接触前的调整解决不了这个问题。见 [results/scanned](results/scanned/README.md)。
+加入 16 个真实扫描物品（Google Scanned Objects，凸包，`scan_<名字>`），预先分成开发组和测试组各 8 个。在可实现配置下，抓稳分别为 268/384 和 272/384。越薄的物体越容易落下；约一半的“落下”其实是物体停在靠掌根的位置、手指够不到。随厚度自适应的手指开口没有效果。把接球点按厚度向手指方向移动，在开发组上显著提高（抓稳 268 → 293，p=0.015），但在测试组上没有变化（272 → 272），原四种物体上反而变差，所以没有采用。按预测接触姿态移动落点，在开发组上也没有效果。诊断表明，物体大多是接住之后在保持阶段向掌根滑动，接触前的调整解决不了这个问题。接住后手腕后倾加手臂前推（`controllers/cradle.py`，6 种变体）也没有改善：接触后马上动作会使滑动加倍，推迟到手指合拢后再动作则与基线相同。见 [results/scanned](results/scanned/README.md)。
 
 ## 首触加速度超限
 已接住但不合规的球，失败原因全部是首次接触那一步的关节加速度超过 4 rad/s²（85 % 在第 6 轴）。原因是首触时刻和接触点的估计误差，不是撞击强度。在固定计时下重测团队已有的撞击方法，没有一个比 `pose` 好；新的场景鲁棒滤波反而明显更差（完全合规 147 对 244/384）。依据文献（tube MPC、Wang & Kheddar）在首触附近把加速度上限收紧到 2.5，768 球完全合规 503 对 480（p=0.01，留出组单独 p=0.21），能把略超的情况减半。晚期重规划已排查：最后 200 ms 目标只移动约 1 mm，与超限无关。详见 [results/contact_accel](results/contact_accel/README.md)。

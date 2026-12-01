@@ -35,6 +35,7 @@ from controllers import timing
 from controllers.aperture_closure import ApertureClosure, object_thickness
 from controllers.blind_hand import blind
 from controllers.catch_geometry import catch_geometry
+from controllers.cradle import CradleFollowThrough
 from controllers.rigid_rotation import InPalmShift
 from controllers.hand import LeapHand
 from controllers.lead_closure import LeadClosure
@@ -70,6 +71,15 @@ CONFIGS = {
                  selector=partial(InPalmShift, gain=1.)),
     "pose_half": dict(hand=partial(blind(LeadClosure)), delay=.020, after="predictive",
                       selector=partial(InPalmShift, gain=.5)),
+    # Post-catch cradle (controllers/cradle.py): wrist tilts back (finger end down) and the palm
+    # pushes forward (towards the heel side) while the arm stops; DEV only.
+    "cradle": dict(hand=partial(blind(LeadClosure)), delay=.020, after="predictive", cradle=dict(tilt=.15, push=.03)),
+    "cradle_tilt": dict(hand=partial(blind(LeadClosure)), delay=.020, after="predictive", cradle=dict(tilt=.15, push=0.)),
+    "cradle_push": dict(hand=partial(blind(LeadClosure)), delay=.020, after="predictive", cradle=dict(tilt=0., push=.03)),
+    "cradle_big": dict(hand=partial(blind(LeadClosure)), delay=.020, after="predictive", cradle=dict(tilt=.30, push=.05)),
+    "cradle_reverse": dict(hand=partial(blind(LeadClosure)), delay=.020, after="predictive", cradle=dict(tilt=-.15, push=-.03)),
+    "cradle_late": dict(hand=partial(blind(LeadClosure)), delay=.020, after="predictive",
+                        cradle=dict(tilt=.15, push=.03, delay=.30, acceleration=1.5)),
 }
 ORIGINAL = ("box", "cylinder", "ellipsoid", "rock")   # regression check, not used for design
 GROUPS = ("index", "middle", "ring", "thumb", "palm")
@@ -182,7 +192,8 @@ def run(model, seed, case, p, v, shape, config):
         row = shape_catch.simulate(model, seed, case, p, v, "normal", "support", shape=shape, spins=(2., 5., 10.),
                                    hand_factory=spec["hand"], grasp="early_close",
                                    contact_detection_delay=spec["delay"], post_contact_object=spec["after"],
-                                   record_frame=record, selector_factory=spec.get("selector"))
+                                   record_frame=record, selector_factory=spec.get("selector"),
+                                   follow_through=None if "cradle" not in spec else CradleFollowThrough(model=model, **spec["cradle"]))
     split = "dev" if shape in DEV else "test" if shape in TEST else "original"
     return dict(shape=shape, split=split, config=config,
                 **{k: row.get(k) for k in KEEP}, floor_ms=floor_ms[0], **diag.summary(), **shape_features(model))
