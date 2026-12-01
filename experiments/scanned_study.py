@@ -35,7 +35,9 @@ from controllers import timing
 from controllers.aperture_closure import ApertureClosure, object_thickness
 from controllers.blind_hand import blind
 from controllers.catch_geometry import catch_geometry
+from controllers.catch_approach import CatchApproach
 from controllers.cradle import CradleFollowThrough
+from controllers.follow_through import FollowThrough
 from controllers.rigid_rotation import InPalmShift
 from controllers.hand import LeapHand
 from controllers.lead_closure import LeadClosure
@@ -80,6 +82,16 @@ CONFIGS = {
     "cradle_reverse": dict(hand=partial(blind(LeadClosure)), delay=.020, after="predictive", cradle=dict(tilt=-.15, push=-.03)),
     "cradle_late": dict(hand=partial(blind(LeadClosure)), delay=.020, after="predictive",
                         cradle=dict(tilt=.15, push=.03, delay=.30, acceleration=1.5)),
+    # From the catching literature (results/scanned): the impact impulse scales with the hand-object
+    # relative velocity (IMA-Catcher, arXiv:2506.20801, Eq. 4), so match more of the object's
+    # velocity at contact; and cushion longer after contact (IMA-Catcher post-catch deceleration
+    # over ~0.1 m / 0.15-0.2 s; AthenaZero soft along the impact direction). DEV only.
+    "vm45": dict(hand=partial(blind(LeadClosure)), delay=.020, after="predictive", approach=.45),
+    "vm60": dict(hand=partial(blind(LeadClosure)), delay=.020, after="predictive", approach=.60),
+    "cushion": dict(hand=partial(blind(LeadClosure)), delay=.020, after="predictive",
+                    stop=dict(acceleration_limit=2., minimum_time=.35)),
+    "vm45_cushion": dict(hand=partial(blind(LeadClosure)), delay=.020, after="predictive", approach=.45,
+                         stop=dict(acceleration_limit=2., minimum_time=.35)),
 }
 ORIGINAL = ("box", "cylinder", "ellipsoid", "rock")   # regression check, not used for design
 GROUPS = ("index", "middle", "ring", "thumb", "palm")
@@ -170,7 +182,7 @@ def shape_features(model):
 
 
 KEEP = ("seed", "scenario", "accepted", "contacted", "held", "qualified", "first_contact_s", "drift_mm",
-        "peak_speed", "peak_accel", "joint_margin_rad", "force_fraction", "spin_rad_s", "median_palm_shift_mm",
+        "peak_speed", "peak_accel", "joint_margin_rad", "force_fraction", "spin_rad_s", "measured_fraction", "contact_ball_speed", "median_palm_shift_mm",
         "median_support_shift_mm")
 
 
@@ -193,7 +205,9 @@ def run(model, seed, case, p, v, shape, config):
                                    hand_factory=spec["hand"], grasp="early_close",
                                    contact_detection_delay=spec["delay"], post_contact_object=spec["after"],
                                    record_frame=record, selector_factory=spec.get("selector"),
-                                   follow_through=None if "cradle" not in spec else CradleFollowThrough(model=model, **spec["cradle"]))
+                                   follow_through=(CradleFollowThrough(model=model, **spec["cradle"]) if "cradle" in spec
+                                                   else FollowThrough(**spec["stop"]) if "stop" in spec else None),
+                                   approach=CatchApproach(fraction=spec["approach"]) if "approach" in spec else None)
     split = "dev" if shape in DEV else "test" if shape in TEST else "original"
     return dict(shape=shape, split=split, config=config,
                 **{k: row.get(k) for k in KEEP}, floor_ms=floor_ms[0], **diag.summary(), **shape_features(model))
