@@ -19,11 +19,30 @@ def main():
     parser.add_argument("inputs", nargs="+", type=Path)
     parser.add_argument("--baseline", default="support")
     parser.add_argument("--metrics", nargs="+", default=["held", "qualified"])
+    parser.add_argument("--pairs", nargs="+", metavar="BASE:METHOD",
+                        help="only print compact paired lines for these comparisons")
     args = parser.parse_args()
     rows = [r for path in args.inputs for r in csv.DictReader(path.open())]
     by = defaultdict(dict)
     for r in rows:
         by[(r["shape"], r["seed"], r["scenario"])][r["method"]] = r
+    if args.pairs:
+        for pair in args.pairs:
+            a, b = pair.split(":")
+            keys = [k for k in by if a in by[k] and b in by[k]]
+            parts = []
+            for metric in args.metrics:
+                gain = sum(int(by[k][b][metric]) > int(by[k][a][metric]) for k in keys)
+                loss = sum(int(by[k][a][metric]) > int(by[k][b][metric]) for k in keys)
+                parts.append(f"{metric} {sum(int(by[k][a][metric]) for k in keys)}->"
+                             f"{sum(int(by[k][b][metric]) for k in keys)} ({gain}/{loss}, p={mcnemar(gain, loss):.3f})")
+            over = [sum(float(by[k][m]["peak_accel"]) > 4 for k in keys) for m in (a, b)]
+            line = f"{b:22s} n={len(keys)} " + " | ".join(parts) + f" | accel>4 {over[0]}->{over[1]}"
+            if "floor_ms" in rows[0]:
+                floor = [sum(by[k][m]["floor_ms"] != "" for k in keys) for m in (a, b)]
+                line += f" floor {floor[0]}->{floor[1]}"
+            print(line)
+        return
     methods = sorted({r["method"] for r in rows} - {args.baseline})
     shapes = sorted({r["shape"] for r in rows})
     print(f"{'method':10s} {'metric':9s} " + " ".join(f"{s:>10s}" for s in shapes) + "      total  gain/loss      p")

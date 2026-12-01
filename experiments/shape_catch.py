@@ -16,6 +16,7 @@ from controllers.robust_contact_filter import RobustContactFilter, TightenedCont
 from controllers.catch_approach import CatchApproach
 from controllers.fixed_point_trim import FixedPointTrim
 from controllers.impact_spot import ImpactSpot
+from controllers.lead_closure import LeadClosure
 from controllers.intercept_impact import InterceptImpact
 from controllers.short_impact import ShortImpact
 from controllers.wrist_onset import WristLeverAim
@@ -39,7 +40,10 @@ TRANSFER_METHODS = ("axis_lever", "axis_lever_shadow", "axis_preload")
 CONTACT_GRASPS = ("tactile", "lead", "lead_tactile", "recapture")
 PRESHAPES = {"middle_ring_open": (-.12, "original"), "middle_ring_curled": (.12, "original"),
              "middle_ring_open_tactile": (-.12, "tactile"), "middle_ring_curled_tactile": (.12, "tactile")}
-GRASPS = ("original", "aperture", "aperture_slip", *CONTACT_GRASPS, *PRESHAPES,
+# "early_close" (default): fingers start closing 115 ms before the predicted arrival
+# (controllers/lead_closure.py, results/cushion). "original": closure starts at first contact,
+# as in every result archived before results/cushion.
+GRASPS = ("early_close", "original", "aperture", "aperture_slip", *CONTACT_GRASPS, *PRESHAPES,
           *(name+"_shadow" for name in (*CONTACT_GRASPS,*PRESHAPES)))
 
 
@@ -118,8 +122,8 @@ class ShapeAudit(ContactTrace):
                     forecast_100ms_position_mm=self.position_error, hold_rotation_deg=self.max_rotation)
 
 
-def simulate(model, seed, case, p, v, profile, method, *, grasp="original", record_frame=None,
-             shape="box", spins=SPINS, balance=None):
+def simulate(model, seed, case, p, v, profile, method, *, grasp="early_close", record_frame=None,
+             shape="box", spins=SPINS, balance=None, hand_factory=None):
     so = dict(launch_rotation=box_launch(seed, case, spins))
     if method == "single":
         so["heights"] = (0.,)
@@ -153,8 +157,20 @@ def simulate(model, seed, case, p, v, profile, method, *, grasp="original", reco
             hand = ContactGrasp(model, actuators, policy, shadow=grasp.endswith("_shadow"), middle_ring_delta=offset)
             return hand
         so["hand_controller_factory"] = make_hand
+    elif grasp == "early_close":
+        if hand_factory is None:
+            hand_factory = LeadClosure
     elif grasp != "original":
         raise ValueError("Unknown cuboid grasp")
+    if hand_factory is not None:
+        if grasp not in ("original", "early_close"):
+            raise ValueError("hand_factory replaces the original or early_close grasp only")
+
+        def make_custom(model, actuators):
+            nonlocal hand
+            hand = hand_factory(model, actuators)
+            return hand
+        so["hand_controller_factory"] = make_custom
 
     trace = ShapeAudit(model)
 
@@ -198,7 +214,7 @@ def simulate(model, seed, case, p, v, profile, method, *, grasp="original", reco
                   rule_name="stable4" if method=="early_lock" else "rolling", trial_options=so, **options)
     if tracker is not None:
         row.update(tracker.summary())
-    if isinstance(hand, ContactGrasp):
+    if isinstance(hand, ContactGrasp) or (hand_factory is not None and hasattr(hand, "diagnostics")):
         row.update(hand.diagnostics())
     quat, omega = so["launch_rotation"]
     return dict(**row, **trace.summary(row), shape=shape, method=method, grasp=grasp,
@@ -212,7 +228,7 @@ def main():
     parser.add_argument("--seed", required=True, type=int)
     parser.add_argument("--profile", choices=("normal","noisy","corrected"), required=True)
     parser.add_argument("--methods", nargs="+", choices=METHODS+TRANSFER_METHODS, required=True)
-    parser.add_argument("--grasp", choices=GRASPS, default="original")
+    parser.add_argument("--grasp", choices=GRASPS, default="early_close")
     parser.add_argument("--output-dir", required=True, type=Path)
     parser.add_argument("--shape", choices=("box", "cylinder", "ellipsoid", "rock"), default="box")
     parser.add_argument("--timing", choices=timing.MODES, default="measured",
