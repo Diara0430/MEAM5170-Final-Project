@@ -10,6 +10,7 @@ import time
 import mujoco
 import numpy as np
 import osqp
+from controllers.qp import new_solver
 from scipy import sparse
 
 from controllers.joint_aware_closure import JointAwareClosure
@@ -145,7 +146,7 @@ class SphereCageClosure(JointAwareClosure):
             a=np.vstack([np.eye(4)]+([np.array(constraints)] if constraints else []))
             lo=np.r_[low,limits];hi=np.r_[high,np.full(len(limits),np.inf)]
             if np.any(lo>hi):continue
-            solver=osqp.OSQP();solver.setup(P=sparse.csc_matrix(2.*matrix),q=2.*linear,A=sparse.csc_matrix(a),l=lo,u=hi,
+            solver=new_solver();solver.setup(P=sparse.csc_matrix(2.*matrix),q=2.*linear,A=sparse.csc_matrix(a),l=lo,u=hi,
                 verbose=False,polishing=False,eps_abs=1e-7,eps_rel=1e-7,max_iter=1500)
             result=solver.solve(raise_error=False)
             if result.info.status_val!=1:continue

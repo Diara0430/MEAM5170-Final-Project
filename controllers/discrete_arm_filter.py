@@ -10,6 +10,7 @@ import time
 import mujoco
 import numpy as np
 import osqp
+from controllers.qp import new_solver
 from scipy import sparse
 
 from controllers.arm_reference_tracker import ArmReferenceTracker
@@ -97,7 +98,7 @@ class DiscreteArmFilter(ArmReferenceTracker):
             if self.solver is None:
                 matrix=sparse.diags(np.r_[np.ones(7),np.full(7,c.slack_penalty)],format="csc")
                 constraint=sparse.csc_matrix((a_values,(self.a_rows,self.a_cols)),shape=(28,14))
-                self.solver=osqp.OSQP();self.solver.setup(P=matrix,q=np.r_[-nominal,np.zeros(7)],A=constraint,l=lower,u=upper,
+                self.solver=new_solver();self.solver.setup(P=matrix,q=np.r_[-nominal,np.zeros(7)],A=constraint,l=lower,u=upper,
                     verbose=False,polishing=False,eps_abs=1e-7,eps_rel=1e-7,max_iter=4000)
             else:self.solver.update(q=np.r_[-nominal,np.zeros(7)],Ax=a_values,l=lower,u=upper)
             self.solver.warm_start(x=np.r_[torque,np.zeros(7)],y=np.zeros(28))

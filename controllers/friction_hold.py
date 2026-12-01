@@ -10,6 +10,7 @@ import time
 import mujoco
 import numpy as np
 import osqp
+from controllers.qp import new_solver
 from scipy import sparse
 
 from controllers.joint_aware_closure import JointAwareClosure
@@ -136,7 +137,7 @@ class FrictionHoldClosure(JointAwareClosure):
                     line[3*k]=-c.friction_margin*s["mu"][axis-1]/np.sqrt(2.)
                     constraints.append(line[None,:]);lower.append(np.array([-np.inf]));upper.append(np.array([-line@measured]))
         a=np.vstack(constraints);lo=np.concatenate(lower);hi=np.concatenate(upper)
-        solver=osqp.OSQP()
+        solver=new_solver()
         solver.setup(P=sparse.csc_matrix(2.*matrix),q=2.*linear,A=sparse.csc_matrix(a),l=lo,u=hi,
                      verbose=False,polishing=False,eps_abs=1e-6,eps_rel=1e-6,max_iter=1500)
         result=solver.solve(raise_error=False)

@@ -5,6 +5,7 @@ It does not establish numerical equivalence or enable reuse in the live planner.
 """
 import numpy as np
 import osqp
+from controllers.qp import new_solver
 from scipy import sparse
 from controllers.rolling_reuse import ExperimentalRollingReuse, RollingWorkspace
 
@@ -55,7 +56,7 @@ class CheckedWorkspace(RollingWorkspace):
                 self.clear()
         # If setup itself fails, keep no old solver to accidentally reuse.
         self.clear()
-        solver = osqp.OSQP()
+        solver = new_solver()
         solver.setup(P=P, q=q, A=A, l=l, u=u, **options)
         self.solver = solver; self.key = key; self.misses += 1
         return solver

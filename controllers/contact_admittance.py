@@ -10,6 +10,7 @@ import time
 import mujoco
 import numpy as np
 import osqp
+from controllers.qp import new_solver
 from scipy import sparse
 
 
@@ -124,7 +125,7 @@ class ContactAdmittance:
             a_values=constraint[self.a_rows,self.a_cols]
             lo=np.r_[low,self.limits[:,0]-bias];hi=np.r_[high,self.limits[:,1]-bias]
             if self.solver is None:
-                self.solver=osqp.OSQP()
+                self.solver=new_solver()
                 self.solver.setup(P=sparse.csc_matrix((p_values,(self.p_rows,self.p_cols)),shape=(7,7)),q=2.*linear,
                     A=sparse.csc_matrix((a_values,(self.a_rows,self.a_cols)),shape=(14,7)),l=lo,u=hi,
                     verbose=False,polishing=False,eps_abs=1e-7,eps_rel=1e-7,max_iter=1500)

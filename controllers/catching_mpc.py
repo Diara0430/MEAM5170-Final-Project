@@ -5,10 +5,12 @@
 """
 from dataclasses import dataclass
 import time
+from collections import Counter
 
 import mujoco
 import numpy as np
 import osqp
+from controllers.qp import new_solver
 from scipy import sparse
 
 from controllers.intercept_planner import InterceptPlanner
@@ -29,6 +31,8 @@ class AccelerationReference:
     predicted_match: float | None = None
     predicted_normal_speed: float | None = None
     stop_margin: float | None = None
+    # True when no exact intercept was feasible and this plan only minimises the miss distance.
+    fallback: bool = False
 
     def reference(self,t):
         duration=self.intercept_time-self.observation_time
@@ -53,16 +57,26 @@ class AccelerationReference:
 
 class CatchingMPC:
     period=.020
+    # 球的预测加速度。None 时用模型重力（原行为）；扰动估计器可在每次求解前设为 g + a_w。
+    ball_acceleration=None
 
     def __init__(self,model,data,velocity_match=.2,acceleration_limit=4.,follow_through=None,approach=None,velocity_selection=None, *,
-                 planning_speed_limit=1., orientation_tolerance=.03, contact_selector=None):
+                 planning_speed_limit=1., orientation_tolerance=.03, contact_selector=None,
+                 fallback_tolerance=None):
         if not np.isfinite(velocity_match) or not 0<=velocity_match<=1:
             raise ValueError("Velocity matching fraction must be in [0,1]")
         if not np.isfinite(acceleration_limit) or acceleration_limit<=0:
             raise ValueError("Positive finite planning acceleration limit required")
         if not (0 < planning_speed_limit <= 1 and 0 < orientation_tolerance <= .15):
             raise ValueError("Invalid planning speed limit or orientation tolerance")
+        if fallback_tolerance is not None and not (np.isfinite(fallback_tolerance) and fallback_tolerance > .005):
+            raise ValueError("Fallback tolerance must exceed the 5 mm terminal tolerance")
         self.contact_selector = contact_selector
+        # Best-effort mode (off by default): when every candidate fails the +-5 mm terminal
+        # constraint, re-solve with the terminal position only in the cost, bounded by this
+        # distance, so the palm moves as close as the joint limits allow instead of holding
+        # a stale plan.
+        self.fallback_tolerance = fallback_tolerance
         self.planning_speed_limit = planning_speed_limit
         self.orientation_tolerance = orientation_tolerance
         self.model=model
@@ -78,6 +92,7 @@ class CatchingMPC:
         self.ids=[model.actuator(f"act{i}").id for i in range(1,8)]
         self.force_limits=model.actuator_forcerange[self.ids]
         self.last_solution=None
+        self.rejections=Counter()
 
     @staticmethod
     def maps(t,h):
@@ -88,12 +103,13 @@ class CatchingMPC:
 
     def _setup_qp_solver(self, P, q, A, l, u, **options):
         """创建独立求解器；实验子类可覆盖此处，默认控制器仍使用新实例。"""
-        solver = osqp.OSQP()
+        solver = new_solver()
         solver.setup(P=P, q=q, A=A, l=l, u=u, **options)
         return solver
 
-    def solve(self,data,p,v,now,previous,durations=None, *, fixed_target=None, speed_request=None):
+    def solve(self,data,p,v,now,previous,durations=None, *, fixed_target=None, speed_request=None, _relaxed=False):
         start=time.perf_counter()
+        terminal_tolerance=self.fallback_tolerance if _relaxed else .005
         m=self.model
         ck=self.checker
         q_now=data.qpos[ck.qadr].copy()
@@ -119,21 +135,28 @@ class CatchingMPC:
         best=None;best_score=float("inf")
         shortlist = [] if self.contact_selector is not None else None
         solved=0
+        # 仅用于诊断：记录每个候选被拒绝的原因，不影响求解结果。
+        reject=Counter() if _relaxed else self.rejections
         if durations is None:
             durations = (.12,.18,.24,.30,.36,.42,.48,.54,.60,.66)
+        if len(durations)==0:
+            reject["no_crossing"]+=1
         adjust_target = getattr(self.contact_selector, "adjust_target", None)
+        ball_acc = m.opt.gravity if self.ball_acceleration is None else np.asarray(self.ball_acceleration, dtype=float)
         for duration in durations:
             flight_time=lag+duration
-            point=p+v*flight_time+.5*m.opt.gravity*flight_time**2
-            incoming=v+m.opt.gravity*flight_time
+            point=p+v*flight_time+.5*ball_acc*flight_time**2
+            incoming=v+ball_acc*flight_time
             if fixed_target is not None:
                 point, incoming = fixed_target
             elif adjust_target is not None:
                 point = adjust_target(point, self.orientation[:, 2], now + flight_time)
             if point[2]<ck.radius+.005 or np.linalg.norm(point)>ck.reach_bound+.002:
-                continue
-            if incoming@self.orientation[:,2]<.05 or np.linalg.norm(point-capture0)>.25:
-                continue
+                reject["reach_bound"]+=1;continue
+            if incoming@self.orientation[:,2]<.05:
+                reject["incoming_direction"]+=1;continue
+            if np.linalg.norm(point-capture0)>.25:
+                reject["far_from_palm"]+=1;continue
             target_rotation = self.orientation
             fraction = self.match
             incoming_speed = float(np.linalg.norm(incoming))
@@ -175,8 +198,8 @@ class CatchingMPC:
                 lower.extend((ck.lower-q0-v0*t,-self.planning_speed_limit-v0))
                 upper.extend((ck.upper-q0-v0*t,self.planning_speed_limit-v0))
             constraint.extend((a_pos,a_rot))
-            lower.extend((b_pos-.005,b_rot-self.orientation_tolerance))
-            upper.extend((b_pos+.005,b_rot+self.orientation_tolerance))
+            lower.extend((b_pos-terminal_tolerance,b_rot-self.orientation_tolerance))
+            upper.extend((b_pos+terminal_tolerance,b_rot+self.orientation_tolerance))
             if speed_request is not None:
                 projection, requested = speed_request
                 constraint.append((projection @ vmap).reshape(1,-1))
@@ -190,15 +213,15 @@ class CatchingMPC:
                 solver.warm_start(x=self.last_solution)
             result=solver.solve(raise_error=False)
             if result.info.status_val!=1:
-                continue
+                reject["qp_infeasible"]+=1;continue
             x=result.x
             if max(np.max(lo-a@x),np.max(a@x-hi))>2e-4:
-                continue
+                reject["qp_infeasible"]+=1;continue
             plan=AccelerationReference(now+lag,now+lag+duration,point,target_rotation.copy(),q0,v0,x[:7],x[7:],fraction,incoming_speed)
             if self.follow_through is not None:
                 end_q, end_v, _ = plan.reference(plan.intercept_time)
                 if not self.follow_through.fits(end_q, end_v, ck.lower, ck.upper):
-                    continue
+                    reject["follow_through"]+=1;continue
             probe=mujoco.MjData(m);probe.qpos[:]=data.qpos
             valid=True
             # 五点非线性运动学复核，不把线性化终点误差当作实际位置误差。
@@ -211,18 +234,20 @@ class CatchingMPC:
                 if any(ck.object not in m.geom_bodyid[[c.geom1,c.geom2]] and c.dist<-.001 for c in probe.contact):
                     valid=False;break
             if not valid:
-                continue
+                reject["nonlinear_check"]+=1;continue
             end=probe.body(ck.palm)
             actual=end.xpos+end.xmat.reshape(3,3)@ck.local_capture
-            if np.linalg.norm(actual-point)>.012:
-                continue
+            # Exact mode checks the ball point; best-effort mode checks the linearised end point.
+            planned_end=point if not _relaxed else point-b_pos+a_pos@x
+            if np.linalg.norm(actual-planned_end)>.012:
+                reject["endpoint_error"]+=1;continue
             if speed_request is not None:
                 end_jac = np.empty_like(jp)
                 mujoco.mj_jac(m, probe, end_jac, None, actual, ck.palm)
                 _, endpoint_v, _ = plan.reference(plan.intercept_time)
                 achievable = float((incoming / incoming_speed) @ end_jac[:, ck.dofs] @ endpoint_v)
                 if abs(achievable - requested) > .025:
-                    continue
+                    reject["speed_request"]+=1;continue
                 plan.predicted_match = achievable / incoming_speed
             solved+=1
             score=sum(w*float(np.sum((a@x-b)**2)) for a,b,w in weights)+.002*float(x@x)+.1*duration
@@ -249,7 +274,16 @@ class CatchingMPC:
             if selected is not best:
                 best = selected
                 self.last_solution = np.concatenate((best.first,best.second))
-        return best,dict(wall_s=time.perf_counter()-start,feasible_candidates=solved)
+        if (best is None and not _relaxed and self.fallback_tolerance is not None
+                and fixed_target is None and speed_request is None and len(durations)):
+            # Only the longest horizons: they leave the most time to move, and re-solving every
+            # candidate would double the solve time and cause deadline overruns.
+            best,_=self.solve(data,p,v,now,previous,sorted(durations)[-3:],_relaxed=True)
+            if best is not None:
+                best.fallback=True
+                self.rejections["fallback_used"]+=1
+        return best,dict(wall_s=time.perf_counter()-start,feasible_candidates=solved,
+                         fallback=int(best is not None and best.fallback))
 
 
 def braking_reference(model,data,now):

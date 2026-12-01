@@ -2,6 +2,7 @@
 import threading
 import numpy as np
 import osqp
+from controllers.qp import new_solver
 from scipy import sparse
 from controllers.catching_mpc import CatchingMPC
 
@@ -31,7 +32,7 @@ class RollingWorkspace:
             self.solver.warm_start(x=np.zeros(P.shape[0]),y=np.zeros(A.shape[0]))
             self.hits+=1
         else:
-            solver=osqp.OSQP();solver.setup(P=P,q=q,A=A,l=l,u=u,**options)
+            solver=new_solver();solver.setup(P=P,q=q,A=A,l=l,u=u,**options)
             self.solver=solver;self.key=key;self.misses+=1
         return self.solver
 
