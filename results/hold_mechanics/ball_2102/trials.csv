@@ -1,0 +1,9 @@
+seed,case,profile,shape,policy,held,qualified,first_contact_s,first_state_max_abs_diff,deadline_misses,gap_rows,floor_s,finger_gap_after_settle_s,over25_after_settle_s,drift_mm
+2102,1,noisy,ball,original_repeat,1,0,1.0760000000000007,0.0,0,0,,,,5.000225969177347
+2102,1,noisy,ball,original,1,0,1.0760000000000007,0.0,0,230,,,,5.000225969177347
+2102,1,noisy,ball,shadow,1,0,1.0760000000000007,0.0,0,230,,,,5.000225969177347
+2102,1,noisy,ball,active,1,0,1.0760000000000007,0.0,0,230,,,,4.816348584213897
+2102,4,noisy,ball,active,1,0,0.9460000000000007,0.0,0,230,,,,20.573958765764058
+2102,4,noisy,ball,original_repeat,1,0,0.9460000000000007,0.0,0,0,,,,20.612054442310377
+2102,4,noisy,ball,original,1,0,0.9460000000000007,0.0,0,230,,,,20.612054442310377
+2102,4,noisy,ball,shadow,1,0,0.9460000000000007,0.0,0,230,,,,20.612054442310377

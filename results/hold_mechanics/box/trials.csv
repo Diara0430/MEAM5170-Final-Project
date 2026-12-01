@@ -1,0 +1,9 @@
+seed,case,profile,shape,policy,held,qualified,first_contact_s,first_state_max_abs_diff,deadline_misses,gap_rows,floor_s,finger_gap_after_settle_s,over25_after_settle_s,drift_mm
+2101,0,normal,box,shadow,1,1,0.9220000000000007,0.0,0,230,,,,5.083900613777211
+2101,0,normal,box,active,0,0,0.9220000000000007,0.0,0,230,,1.2220000000000009,,2.4607667677615646
+2101,0,normal,box,original_repeat,1,1,0.9220000000000007,0.0,0,0,,,,5.083900613777211
+2101,0,normal,box,original,1,1,0.9220000000000007,0.0,0,230,,,,5.083900613777211
+2101,3,normal,box,original,1,0,1.0820000000000007,0.0,0,230,,,,16.546632591169057
+2101,3,normal,box,shadow,1,0,1.0820000000000007,0.0,0,230,,,,16.546632591169057
+2101,3,normal,box,active,1,0,1.0820000000000007,0.0,0,230,,,,15.754268716719457
+2101,3,normal,box,original_repeat,1,0,1.0820000000000007,0.0,0,0,,,,16.546632591169057

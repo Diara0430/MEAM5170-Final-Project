@@ -66,6 +66,7 @@ class GapAudit(ContactMotionAudit):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--seed',type=int,required=True);p.add_argument('--cases',nargs='+',type=int,required=True)
+    p.add_argument('--shape',choices=('box','ball'),default='box',help='Ball is exploratory: inherited synthetic rotation observer')
     p.add_argument('--profile',choices=('normal','noisy'),required=True)
     p.add_argument('--output-dir',type=Path,required=True)
     p.add_argument('--duration-s',type=float,default=.8,help='Maximum seconds after first contact, up to 2.3')
@@ -73,14 +74,15 @@ def main():
     if not np.isfinite(a.duration_s) or not 0.<a.duration_s<=2.3:p.error('duration-s must be in (0, 2.3]')
     if len(set(a.cases))!=len(a.cases) or any(c not in range(8) for c in a.cases):p.error('Unique cases 0-7 required')
     a.output_dir.mkdir(parents=True,exist_ok=True)
-    m=build_scene('box')
+    m=build_scene(a.shape)
+    if a.shape=='ball':print('EXPLORATORY: inherited box-style synthetic orientation observation is not a validated sphere sensor',flush=True)
     if abs(m.opt.timestep-.002)>1e-12:raise ValueError('Expected 2 ms time step')
     center=capture_center(initial(m));captures=[];trials=[]
     for case,pos,vel,*_ in throws(center,m.opt.gravity,a.seed):
         if case not in a.cases:continue
         base,capture,_=matched_contact_audit.run_one(m,a.seed,case,pos,vel,a.profile,1.)
         eligible=bool(base['accepted'] and capture['first_contact'] is not None)
-        captures.append(dict(seed=a.seed,case=case,profile=a.profile,eligible=int(eligible),
+        captures.append(dict(seed=a.seed,case=case,profile=a.profile,shape=a.shape,eligible=int(eligible),
                              accepted=base['accepted'],first_contact_s=base['first_contact_s']))
         save(a.output_dir/'captures.csv',captures)
         if not eligible:print(case,'ineligible',flush=True);continue
@@ -103,8 +105,9 @@ def main():
             directory=a.output_dir/f'case_{case}';directory.mkdir(exist_ok=True)
             if observers and observers[0].gaps:save(directory/f'{policy}_gaps.csv',observers[0].gaps)
             if trace:save(directory/f'{policy}_digits.csv',trace)
+            if motion:save(directory/f'{policy}_contact_dynamics.csv',motion)
             if joints:save(directory/f'{policy}_motion.csv',joints)
-            trials.append(dict(seed=a.seed,case=case,profile=a.profile,policy=policy,held=row['held'],
+            trials.append(dict(seed=a.seed,case=case,profile=a.profile,shape=a.shape,policy=policy,held=row['held'],
                                qualified=row['qualified'],first_contact_s=row['first_contact_s'],
                                first_state_max_abs_diff=diff,deadline_misses=row['deadline_misses'],
                                gap_rows=len(observers[0].gaps) if observers else 0,
