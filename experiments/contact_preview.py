@@ -21,7 +21,8 @@ from scene_setup.scene import build_scene
 def trial(model, seed, case, p, v, preview, tracker_factory=ContactPreviewFilter,
           planner_factory=CatchingMPC, record_frame=None, observer_factory=BallObserver,
           launch_rotation=None, approach=None, heights=None, velocity_selection=None,
-          hand_controller_factory=SphereCageClosure):
+          hand_controller_factory=SphereCageClosure, contact_detection_delay=0.,
+          post_contact_object="truth"):
     observer = observer_factory(model.opt.gravity, np.random.SeedSequence([seed, case, 93]))
     tracker = tracker_factory(model, observer, preview)
     impact = ImpactMeasurement(model)
@@ -39,9 +40,13 @@ def trial(model, seed, case, p, v, preview, tracker_factory=ContactPreviewFilter
         if record_frame is not None:
             record_frame(model, data, info, observer, tracker)
 
+    onset_seen = False
+
     def touch(model, data, t, contact, close, previous, ref):
-        nonlocal peak_20, capture_error, precursor_ms
-        if not tracker.touched:
+        nonlocal peak_20, capture_error, precursor_ms, onset_seen
+        if not onset_seen:
+            # Diagnostics at the true onset step.
+            onset_seen = True
             estimate = observer.estimate
             if estimate is not None:
                 predicted, _ = estimate.at(t + model.opt.timestep)
@@ -49,9 +54,11 @@ def trial(model, seed, case, p, v, preview, tracker_factory=ContactPreviewFilter
                 capture_error = 1000*float(np.linalg.norm(predicted-data.joint("flight").qpos[:3]))
             if tracker.last_near_t is not None and abs(tracker.last_near_t - t) < 1e-9:
                 precursor_ms = tracker.near_times_ms[-1]
-        if not tracker.touched and hasattr(tracker, "deadline_misses"):
-            tracker.onset_missed = int(tracker.last_missed)
-        tracker.touched = True
+            if hasattr(tracker, "deadline_misses"):
+                tracker.onset_missed = int(tracker.last_missed)
+        # The tactile flag reaches the arm filter after the detection delay.
+        if t >= contact + contact_detection_delay - 1e-10:
+            tracker.touched = True
         impact(model, data, t, contact, close, previous, ref)
         if t < contact + .020 - 1e-9:
             accel = (data.qvel[tracker.dofs]-previous[tracker.dofs]) / model.opt.timestep
@@ -62,7 +69,8 @@ def trial(model, seed, case, p, v, preview, tracker_factory=ContactPreviewFilter
         mpc_acceleration_limit=3., follow_through=FollowThrough(), approach=approach if approach is not None else CatchApproach(fraction=.30),
         observer=observer, height_offsets=STRATEGIES["seven_heights"] if heights is None else heights,
         launch_rotation=launch_rotation, velocity_selection=velocity_selection, step_observer=touch, frame_observer=flight,
-        planner_factory=planner_factory)
+        planner_factory=planner_factory, contact_detection_delay=contact_detection_delay,
+        post_contact_object=post_contact_object)
     times = tracker.near_times_ms
     result.update(policy="projected_contact" if preview else "robot_only",
                   peak_contact20_accel=peak_20 if tracker.touched else None,

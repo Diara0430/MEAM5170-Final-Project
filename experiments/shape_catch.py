@@ -123,8 +123,13 @@ class ShapeAudit(ContactTrace):
 
 
 def simulate(model, seed, case, p, v, profile, method, *, grasp="early_close", record_frame=None,
-             shape="box", spins=SPINS, balance=None, hand_factory=None):
+             shape="box", spins=SPINS, balance=None, hand_factory=None, contact_detection_delay=0.,
+             post_contact_object="truth"):
     so = dict(launch_rotation=box_launch(seed, case, spins))
+    if contact_detection_delay:
+        so["contact_detection_delay"] = contact_detection_delay
+    if post_contact_object != "truth":
+        so["post_contact_object"] = post_contact_object
     if method == "single":
         so["heights"] = (0.,)
     if method in ("nonlinear", "stop"):

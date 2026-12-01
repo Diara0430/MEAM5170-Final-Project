@@ -15,6 +15,7 @@ MuJoCo 中 xArm7 + LEAP Hand 在带噪声、延迟的观测和飞行阶段风扰
 
 - 接球的完全合规从 0 提高到 130/288（p<0.001），抓稳不变。
 - 不规则物体在噪声大的相机下，抓稳和完全合规都显著提高（p<0.001，p=0.033）。
+- **前提与可实现值：** 上表的完全合规依赖接触后的仿真真值，即零延迟得知接触、知道物体的真实状态，所以只是上限。把手臂改为**预测式接触**后：按相机估计和模型预测接触，在模型中积分物体，在预测的接触时刻制动。这样即使不用物体真值、不用触觉力、接触信号晚 20 ms，完全合规仍为：接球无风 65/96、有风 47/192，不规则物体 151/384。不用预测时几乎为 0。抓稳不受影响。报告应以这组数字作为可在硬件上实现的结果，见 [results/perception_audit](results/perception_audit/README.md)。
 
 ## 环境
 ```sh
@@ -25,7 +26,7 @@ python scene_setup/scene.py --object box --gust --seed 1  # 场景演示，见 s
 
 ## 测试
 ```sh
-python -m unittest experiments.test_ball_observer experiments.test_disturbance_observer experiments.test_wind_profiles experiments.test_mpc_fallback experiments.test_rigid_rotation experiments.test_timing experiments.test_robust_contact_filter experiments.test_late_replanning experiments.test_palm_balance experiments.test_drop_timing experiments.test_catch_geometry experiments.test_finger_model experiments.test_lead_closure experiments.test_wind_track
+python -m unittest experiments.test_ball_observer experiments.test_disturbance_observer experiments.test_wind_profiles experiments.test_mpc_fallback experiments.test_rigid_rotation experiments.test_timing experiments.test_robust_contact_filter experiments.test_late_replanning experiments.test_palm_balance experiments.test_drop_timing experiments.test_catch_geometry experiments.test_finger_model experiments.test_lead_closure experiments.test_wind_track experiments.test_tactile_ablation
 ```
 `test_disturbance_observer`、`test_wind_profiles` 只依赖 numpy，不需要 MuJoCo。
 
@@ -105,7 +106,14 @@ python -m experiments.shape_catch --seed 1301 --profile normal --methods center 
 **默认手部控制器已改为提前闭指。** `shape_catch.simulate` 和 `shape_catch` 命令行的默认 `--grasp` 现在是 `early_close`（`LeadClosure`，提前 115 ms）。130 ms 在到达时间早 15 ms 时就会越过“手指先合上”的悬崖，115 ms 对 ±15 ms 随机误差不敏感，并在留出组上让完全合规也显著提高（216 → 239，p=0.033）；`--grasp original` 是接触后才闭指的原控制器。此前归档的不规则物体、抓后掉落、抓后调姿、防滑出和手指模型结果都用 `original` 得到，要复现须加 `--grasp original`（`anti_slide_study` 中不带 `+lead…` 的预设仍是 `original`）。其他较早的实验（风扰、球体等）直接指定 `SphereCageClosure`，不受影响。
 
 ## 感知假设
-| 模块 | 使用的信息 | 状态 |
+最终配置逐项审查见 [results/perception_audit](results/perception_audit/README.md)。
+
+| 信息 | 来源 | 判定 |
 |---|---|---|
-| 球轨迹估计 | 延迟、带噪相机位置 | 无真值 |
-| 接取/抓持部分模块 | 仿真真值（物体位姿、μ、接触力） | 待逐项替换或在报告中明确标注 |
+| 球 / 物体位置 | 延迟、带噪相机（2 mm、20 ms；噪声大时 4 mm、40 ms） | 已建模 |
+| 物体姿态 | 真值 + 1°（2°）噪声 + 延迟 | 已建模，偏乐观（相当于动作捕捉） |
+| 风、摩擦系数 μ | 控制器不读取 | 无真值 |
+| 物体几何、质量、惯量 | 模型参数 | 已知物体假设 |
+| 首次接触时刻、接触后物体状态 | 仿真接触零延迟；接触后手臂滤波使用物体真实状态 | 理想化。换用预测式接触（`post_contact_object="predictive"`）后，接触信号晚 20 ms 也可以：完全合规接球 112/288、物体 151/384（真值为 130 和 235） |
+| 逐点接触力、接触点位置、物体质心 | `mj_contactForce`，无噪声 | 不需要：手部不读接触力时结果相同 |
+| 手臂指令延迟 | 零延迟 | 理想化；延迟 2 ms 时合规几乎为 0，可预测补偿（results/contact_delay_final） |

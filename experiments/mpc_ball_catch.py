@@ -14,6 +14,7 @@ import numpy as np
 if __package__ in (None, ""):
     sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from controllers.ball_observer import crossing_durations
+from controllers.box_rotation import as_wxyz
 from controllers.arm_reference_tracker import ArmReferenceTracker
 from controllers.catching_mpc import CatchingMPC,AccelerationReference,braking_reference
 from controllers.catch_approach import EntryTrigger
@@ -30,9 +31,37 @@ def run_case(model,p,v,scenario,kind,seed,mode,step_observer=None,solver_schedul
              buffer_factory=None,closure_duration=.14,frame_observer=None,hand_controller_factory=None,
              allow_schedule_extension=False,tracker_factory=None,mpc_acceleration_limit=4.,follow_through=None,approach=None,
              observer=None, height_offsets=(0.,), velocity_selection=None, planner_factory=CatchingMPC,
-             launch_rotation=None):
+             launch_rotation=None, contact_detection_delay=0., post_contact_object="truth"):
+    """``contact_detection_delay`` (s) delays when the *controllers* learn of hand contact
+    (tactile / current-spike latency): camera sampling, braking, replanning, hand closure, the
+    hand's contact sensing and the tracker's contact mode all switch at first contact + delay.
+    Scoring and ``step_observer`` still use the true first contact. 0 reproduces the original
+    behaviour.
+
+    ``post_contact_object`` sets what the arm tracker's one-step prediction knows about the object
+    after contact: "truth" (original) hands it the simulator state with the true object pose,
+    velocity and contacts; "hidden" keeps the object out of its model (robot only); "observer"
+    also keeps it out but adds a one-step disturbance-observer estimate of the external joint
+    torque, tau = M(q) (a_measured - a_model), from encoders and the robot model only.
+
+    "predictive" never shows the tracker the simulator object. Once the camera estimate is near
+    the palm (same test as the contact preview) a model object is placed at the estimate
+    (position, velocity, forecast attitude) each step; when that model object touches the hand
+    in the model, re-syncing stops and the model contact dynamics integrate it against the
+    measured robot state. The arm switches to braking and stops replanning at this
+    model-predicted contact (or at detection, if earlier), so the arm side does not wait for a
+    tactile signal (impact-aware control with a forward model, cf. reference spreading). Hand
+    closure and scoring still use detection and the true contact."""
     if not np.isfinite(closure_duration) or closure_duration<=0:
         raise ValueError("Closure duration must be positive")
+    if not 0. <= contact_detection_delay <= .1:
+        raise ValueError("Contact detection delay must be within [0, 0.1] s")
+    if post_contact_object not in ("truth", "hidden", "observer", "predictive"):
+        raise ValueError("post_contact_object must be truth, hidden, observer or predictive")
+    predictive = post_contact_object == "predictive"
+    if predictive and observer is None:
+        raise ValueError("Predictive contact needs an observer")
+    hide_after = post_contact_object != "truth"
     if buffer_factory is not None and follow_through is not None:
         raise ValueError("Choose one post-contact reference generator")
     if approach is not None and mode != "mpc_match":
@@ -78,6 +107,34 @@ def run_case(model,p,v,scenario,kind,seed,mode,step_observer=None,solver_schedul
     braking=False
     buffering_started=False
     first_contact=close=origin=None
+    flight_dofs = set(range(model.joint("flight").dofadr[0], model.joint("flight").dofadr[0] + 6))
+    robot_dofs = np.array([i for i in range(model.nv) if i not in flight_dofs])
+    external = np.zeros(len(robot_dofs))
+    model_step = mujoco.MjData(model) if post_contact_object in ("observer", "predictive") else None
+    shadow_engaged = False             # model object placed near the palm
+    shadow_contact = None              # time the model object first touched the hand
+    shadow_object, shadow_velocity = np.zeros(7), np.zeros(6)
+    if predictive and hasattr(tracker, "enabled"):
+        tracker.enabled = False        # the model object replaces the ballistic contact preview
+
+    def shadow_sync(now):
+        """Place the model object at the camera estimate (position, velocity, attitude)."""
+        position, linear = observer.estimate.at(now)
+        shadow_object[:3] = position
+        shadow_object[3:7] = [1., 0., 0., 0.]
+        shadow_velocity[:] = 0.
+        shadow_velocity[:3] = linear
+        track = getattr(observer, "preview_rotation", None)
+        if track is not None and track.at(now) is not None:
+            shadow_object[3:7] = as_wxyz(track.at(now))
+            rate = track.rate_at(now) if hasattr(track, "rate_at") else getattr(track, "rate", None)
+            if rate is not None:
+                shadow_velocity[3:] = rate
+    def sensed(now):
+        """First contact as known to the controllers at ``now`` (None before detection)."""
+        if first_contact is None or now < first_contact + contact_detection_delay - 1e-10:
+            return None
+        return first_contact
     normal_speed=None
     grounded=False;continuous=True
     drift=peak_speed=peak_accel=peak_force=force_fraction=0.
@@ -106,8 +163,12 @@ def run_case(model,p,v,scenario,kind,seed,mode,step_observer=None,solver_schedul
         t=float(data.time)
         camera_tick = round(t/dt) % tick == 0
         control_data = data
-        if observer is not None and first_contact is None:
-            if camera_tick:
+        known = sensed(t)
+        arm_known = known
+        if shadow_contact is not None and (known is None or shadow_contact < known):
+            arm_known = shadow_contact
+        if observer is not None and (known is None or hide_after):
+            if camera_tick and known is None:
                 if rotation_track is not None:
                     rotation_track.sample(t, data.joint("flight").qpos[3:])
                 estimate = observer.sample(t, data.joint("flight").qpos[:3])
@@ -120,10 +181,24 @@ def run_case(model,p,v,scenario,kind,seed,mode,step_observer=None,solver_schedul
             mujoco.mj_copyData(robot_view, model, data)
             robot_view.joint("flight").qpos[:] = [4., 4., 4., 1., 0., 0., 0.]
             robot_view.joint("flight").qvel[:] = 0.
+            if known is not None and post_contact_object == "observer":
+                robot_view.qfrc_applied[robot_dofs] = external
+            if predictive and observer.estimate is not None:
+                if not shadow_engaged:
+                    palm_now = data.body(palm)
+                    p_est, v_est = observer.estimate.at(t)
+                    to_ball = p_est - (palm_now.xpos + palm_now.xmat.reshape(3, 3) @ mpc.checker.local_capture)
+                    shadow_engaged = bool(to_ball @ to_ball <= .10**2
+                                          and v_est @ palm_now.xmat.reshape(3, 3)[:, 2] > 0.)
+                if shadow_engaged:
+                    if shadow_contact is None:
+                        shadow_sync(t)
+                    robot_view.joint("flight").qpos[:] = shadow_object
+                    robot_view.joint("flight").qvel[:] = shadow_velocity
             mujoco.mj_forward(model, robot_view)
             control_data = robot_view
         if active:
-            if first_contact is not None and (not braking or (buffer_factory is not None and not buffering_started)):
+            if arm_known is not None and (not braking or (buffer_factory is not None and not buffering_started)):
                 reference=(stop_reference(t) if buffer_factory is None else
                            buffer_factory(model,data,t,velocity))
                 pending=None;braking=True
@@ -142,7 +217,7 @@ def run_case(model,p,v,scenario,kind,seed,mode,step_observer=None,solver_schedul
                     mpc.on_applied(reference, t)
                 if first_applied is None:
                     first_applied, first_application_time = reference, t
-            if not braking and first_contact is None and camera_tick and nominal is not None and t < nominal + .25:
+            if not braking and arm_known is None and camera_tick and nominal is not None and t < nominal + .25:
                 if observer is None:
                     position, velocity = data.joint("flight").qpos[:3], data.joint("flight").qvel[:3]
                     durations = None
@@ -163,10 +238,10 @@ def run_case(model,p,v,scenario,kind,seed,mode,step_observer=None,solver_schedul
                 if not missed and plan is not None:
                     pending=plan
         if close is None:
-            trigger=t>=nominal-.04 if mode=="static_predict" else first_contact is not None
+            trigger=t>=nominal-.04 if mode=="static_predict" else known is not None
             reason = None
             if entry is not None and accepted:
-                reason = entry.decision(model, data, t, first_contact)
+                reason = entry.decision(model, data, t, known)
                 trigger = reason is not None
             if trigger and accepted:
                 close=t
@@ -181,12 +256,36 @@ def run_case(model,p,v,scenario,kind,seed,mode,step_observer=None,solver_schedul
         if hasattr(reference,"update"):
             reference.update(model,data,t)
         if hasattr(tracker,"bind_hand_context"):
-            tracker.bind_hand_context(hand_controller,nominal,close,first_contact,accepted,braking,pending)
+            tracker.bind_hand_context(hand_controller,nominal,close,known,accepted,braking,pending)
         tracker.command(control_data,reference,t)
         if control_data is not data:
-            data.ctrl[:] = control_data.ctrl
+            if close is None:
+                data.ctrl[:] = control_data.ctrl
+            else:
+                # The closing hand already commanded ``data`` this step.
+                data.ctrl[tracker.ids] = control_data.ctrl[tracker.ids]
         velocity=data.qvel.copy()
+        if known is not None and post_contact_object == "observer":
+            # Robot-only model prediction of this step under the command actually sent.
+            mujoco.mj_copyData(model_step, model, robot_view)
+            model_step.ctrl[:] = data.ctrl
+            model_step.qfrc_applied[:] = 0.
+            mujoco.mj_step(model, model_step)
+        if predictive and shadow_engaged:
+            # Advance the model object against the robot state and the command just sent.
+            mujoco.mj_copyData(model_step, model, robot_view)
+            model_step.ctrl[:] = data.ctrl
+            mujoco.mj_step(model, model_step)
+            shadow_object[:] = model_step.joint("flight").qpos
+            shadow_velocity[:] = model_step.joint("flight").qvel
+            if shadow_contact is None and contacts_with(model_step, projectile) & hand_geoms:
+                shadow_contact = t
         mujoco.mj_step(model,data)
+        if known is not None and post_contact_object == "observer":
+            mass = np.empty((model.nv, model.nv))
+            mujoco.mj_fullM(model, robot_view, mass)
+            gap = (data.qvel[robot_dofs] - model_step.qvel[robot_dofs]) / dt
+            external = mass[np.ix_(robot_dofs, robot_dofs)] @ gap
         touching=contacts_with(data,projectile)
         onset=first_contact is None and bool(touching&hand_geoms)
         if onset:
@@ -203,7 +302,7 @@ def run_case(model,p,v,scenario,kind,seed,mode,step_observer=None,solver_schedul
                 if contact_ball_speed > 1e-9:
                     measured_fraction = float((jac @ velocity) @ ball_velocity / contact_ball_speed**2)
                 actual_tilt = float(np.rad2deg(np.arccos(np.clip(rotation[:, 2] @ mpc.orientation[:, 2], -1., 1.))))
-        if hand_controller is not None and (observer is None or first_contact is not None):
+        if hand_controller is not None and (observer is None or sensed(t) is not None):
             # 已解出的真实接触力只影响下一物理步，避免使用未来接触信息。
             hand_controller.observe(model,data,velocity=velocity)
         if first_contact is not None and t<first_contact+.1-1e-10:
@@ -229,6 +328,8 @@ def run_case(model,p,v,scenario,kind,seed,mode,step_observer=None,solver_schedul
             np.max(abs(model.actuator_forcerange[tracker.ids]),axis=1))))
         q=data.qpos[tracker.qadr]
         margin=min(margin,float(min(np.r_[q-mpc.checker.lower,mpc.checker.upper-q])))
+        # Observers see the true contact (scoring, audits); controller-side effects inside an
+        # observer must apply contact_detection_delay themselves (contact_preview.trial does).
         if step_observer is not None and first_contact is not None:
             step_observer(model,data,t,first_contact,close,velocity,reference)
         mujoco.mj_kinematics(model,data);mujoco.mj_comPos(model,data)
