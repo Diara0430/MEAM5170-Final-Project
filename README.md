@@ -3,6 +3,8 @@
 MuJoCo 中 xArm7 + LEAP Hand 在带噪声、延迟的观测和飞行阶段风扰动下接取球与旋转长方体。
 项目只使用控制与优化方法（滤波、QP/MPC、接触力学），不使用学习。
 
+课程海报、可用于口头展示的图和连续录像、移动底座运行入口及配对数据见[展示材料](presentation/README.md)。
+
 ## 最终结果
 整合与调用说明（包括给移动底座的接口）见 [HANDOFF.md](HANDOFF.md)，统一入口为 `python -m experiments.final_catch`。
 
