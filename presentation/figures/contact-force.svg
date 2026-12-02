@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="825" height="385" preserveAspectRatio="xMinYMin meet" viewBox="0 0 825 385" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>Hand-on-ball contact force during one steady-wind catch</title>
+	<desc>Plotted from solved MuJoCo contact forces at two-millisecond intervals. The resultant is 33.6 N at first contact and 4.1 N after 20 ms.</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="825" height="385"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-385)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="825" height="385" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="14" y="347" style="font-family: 'Open Sans',Arial,sans-serif; font-weight: bold; font-size: 30px;fill: rgb(8%,8%,8%); stroke:none;" transform="translate(0,694) scale(1,-1)">Net hand-on-ball force (N)</text>
+			<path d="M 74,86 L 799,86 Z" style="stroke: rgb(82%,83%,83%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<text x="45.70556640625" y="78.0" style="font-family: 'Open Sans',Arial,sans-serif; font-size: 25px;fill: rgb(8%,8%,8%); stroke:none;" transform="translate(0,156) scale(1,-1)">0</text>
+			<path d="M 74,148.777778 L 799,148.777778 Z" style="stroke: rgb(82%,83%,83%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<text x="31.4111328125" y="140.77777777777777" style="font-family: 'Open Sans',Arial,sans-serif; font-size: 25px;fill: rgb(8%,8%,8%); stroke:none;" transform="translate(0,281) scale(1,-1)">10</text>
+			<path d="M 74,211.555556 L 799,211.555556 Z" style="stroke: rgb(82%,83%,83%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<text x="31.4111328125" y="203.55555555555554" style="font-family: 'Open Sans',Arial,sans-serif; font-size: 25px;fill: rgb(8%,8%,8%); stroke:none;" transform="translate(0,407) scale(1,-1)">20</text>
+			<path d="M 74,274.333333 L 799,274.333333 Z" style="stroke: rgb(82%,83%,83%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<text x="31.4111328125" y="266.33333333333337" style="font-family: 'Open Sans',Arial,sans-serif; font-size: 25px;fill: rgb(8%,8%,8%); stroke:none;" transform="translate(0,532) scale(1,-1)">30</text>
+			<path d="M 74,86 L 74,312 Z" style="stroke: rgb(8%,8%,8%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 74,86 L 799,86 Z" style="stroke: rgb(8%,8%,8%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 174.694444,79 L 174.694444,86 Z" style="stroke: rgb(8%,8%,8%); stroke-linecap: butt; stroke-width: 1.8;"/>
+			<text x="167.54722764756946" y="51" style="font-family: 'Open Sans',Arial,sans-serif; font-size: 25px;fill: rgb(8%,8%,8%); stroke:none;" transform="translate(0,102) scale(1,-1)">0</text>
+			<path d="M 376.083333,79 L 376.083333,86 Z" style="stroke: rgb(8%,8%,8%); stroke-linecap: butt; stroke-width: 1.8;"/>
+			<text x="361.7888997395833" y="51" style="font-family: 'Open Sans',Arial,sans-serif; font-size: 25px;fill: rgb(8%,8%,8%); stroke:none;" transform="translate(0,102) scale(1,-1)">20</text>
+			<path d="M 577.472222,79 L 577.472222,86 Z" style="stroke: rgb(8%,8%,8%); stroke-linecap: butt; stroke-width: 1.8;"/>
+			<text x="563.1777886284722" y="51" style="font-family: 'Open Sans',Arial,sans-serif; font-size: 25px;fill: rgb(8%,8%,8%); stroke:none;" transform="translate(0,102) scale(1,-1)">40</text>
+			<path d="M 778.861111,79 L 778.861111,86 Z" style="stroke: rgb(8%,8%,8%); stroke-linecap: butt; stroke-width: 1.8;"/>
+			<text x="764.5666775173611" y="51" style="font-family: 'Open Sans',Arial,sans-serif; font-size: 25px;fill: rgb(8%,8%,8%); stroke:none;" transform="translate(0,102) scale(1,-1)">60</text>
+			<text x="262.80615234375" y="9" style="font-family: 'Open Sans',Arial,sans-serif; font-size: 27px;fill: rgb(8%,8%,8%); stroke:none;" transform="translate(0,18) scale(1,-1)">Time from first contact (ms)</text>
+			<path d="M 74 86 L 94.138889 86 L 94.138889 86 L 114.277778 86 L 114.277778 86 L 134.416667 86 L 134.416667 86 L 154.555556 86 L 154.555556 86 L 174.694444 86 L 174.694444 296.894184 L 194.833333 296.894184 L 194.833333 272.014054 L 214.972222 272.014054 L 214.972222 233.83438 L 235.111111 233.83438 L 235.111111 202.195341 L 255.25 202.195341 L 255.25 178.497922 L 275.388889 178.497922 L 275.388889 161.297966 L 295.527778 161.297966 L 295.527778 147.156462 L 315.666667 147.156462 L 315.666667 135.204625 L 335.805556 135.204625 L 335.805556 125.591023 L 355.944444 125.591023 L 355.944444 117.977711 L 376.083333 117.977711 L 376.083333 111.891792 L 396.222222 111.891792 L 396.222222 107.214493 L 416.361111 107.214493 L 416.361111 103.542503 L 436.5 103.542503 L 436.5 100.67844 L 456.638889 100.67844 L 456.638889 98.442018 L 476.777778 98.442018 L 476.777778 96.712957 L 496.916667 96.712957 L 496.916667 95.385345 L 517.055556 95.385345 L 517.055556 94.370337 L 537.194444 94.370337 L 537.194444 93.600939 L 557.333333 93.600939 L 557.333333 93.022991 L 577.472222 93.022991 L 577.472222 92.567999 L 597.611111 92.567999 L 597.611111 92.207033 L 617.75 92.207033 L 617.75 91.920347 L 637.888889 91.920347 L 637.888889 91.676541 L 658.027778 91.676541 L 658.027778 91.479419 L 678.166667 91.479419 L 678.166667 91.324985 L 698.305556 91.324985 L 698.305556 91.204314 L 718.444444 91.204314 L 718.444444 91.109847 L 738.583333 91.109847 L 738.583333 91.036666 L 758.722222 91.036666 L 758.722222 90.979941 L 778.861111 90.979941 L 778.861111 90.936868 L 799 90.936868 L 799 90.90502 " style="stroke: rgb(0%,12%,37%); stroke-linecap: butt; stroke-width: 3.8; fill: none; fill-rule: evenodd;"/>
+			<circle cx="174.69444444444446" cy="296.89418392206017" r="5.2" style="stroke: rgb(58%,0%,10%); stroke-linecap: butt; stroke-width: 1; fill: rgb(58%,0%,10%); fill-rule: evenodd;"/>
+			<text x="198.69444444444446" y="300.89418392206017" style="font-family: 'Open Sans',Arial,sans-serif; font-weight: bold; font-size: 29px;fill: rgb(58%,0%,10%); stroke:none;" transform="translate(0,601) scale(1,-1)">33.6 N</text>
+			<path d="M 380.083333,116.891792 L 411.083333,156.891792 Z" style="stroke: rgb(58%,0%,10%); stroke-linecap: butt; stroke-width: 1.6;"/>
+			<circle cx="376.0833333333333" cy="111.89179201227725" r="5.2" style="stroke: rgb(58%,0%,10%); stroke-linecap: butt; stroke-width: 1; fill: rgb(58%,0%,10%); fill-rule: evenodd;"/>
+			<text x="415.0833333333333" y="161.89179201227725" style="font-family: 'Open Sans',Arial,sans-serif; font-weight: bold; font-size: 29px;fill: rgb(58%,0%,10%); stroke:none;" transform="translate(0,323) scale(1,-1)">4.1 N</text>
+		</g>
+	</g>
+</svg>

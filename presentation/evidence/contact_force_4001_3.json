@@ -1,0 +1,131 @@
+{
+  "seed": 4001,
+  "case": 3,
+  "condition": "steady wind",
+  "object": "sphere",
+  "config": "pred_blind_d20",
+  "commit": "41e2bb1894df4364366cec627246ff02d7a0167f",
+  "first_contact_s": 1.1400000000000008,
+  "mass_kg": 0.06,
+  "close_s": 1.1600000000000008,
+  "qualified": 1,
+  "held": 1,
+  "peak_arm_acceleration": 3.7909334928124814,
+  "source_url": "https://github.com/Diara0430/MEAM5170-Final-Project/blob/41e2bb1894df4364366cec627246ff02d7a0167f/results/perception_audit/trials_predictive_contact.csv",
+  "code_url": "https://github.com/Diara0430/MEAM5170-Final-Project/blob/41e2bb1894df4364366cec627246ff02d7a0167f/experiments/render_final.py",
+  "momentum_balance_max_error_N": 3.542463005678229e-14,
+  "qpos_sha256": {
+    "1.1": "a138c4450f4ce81c8114f64d156387464113edaed4f488f945a9a9cc59a6e1aa",
+    "1.37": "37dd6cbde73d078afc37ef3d0a6c56a79a2457a14bbb5586a2ceda9c2e09f66e"
+  },
+  "first100ms_peak_normal_sum_N": 254.48382996360488,
+  "dominant_first_contact": {
+    "body": "hand/mcp_joint_2",
+    "region": "finger2",
+    "contact_position_world_m": [
+      0.34966036554574015,
+      0.00254734158114904,
+      0.7483989580950798
+    ],
+    "signed_separation_m": -0.001823486677371037,
+    "normal_into_hand_world": [
+      0.03518571333496396,
+      0.008694158954958673,
+      -0.9993429727461819
+    ],
+    "force_on_ball_world_N": [
+      1.3592678102716063,
+      0.14235128075137282,
+      33.5090037957219
+    ],
+    "relative_velocity_ball_minus_hand_world_m_s": [
+      -1.2272836900491184,
+      -0.1463380942356848,
+      -5.558392401385309
+    ],
+    "normal_load_N": 33.43792303479985,
+    "relative_speed_m_s": 5.694151928203449,
+    "inward_normal_speed_m_s": 5.510285247338988,
+    "tangent_speed_m_s": 1.435312744464209,
+    "incidence_deg": 14.599911847899165
+  },
+  "contacts_at_first_step": [
+    {
+      "body": "hand/palm_lower",
+      "region": "palm",
+      "contact_position_world_m": [
+        0.35660622700490363,
+        0.0019898297878908726,
+        0.7489131724604963
+      ],
+      "signed_separation_m": -0.00036742421852776347,
+      "normal_into_hand_world": [
+        0.3140447107601694,
+        -0.014026459655425762,
+        -0.949304576030842
+      ],
+      "force_on_ball_world_N": [
+        0.019329599686402174,
+        -0.02942424425185935,
+        0.05627117153608957
+      ],
+      "relative_velocity_ball_minus_hand_world_m_s": [
+        -1.2271161111029372,
+        -0.14508841650673143,
+        -5.558816100443464
+      ],
+      "normal_load_N": 0.046935404120310144,
+      "relative_speed_m_s": 5.694497435005332,
+      "inward_normal_speed_m_s": 4.893675314105036,
+      "tangent_speed_m_s": 2.9119139680631516,
+      "incidence_deg": 30.75417737973055
+    },
+    {
+      "body": "hand/mcp_joint_2",
+      "region": "finger2",
+      "contact_position_world_m": [
+        0.34966036554574015,
+        0.00254734158114904,
+        0.7483989580950798
+      ],
+      "signed_separation_m": -0.001823486677371037,
+      "normal_into_hand_world": [
+        0.03518571333496396,
+        0.008694158954958673,
+        -0.9993429727461819
+      ],
+      "force_on_ball_world_N": [
+        1.3592678102716063,
+        0.14235128075137282,
+        33.5090037957219
+      ],
+      "relative_velocity_ball_minus_hand_world_m_s": [
+        -1.2272836900491184,
+        -0.1463380942356848,
+        -5.558392401385309
+      ],
+      "normal_load_N": 33.43792303479985,
+      "relative_speed_m_s": 5.694151928203449,
+      "inward_normal_speed_m_s": 5.510285247338988,
+      "tangent_speed_m_s": 1.435312744464209,
+      "incidence_deg": 14.599911847899165
+    }
+  ],
+  "incidence_definition": "Each body's point velocity is evaluated at the common solved contact location with its pre-impact translational Jacobian and the previous step's generalized velocity. Angle between v_ball minus v_hand and the local surface normal pointing into the hand. The archived first-contact normal-speed diagnostic is independently matched.",
+  "first100ms_peak_net": {
+    "step_start_s": 1.14,
+    "fx_N": 1.3785974099580085,
+    "fy_N": 0.11292703649951347,
+    "fz_N": 33.56527496725799,
+    "net_N": 33.59376381059365,
+    "normal_sum_N": 33.48485843892016,
+    "palm_normal_N": 0.046935404120310144,
+    "finger1_normal_N": 0.0,
+    "finger2_normal_N": 33.43792303479985,
+    "finger3_normal_N": 0.0,
+    "thumb_normal_N": 0.0,
+    "relative_ms": -0.0
+  },
+  "force_definition": "Sum of world-frame solved contact-force vectors applied by all hand geoms to the ball, mj_contactForce. net_N is its Euclidean norm. The ball exerts the opposite force on the hand. Normal_sum_N adds compressive contact magnitudes before cancellation and is a separate quantity.",
+  "time_alignment": "Left endpoint of each physical 2 ms step. qpos is the previous step's integrated final pose (the current step's initial pose)."
+}

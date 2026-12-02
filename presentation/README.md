@@ -2,7 +2,11 @@
 
 **MEAM 5170 · Group 24 · Tianyue Jia, Qianya Gao, and Xinyi Li**
 
-The team studied how a robot can use early flight observations to plan an intercept, soften contact, and retain an object within all seven joint limits. The contact diagram shows the approach angle relative to the palm, the normal and friction forces on the ball, and gravity. [Open the 40 × 30 inch poster](group_24_poster_f26.pdf).
+The team studied how a robot can use early flight observations to plan an intercept, soften contact, and hold an object within all seven arm joint limits. The poster follows the course PowerPoint template. [Open the 40 × 30 inch poster](group_24_poster_f26.pdf).
+
+The contact frames and force curve show the same steady-wind catch (seed 4001, case 3). At first touch, 1.140 s after launch, the hand exerted 33.59 N on the ball. The force fell to 4.12 N after 20 ms and 0.51 N after 230 ms. Each value is the magnitude of the vector sum of the hand-on-ball contact forces exported from MuJoCo at 2 ms intervals. The blue arrow shows that force direction projected into the camera view. The ball approached the main load-bearing finger at 14.6° to the local inward normal. [Force samples](evidence/contact_force_4001_3.csv) · [Per-contact forces and positions](evidence/contact_points_4001_3.csv) · [Angle, coordinate definitions and archive checks](evidence/contact_force_4001_3.json).
+
+For the oral presentation, the [vector force curve](figures/contact-force.svg) and [paired simulation frames](figures/contact-force-frames.jpg) show the same catch. The [archived trial outcomes](../results/perception_audit/trials_predictive_contact.csv) and [original simulation entry point](../experiments/render_final.py) identify the replay.
 
 ![Approach and hold for a descending ball at left and a rising ball at right. Cyan dots are delivered camera observations and magenta marks the MPC target.](figures/two-mobile-intercepts.jpg)
 
