@@ -1,0 +1,6 @@
+{
+  "fixed": {"seed": 16821, "policy": "raised", "period_s": 2.5, "terminal_screen": false},
+  "mobile": {"seed": 18891, "policy": "k75-tactile", "terminal_screen": false},
+  "dual": {"seed": 15101, "policy": "anonymous", "family": "burst"},
+  "shape": {"seed": 21041, "object": "box", "policies": {"box": "pose", "can": "visual115", "capsule": "pose"}, "profiles": {"box": "normal", "can": "noisy", "capsule": "normal"}}
+}
