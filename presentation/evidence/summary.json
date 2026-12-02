@@ -1,0 +1,336 @@
+{
+  "cart_slots": {
+    "base_motion": {
+      "common_launches": 115,
+      "common_totals": {
+        "locked": {
+          "held": 11,
+          "launched": 115,
+          "qualified": 10,
+          "touched": 31
+        },
+        "movable": {
+          "held": 26,
+          "launched": 115,
+          "qualified": 24,
+          "touched": 83
+        }
+      },
+      "far_slots": 64,
+      "far_totals": {
+        "locked": {
+          "held": 0,
+          "launched": 61,
+          "qualified": 0,
+          "touched": 0
+        },
+        "movable": {
+          "held": 13,
+          "launched": 59,
+          "qualified": 12,
+          "touched": 35
+        }
+      },
+      "scheduled_per_policy": 128,
+      "totals": {
+        "locked": {
+          "held": 11,
+          "launched": 122,
+          "qualified": 10,
+          "touched": 33
+        },
+        "movable": {
+          "held": 27,
+          "launched": 116,
+          "qualified": 25,
+          "touched": 84
+        }
+      }
+    },
+    "tracking_material": {
+      "common_launches": 107,
+      "common_totals": {
+        "id_full20": {
+          "held": 74,
+          "launched": 107,
+          "qualified": 64,
+          "touched": 105
+        },
+        "id_k75": {
+          "held": 81,
+          "launched": 107,
+          "qualified": 67,
+          "touched": 105
+        },
+        "pd_full20": {
+          "held": 49,
+          "launched": 107,
+          "qualified": 47,
+          "touched": 86
+        }
+      },
+      "qualified_paired_contrasts": {
+        "id_full20_minus_pd_full20": {
+          "delta_pp": 24.359,
+          "gained": 69,
+          "lost": 12
+        },
+        "id_k75_minus_id_full20": {
+          "delta_pp": 5.556,
+          "gained": 47,
+          "lost": 34
+        },
+        "id_k75_minus_pd_full20": {
+          "delta_pp": 29.915,
+          "gained": 82,
+          "lost": 12
+        }
+      },
+      "scheduled_per_policy": 234,
+      "totals": {
+        "id_full20": {
+          "held": 124,
+          "launched": 194,
+          "qualified": 105,
+          "touched": 189
+        },
+        "id_k75": {
+          "held": 137,
+          "launched": 214,
+          "qualified": 118,
+          "touched": 199
+        },
+        "pd_full20": {
+          "held": 50,
+          "launched": 117,
+          "qualified": 48,
+          "touched": 94
+        }
+      }
+    }
+  },
+  "control_sequences": {
+    "fixed_stiffness": {
+      "sequences": 32,
+      "totals": {
+        "finger_k75": {
+          "held": 58,
+          "launched": 192,
+          "qualified": 53,
+          "scheduled": 192,
+          "touched": 192
+        },
+        "full20": {
+          "held": 56,
+          "launched": 192,
+          "qualified": 51,
+          "scheduled": 192,
+          "touched": 192
+        }
+      }
+    },
+    "fixed_tracking": {
+      "sequences": 32,
+      "totals": {
+        "inverse": {
+          "held": 66,
+          "launched": 192,
+          "qualified": 56,
+          "scheduled": 192,
+          "touched": 192
+        },
+        "pd_gravity": {
+          "held": 64,
+          "launched": 192,
+          "qualified": 54,
+          "scheduled": 192,
+          "touched": 192
+        }
+      }
+    },
+    "mobile_stiffness": {
+      "sequences": 32,
+      "totals": {
+        "finger_k75": {
+          "held": 273,
+          "launched": 385,
+          "qualified": 240,
+          "scheduled": 416,
+          "touched": 374
+        },
+        "full20": {
+          "held": 227,
+          "launched": 385,
+          "qualified": 193,
+          "scheduled": 416,
+          "touched": 364
+        }
+      }
+    },
+    "mobile_torque_velocity": {
+      "sequences": 48,
+      "totals": {
+        "bias_velocity": {
+          "held": 276,
+          "launched": 500,
+          "qualified": 220,
+          "scheduled": 624,
+          "touched": 453
+        },
+        "inverse": {
+          "held": 325,
+          "launched": 520,
+          "qualified": 285,
+          "scheduled": 624,
+          "touched": 509
+        },
+        "inverse_no_velocity": {
+          "held": 138,
+          "launched": 379,
+          "qualified": 124,
+          "scheduled": 624,
+          "touched": 325
+        },
+        "pd_gravity": {
+          "held": 139,
+          "launched": 383,
+          "qualified": 126,
+          "scheduled": 624,
+          "touched": 290
+        }
+      },
+      "velocity_main_effect_pp": 20.433
+    },
+    "mobile_tracking": {
+      "sequences": 32,
+      "totals": {
+        "inverse": {
+          "held": 241,
+          "launched": 356,
+          "qualified": 213,
+          "scheduled": 416,
+          "touched": 347
+        },
+        "pd_gravity": {
+          "held": 112,
+          "launched": 291,
+          "qualified": 108,
+          "scheduled": 416,
+          "touched": 244
+        }
+      }
+    }
+  },
+  "dual_cart": {
+    "clean": {
+      "assigned": 77,
+      "held": 35,
+      "qualified": 28,
+      "qualified_per_minute": 11.006,
+      "seconds": 152.65,
+      "sequences": 8,
+      "throws": 156,
+      "touched": 77
+    },
+    "noisy": {
+      "assigned": 83,
+      "held": 41,
+      "qualified": 20,
+      "qualified_per_minute": 7.861,
+      "seconds": 152.65,
+      "sequences": 8,
+      "throws": 156,
+      "touched": 79
+    }
+  },
+  "fixed_contact": {
+    "all": {
+      "blind_d20": {
+        "held": 70,
+        "qualified": 0,
+        "throws": 96
+      },
+      "pred_blind_d20": {
+        "held": 70,
+        "qualified": 37,
+        "throws": 96
+      }
+    },
+    "by_cohort": {
+      "confirmation": {
+        "blind_d20": {
+          "held": 50,
+          "qualified": 0,
+          "throws": 64
+        },
+        "pred_blind_d20": {
+          "held": 50,
+          "qualified": 26,
+          "throws": 64
+        }
+      },
+      "initial": {
+        "blind_d20": {
+          "held": 20,
+          "qualified": 0,
+          "throws": 32
+        },
+        "pred_blind_d20": {
+          "held": 20,
+          "qualified": 11,
+          "throws": 32
+        }
+      }
+    },
+    "by_condition": {
+      "calm": {
+        "blind_d20": {
+          "held": 23,
+          "qualified": 0,
+          "throws": 24
+        },
+        "pred_blind_d20": {
+          "held": 23,
+          "qualified": 17,
+          "throws": 24
+        }
+      },
+      "gust": {
+        "blind_d20": {
+          "held": 12,
+          "qualified": 0,
+          "throws": 24
+        },
+        "pred_blind_d20": {
+          "held": 12,
+          "qualified": 2,
+          "throws": 24
+        }
+      },
+      "rotating_objects": {
+        "blind_d20": {
+          "held": 19,
+          "qualified": 0,
+          "throws": 24
+        },
+        "pred_blind_d20": {
+          "held": 21,
+          "qualified": 11,
+          "throws": 24
+        }
+      },
+      "steady": {
+        "blind_d20": {
+          "held": 16,
+          "qualified": 0,
+          "throws": 24
+        },
+        "pred_blind_d20": {
+          "held": 14,
+          "qualified": 7,
+          "throws": 24
+        }
+      }
+    }
+  }
+}
