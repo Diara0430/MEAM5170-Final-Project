@@ -1,6 +1,8 @@
-# Robotic catching · poster and presentation materials
+# Real-Time Robotic Catching
 
-[Open the 40 × 30 inch group poster](group_00_poster_f26.pdf). The title and author fields are editable. The `00` in the print filename is the group-number placeholder.
+**MEAM 5170 · Group 24 · Tianyue Jia, Qianya Gao, and Xinyi Li**
+
+The team studied how a robot can use early flight observations to plan an intercept, soften contact, and retain an object within all seven joint limits. The contact diagram shows the approach angle relative to the palm, the normal and friction forces on the ball, and gravity. [Open the 40 × 30 inch poster](group_24_poster_f26.pdf).
 
 ![Approach and hold for a descending ball at left and a rising ball at right. Cyan dots are delivered camera observations and magenta marks the MPC target.](figures/two-mobile-intercepts.jpg)
 
@@ -9,6 +11,7 @@
 | Question | What the simulations showed | Figure or experiment |
 |---|---|---|
 | Does predicting contact make the catch easier on the arm? | On 96 new paired throws, both controllers held 70 objects for two seconds. Waiting for the delayed touch signal yielded 0 seven-joint-qualified holds. Predicting contact yielded 37, including 2 of 24 gust trials. The two independent cohorts gave 0→11/32 and 0→26/64. | [Editable figure](figures/contact-prediction.svg) · [Team contact controller](../results/perception_audit/README.md) |
+| At the same planned intercept, how does palm speed affect impact? | Of 40 held-out throws, 30 made contact at all three tested speed levels. Moving the palm faster along the incoming ball’s path lowered peak hand-on-ball force in the first 20 ms for 24 of those 30. The median paired changes from low to high were +0.282 m/s and −1.65 N. Across all 40 throws, the high-speed constraint yielded 16 qualified holds. A soft speed target at the same point and time yielded 21. | [Fixed-intercept speed experiment](../results/fixed_speed/README.md) · [Paired trial data](../results/fixed_speed/validation.csv) |
 | Where should the hand be soft? | On the team's 384 matched throws, soft fingertips alone gave 63 stable holds and 3 qualified. A full glove with a 20 ms contact time constant gave 290 stable holds and 246 qualified. This is simulated contact compliance, which needs hardware calibration. | [Team hand-padding comparison](../results/finger_model/README.md) · [Closure timing](../results/cushion/README.md) |
 | Which change helped the mobile arm? | With 234 scheduled slots per controller, bias-compensated PD qualified 48, inverse dynamics with planned-velocity feedforward qualified 105, and the same tracker with 25% lower finger stiffness qualified 118. On the 107 balls physically launched by every controller the counts were 47, 64 and 67. The extra stiffness gain has a paired 95% interval of −6.8 to +18.4 percentage points. | [Editable figure](figures/mobile-tracking.svg) · [Paired evidence](evidence/README.md) |
 | What limits two-cart throughput? | Across 156 throws in eight sequences, light camera noise gave 77 assignments and 28 qualified catches (11.0/min). With 4 mm noise and 10% dropped frames, there were 83 assignments and 20 qualified catches (7.9/min). | [Two-cart data](evidence/dual_cart_slots.csv) · [Assignment demo](media/two-cart-burst-assignment.mp4) |
