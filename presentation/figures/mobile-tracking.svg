@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg aria-labelledby="title desc" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 550" width="1100" height="550" role="img">
+  <title id="title">Mobile catches under the same MPC</title>
+  <desc id="desc">Each controller received 234 scheduled launch slots in the same 18 sequences.</desc>
+  <rect x="0" y="0" width="1100" height="550" fill="#ffffff" />
+  <text font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="34" text-anchor="start" x="40" y="56" fill="#183153">Mobile catches under the same MPC</text>
+  <text font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="20" text-anchor="start" x="40" y="94" fill="#41566B">Each controller received 234 scheduled launch slots in the same 18 sequences.</text>
+  <text font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" text-anchor="start" x="300.0" y="162" fill="#183153">Launched</text>
+  <text font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" text-anchor="start" x="556.6666666666667" y="162" fill="#183153">Stable holds</text>
+  <text font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" text-anchor="start" x="813.3333333333334" y="162" fill="#183153">Qualified holds</text>
+  <text font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="start" x="40" y="213.0" fill="#183153">Bias-compensated PD</text>
+  <rect x="300.0" y="194.0" width="167.66666666666669" height="16" fill="#E6ECEF" />
+  <rect x="300.0" y="194.0" width="83.83333333333334" height="16" fill="#728496" />
+  <text font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" text-anchor="start" x="479.6666666666667" y="212.0" fill="#183153">117</text>
+  <rect x="556.6666666666667" y="194.0" width="167.66666666666669" height="16" fill="#E6ECEF" />
+  <rect x="556.6666666666667" y="194.0" width="35.826210826210826" height="16" fill="#183153" />
+  <text font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" text-anchor="start" x="736.3333333333335" y="212.0" fill="#183153">50</text>
+  <rect x="813.3333333333334" y="194.0" width="167.66666666666669" height="16" fill="#E6ECEF" />
+  <rect x="813.3333333333334" y="194.0" width="34.3931623931624" height="16" fill="#007B78" />
+  <text font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" text-anchor="start" x="993.0" y="212.0" fill="#183153">48</text>
+  <text font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="start" x="40" y="291.3333333333333" fill="#183153">Full tracking</text>
+  <rect x="300.0" y="272.3333333333333" width="167.66666666666669" height="16" fill="#E6ECEF" />
+  <rect x="300.0" y="272.3333333333333" width="139.005698005698" height="16" fill="#728496" />
+  <text font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" text-anchor="start" x="479.6666666666667" y="290.3333333333333" fill="#183153">194</text>
+  <rect x="556.6666666666667" y="272.3333333333333" width="167.66666666666669" height="16" fill="#E6ECEF" />
+  <rect x="556.6666666666667" y="272.3333333333333" width="88.84900284900286" height="16" fill="#183153" />
+  <text font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" text-anchor="start" x="736.3333333333335" y="290.3333333333333" fill="#183153">124</text>
+  <rect x="813.3333333333334" y="272.3333333333333" width="167.66666666666669" height="16" fill="#E6ECEF" />
+  <rect x="813.3333333333334" y="272.3333333333333" width="75.23504273504275" height="16" fill="#007B78" />
+  <text font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" text-anchor="start" x="993.0" y="290.3333333333333" fill="#183153">105</text>
+  <text font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="start" x="40" y="369.66666666666663" fill="#183153">Full + softer fingers</text>
+  <rect x="300.0" y="350.66666666666663" width="167.66666666666669" height="16" fill="#E6ECEF" />
+  <rect x="300.0" y="350.66666666666663" width="153.33618233618236" height="16" fill="#728496" />
+  <text font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" text-anchor="start" x="479.6666666666667" y="368.66666666666663" fill="#183153">214</text>
+  <rect x="556.6666666666667" y="350.66666666666663" width="167.66666666666669" height="16" fill="#E6ECEF" />
+  <rect x="556.6666666666667" y="350.66666666666663" width="98.16381766381767" height="16" fill="#183153" />
+  <text font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" text-anchor="start" x="736.3333333333335" y="368.66666666666663" fill="#183153">137</text>
+  <rect x="813.3333333333334" y="350.66666666666663" width="167.66666666666669" height="16" fill="#E6ECEF" />
+  <rect x="813.3333333333334" y="350.66666666666663" width="84.54985754985755" height="16" fill="#007B78" />
+  <text font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" text-anchor="start" x="993.0" y="368.66666666666663" fill="#183153">118</text>
+  <text font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="19" text-anchor="start" x="40" y="461" fill="#41566B">Full tracking uses inverse dynamics and planned joint velocity. The last version lowers finger stiffness by 25%.</text>
+  <text font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="19" text-anchor="start" x="40" y="490" fill="#41566B">Of the 107 throws launched by all three controllers, 47, 64 and 67 qualified, respectively.</text>
+</svg>

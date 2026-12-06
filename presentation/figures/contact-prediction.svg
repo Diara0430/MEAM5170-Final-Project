@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg aria-labelledby="title desc" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 550" width="1100" height="550" role="img">
+  <title id="title">Predicted contact and seven-joint compliance</title>
+  <desc id="desc">Qualified two-second holds per 24 matched throws in each condition.</desc>
+  <rect x="0" y="0" width="1100" height="550" fill="#ffffff" />
+  <text font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="34" text-anchor="start" x="40" y="56" fill="#183153">Predicted contact and seven-joint compliance</text>
+  <text font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="20" text-anchor="start" x="40" y="94" fill="#41566B">Qualified two-second holds per 24 matched throws in each condition.</text>
+  <text font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" text-anchor="start" x="260.0" y="162" fill="#183153">Wait for sensed contact</text>
+  <text font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" text-anchor="start" x="665.0" y="162" fill="#183153">Model-predicted contact</text>
+  <text font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="start" x="40" y="213.0" fill="#183153">Calm ball</text>
+  <rect x="260.0" y="194.0" width="316.0" height="16" fill="#E6ECEF" />
+  <text font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" text-anchor="start" x="588.0" y="212.0" fill="#183153">0</text>
+  <rect x="665.0" y="194.0" width="316.0" height="16" fill="#E6ECEF" />
+  <rect x="665.0" y="194.0" width="223.83333333333334" height="16" fill="#007B78" />
+  <text font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" text-anchor="start" x="993.0" y="212.0" fill="#183153">17</text>
+  <text font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="start" x="40" y="271.75" fill="#183153">Steady wind</text>
+  <rect x="260.0" y="252.75" width="316.0" height="16" fill="#E6ECEF" />
+  <text font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" text-anchor="start" x="588.0" y="270.75" fill="#183153">0</text>
+  <rect x="665.0" y="252.75" width="316.0" height="16" fill="#E6ECEF" />
+  <rect x="665.0" y="252.75" width="92.16666666666667" height="16" fill="#007B78" />
+  <text font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" text-anchor="start" x="993.0" y="270.75" fill="#183153">7</text>
+  <text font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="start" x="40" y="330.5" fill="#183153">Gust</text>
+  <rect x="260.0" y="311.5" width="316.0" height="16" fill="#E6ECEF" />
+  <text font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" text-anchor="start" x="588.0" y="329.5" fill="#183153">0</text>
+  <rect x="665.0" y="311.5" width="316.0" height="16" fill="#E6ECEF" />
+  <rect x="665.0" y="311.5" width="26.333333333333332" height="16" fill="#007B78" />
+  <text font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" text-anchor="start" x="993.0" y="329.5" fill="#183153">2</text>
+  <text font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="start" x="40" y="389.25" fill="#183153">Rotating objects</text>
+  <rect x="260.0" y="370.25" width="316.0" height="16" fill="#E6ECEF" />
+  <text font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" text-anchor="start" x="588.0" y="388.25" fill="#183153">0</text>
+  <rect x="665.0" y="370.25" width="316.0" height="16" fill="#E6ECEF" />
+  <rect x="665.0" y="370.25" width="144.83333333333334" height="16" fill="#007B78" />
+  <text font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" text-anchor="start" x="993.0" y="388.25" fill="#183153">11</text>
+  <text font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="19" text-anchor="start" x="40" y="461" fill="#41566B">Both policies held 70 of 96 throws. Qualified holds increased from 0 to 37.</text>
+  <text font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="19" text-anchor="start" x="40" y="490" fill="#41566B">Both use 20 ms contact latency. On detection, the waiting controller receives simulated object state.</text>
+</svg>
