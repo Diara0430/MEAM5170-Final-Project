@@ -1,0 +1,5 @@
+group,outcome,n,baseline,window,lost,gained,p_unadjusted
+scanned,held,384,268,271,14,17,0.720100131817162
+scanned,qualified,384,98,126,18,46,0.0006173782640671298
+original,held,192,177,175,4,2,0.6875
+original,qualified,192,81,96,8,23,0.010673840530216694

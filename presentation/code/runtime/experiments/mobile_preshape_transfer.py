@@ -9,7 +9,7 @@ from statistics import median
 import numpy as np
 
 from experiments.fast_retention_catch import GATE_M_S, PRESHAPE_RAD
-from experiments.learned_velocity_match import ROOT
+from experiments.run_paths import ROOT
 from experiments.single_arm_paired_validation import fresh_tape, run_policy, summarize
 from experiments.speed_range_catch import FLAT, RISE, SPEED_GROUPS, varied_front
 

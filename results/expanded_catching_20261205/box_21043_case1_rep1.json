@@ -1,0 +1,133 @@
+{
+  "platform": "shape",
+  "object": "box",
+  "seed": 21043,
+  "policy": "pose",
+  "profile": "normal",
+  "scheduled": 1,
+  "launchers": [
+    {
+      "case": 1,
+      "position_m": [
+        1.4413182965572067,
+        -0.0015521204329606193,
+        0.944577177872197
+      ],
+      "velocity_m_s": [
+        -1.0272118710080207,
+        0.009195230393000757,
+        4.995865615097845
+      ],
+      "quaternion_wxyz": [
+        -0.26444284301127235,
+        -0.4593385244696569,
+        -0.34721919194120054,
+        0.773638762902851
+      ],
+      "angular_velocity_rad_s": [
+        1.6455800874356235,
+        -2.229463447999373,
+        1.1495907575611912
+      ]
+    }
+  ],
+  "material": null,
+  "score": {
+    "scheduled": 1,
+    "launched": 1,
+    "observed": 1,
+    "touched": 1,
+    "held": 1,
+    "qualified": 1
+  },
+  "rows": [
+    {
+      "close_reason": "contact",
+      "close_minus_contact_ms": 2.0000000000000018,
+      "last_target_fraction": 0.3,
+      "last_predicted_speed": 5.397453172946298,
+      "measured_fraction": 0.06283612947857878,
+      "actual_tilt_deg": 0.43918181491251607,
+      "contact_ball_speed": 5.422447190646643,
+      "physical_hold": 1,
+      "first_application_s": 0.22000000000000017,
+      "first_selected_s": 1.0417701325472501,
+      "first_planned_height_offset_m": 0.021666666666666945,
+      "seed": 21043,
+      "scenario": 1,
+      "kind": "long_arc",
+      "mode": "mpc_match",
+      "accepted": 1,
+      "contacted": 1,
+      "held": 1,
+      "qualified": 1,
+      "first_contact_s": 1.0520000000000007,
+      "close_s": 1.0540000000000007,
+      "precontact_ball_velocity": [
+        -1.0272118710080207,
+        0.009195230393000757,
+        -5.3242543849021615
+      ],
+      "first_normal_relative_speed_m_s": 4.582895873097936,
+      "peak_normal_first100ms_N": 386.61624395860343,
+      "normal_impulse_first100ms_Ns": 25.651509157001254,
+      "drift_mm": 5.133241260256131,
+      "peak_speed": 0.709938274101429,
+      "peak_accel": 3.7728483822266066,
+      "force_fraction": 0.5824270810708867,
+      "joint_margin_rad": 0.02118729295589894,
+      "stop_fallbacks": 0,
+      "qp_calls": 45,
+      "qp_overruns": 7,
+      "plans_applied": 32,
+      "policy": "track_reserve_edge",
+      "peak_contact20_accel": 3.6508536360327914,
+      "impulse20_Ns": 0.29680546845768707,
+      "impact20_peak_N": 31.43856173170043,
+      "near_steps": 12,
+      "onset_in_preview_region": 1,
+      "peak_flight_accel": 3.7728483822266066,
+      "near_overruns": 0,
+      "near_p95_ms": 0.6622749962843953,
+      "last_near_step_ms": 0.708199993823655,
+      "onset_poststep_error_mm": 1.5811333250991564,
+      "deadline_misses": 0,
+      "command_count": 1676,
+      "onset_deadline_missed": 0,
+      "profile": "normal",
+      "camera_max_ms": 0.16250000044237822,
+      "offset_trials": 0,
+      "offset_deliveries": 0,
+      "first_offset_s": null,
+      "first_parts": "hand/mcp_joint_2|hand/mcp_joint_3|hand/palm_lower",
+      "first_dominant": "hand/mcp_joint_2",
+      "peak_axis": 6,
+      "peak_ms": 12.0,
+      "breach_axes": "",
+      "breach_ms": null,
+      "breach_dominant": "",
+      "trace_peak": 3.6508536360327914,
+      "palm_travel_mm": 55.83542431404353,
+      "onset_pose_error_deg": 1.0646568363881042,
+      "forecast_100ms_error_deg": 2.84970973806071,
+      "forecast_100ms_position_mm": 1.3374942848392717,
+      "hold_rotation_deg": 11.641315901822253,
+      "shape": "box",
+      "method": "pose",
+      "grasp": "original",
+      "box_width_mm": null,
+      "slip_steps": 0,
+      "spin_rad_s": 3.0000000000000004,
+      "launch_q0": -0.26444284301127235,
+      "launch_q1": -0.4593385244696569,
+      "launch_q2": -0.34721919194120054,
+      "launch_q3": 0.773638762902851,
+      "camera": {
+        "forecast_s": 0.16000000000000011,
+        "first_observed_s": 0.0,
+        "last_observed_s": 0.1400000000000001,
+        "latency_s": 0.02
+      }
+    }
+  ]
+}

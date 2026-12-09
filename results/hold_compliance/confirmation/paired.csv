@@ -1,0 +1,5 @@
+group,config,outcome,n,baseline_only,candidate_only,p_exact
+test,hold_g75_t300,held,384,2,4,0.6875
+test,hold_g75_t300,qualified,384,0,1,1.0
+original,hold_g75_t300,held,192,3,2,1.0
+original,hold_g75_t300,qualified,192,1,1,1.0

@@ -18,7 +18,7 @@ from controllers.sphere_cage import SphereCageClosure
 from experiments.continuous_front_catch import CadenceViolation, home_data, run_observed_sequence
 from experiments.fast_retention_catch import FastPreshape, MobileCaptureTrace, PRESHAPE_RAD
 from experiments.front_catch import FRONT, PLANES_M, POSTURES
-from experiments.learned_velocity_match import ROOT
+from experiments.run_paths import ROOT
 from experiments.level_observed_catch import SHOTS as FRONT_SHOTS
 from experiments.level_observed_catch import launch_conditions as front_launch
 from experiments.mixed_mobile_observed_catch import MixedCatchMPC, prepare_sequence, short_launch

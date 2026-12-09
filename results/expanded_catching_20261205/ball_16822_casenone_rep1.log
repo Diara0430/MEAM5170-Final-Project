@@ -1,0 +1,18 @@
+STDOUT
+{
+  "platform": "fixed",
+  "policy": "raised",
+  "seed": 16822,
+  "terminal_screen": false,
+  "scheduled": 1,
+  "score": {
+    "scheduled": 1,
+    "launched": 1,
+    "observed": 1,
+    "touched": 1,
+    "held": 0,
+    "qualified": 0
+  }
+}
+
+STDERR

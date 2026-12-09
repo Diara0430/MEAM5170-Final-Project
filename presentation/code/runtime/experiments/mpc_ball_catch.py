@@ -8,6 +8,7 @@ from hashlib import sha256
 from pathlib import Path
 from statistics import median
 import sys
+import time
 
 import mujoco
 import numpy as np
@@ -15,6 +16,7 @@ import numpy as np
 if __package__ in (None, ""):
     sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from controllers.ball_observer import crossing_durations
+from controllers import timing
 from controllers.arm_reference_tracker import ArmReferenceTracker
 from controllers.catching_mpc import CatchingMPC,AccelerationReference,braking_reference
 from controllers.catch_approach import EntryTrigger
@@ -42,7 +44,12 @@ def run_case(model,p,v,scenario,kind,seed,mode,step_observer=None,solver_schedul
              continuous_state=None, release_after=None, intercept_origin=None, release_motion=None,
              base_controller=None, release_dwell=None, release_motion_delay=.16, release_reset=None,
              early_release_motion=None, arm_acceleration_observer=None, observed_tactile_fallback=None,
-             visual_brake_factory=None):
+             visual_brake_factory=None, contact_detection_delay=0., post_contact_object='truth'):
+    if not 0. <= contact_detection_delay <= .1 or post_contact_object not in ('truth', 'predictive'):
+        raise ValueError('Invalid delayed contact configuration')
+    predictive = post_contact_object == 'predictive'
+    if predictive and observer is None:
+        raise ValueError('Predictive contact requires the flight observer')
     if not np.isfinite(closure_duration) or closure_duration<=0:
         raise ValueError("Closure duration must be positive")
     if buffer_factory is not None and follow_through is not None:
@@ -108,6 +115,8 @@ def run_case(model,p,v,scenario,kind,seed,mode,step_observer=None,solver_schedul
         mujoco.mj_forward(model, data)
     rotation_track = getattr(observer, "rotation_track", None)
     tracker=ArmReferenceTracker(model) if tracker_factory is None else tracker_factory(model)
+    if predictive and hasattr(tracker, 'enabled'):
+        tracker.enabled = False
     if getattr(base_controller, "checked_handover", False):
         tracker.checked_handover = True
         tracker.refine = False
@@ -162,6 +171,10 @@ def run_case(model,p,v,scenario,kind,seed,mode,step_observer=None,solver_schedul
     braking_start=braking_reason=None
     buffering_started=False
     first_contact=close=origin=None
+    shadow_engaged = False
+    shadow_contact = None
+    shadow_object, shadow_velocity = np.zeros(7), np.zeros(6)
+    shadow_step = mujoco.MjData(model) if predictive else None
     precontact_ball_velocity = None
     normal_speed=None
     grounded=False;continuous=True
@@ -196,10 +209,12 @@ def run_case(model,p,v,scenario,kind,seed,mode,step_observer=None,solver_schedul
                        first_contact + 2.3 if first_contact is not None else flight_deadline) - dt/2:
         t=float(data.time)
         releasing = sequence and t >= release_at - 1.e-9
+        known = first_contact if first_contact is not None and t >= first_contact + contact_detection_delay - 1.e-10 else None
+        arm_known = known if shadow_contact is None else shadow_contact if known is None else min(known, shadow_contact)
         camera_tick = round(t/dt) % tick == 0
         control_data = data
-        if observer is not None and first_contact is None and not (sequence and (grounded or releasing)):
-            if camera_tick:
+        if observer is not None and (first_contact is None or predictive) and not (sequence and (grounded or releasing)):
+            if camera_tick and known is None:
                 if rotation_track is not None:
                     rotation_track.sample(t, data.joint("flight").qpos[3:])
                 estimate = observer.sample(t, data.joint("flight").qpos[:3])
@@ -213,10 +228,28 @@ def run_case(model,p,v,scenario,kind,seed,mode,step_observer=None,solver_schedul
             mujoco.mj_copyData(robot_view, model, data)
             robot_view.joint("flight").qpos[:] = [4., 4., 4., 1., 0., 0., 0.]
             robot_view.joint("flight").qvel[:] = 0.
+            if predictive and observer.estimate is not None:
+                # The model may use the *estimated* disturbance, never the
+                # simulator's true externally applied wind force.
+                ball_body = model.body('projectile')
+                robot_view.xfrc_applied[ball_body.id, :] = 0.
+                robot_view.xfrc_applied[ball_body.id, :3] = float(ball_body.mass[0]) * (
+                    observer.estimate.gravity - model.opt.gravity)
+                p_est, v_est = observer.estimate.at(t)
+                if not shadow_engaged:
+                    palm_now = data.body(palm)
+                    delta = p_est - (palm_now.xpos + palm_now.xmat.reshape(3, 3) @ mpc.checker.local_capture)
+                    shadow_engaged = bool(delta @ delta <= .10**2 and v_est @ palm_now.xmat.reshape(3, 3)[:, 2] > 0.)
+                if shadow_engaged:
+                    if shadow_contact is None:
+                        shadow_object[:] = [*p_est, 1., 0., 0., 0.]
+                        shadow_velocity[:] = [*v_est, 0., 0., 0.]
+                    robot_view.joint('flight').qpos[:] = shadow_object
+                    robot_view.joint('flight').qvel[:] = shadow_velocity
             mujoco.mj_forward(model, robot_view)
             control_data = robot_view
         if base_controller is not None:
-            estimate = observer.estimate if first_contact is None and not grounded and not releasing else None
+            estimate = observer.estimate if (known is None if predictive else first_contact is None) and not grounded and not releasing else None
             base_controller.command(control_data, t, estimate)
             if getattr(base_controller, "arm_feedforward", False):
                 tracker.base_acceleration = (base_controller.dofs, base_controller.commanded_acceleration(t))
@@ -228,7 +261,13 @@ def run_case(model,p,v,scenario,kind,seed,mode,step_observer=None,solver_schedul
                 if short_crossings:
                     nominal = short_crossings[len(short_crossings) // 2]
         if active and not (sequence and (grounded or releasing)):
-            if first_contact is not None and (not braking or (buffer_factory is not None and not buffering_started)):
+            aborted = bool(getattr(base_controller, "abort_catch", False))
+            if aborted:
+                pending=None; accepted=False
+                if not braking:
+                    reference=stop_reference(t);braking=True
+                    braking_start,braking_reason=t,"base_deadline_abort"
+            if arm_known is not None and (not braking or (buffer_factory is not None and not buffering_started)):
                 reference=(stop_reference(t) if buffer_factory is None else
                            buffer_factory(model,data,t,velocity))
                 pending=None;braking=True
@@ -248,7 +287,7 @@ def run_case(model,p,v,scenario,kind,seed,mode,step_observer=None,solver_schedul
                     mpc.on_applied(reference, t)
                 if first_applied is None:
                     first_applied, first_application_time = reference, t
-            if not braking and first_contact is None and camera_tick and nominal is not None and t < nominal + .25:
+            if not braking and (known is None if predictive else first_contact is None) and camera_tick and nominal is not None and t < nominal + .25:
                 if observer is None:
                     position, velocity = data.joint("flight").qpos[:3], data.joint("flight").qvel[:3]
                     durations = None
@@ -265,24 +304,27 @@ def run_case(model,p,v,scenario,kind,seed,mode,step_observer=None,solver_schedul
                                  for offset in height_offsets]
                         durations = [stamp-t-mpc.period for stamp in times if stamp is not None
                                      and .10 <= stamp-t-mpc.period <= 1.20]
+                solve_cpu_start = time.process_time()
                 plan,info=mpc.solve(control_data,position,velocity,t,reference,durations=durations)
+                solve_cpu = time.process_time() - solve_cpu_start
                 measured_overrun=info["wall_s"]>mpc.period
                 # 诊断回放可使用已记录的决策，隔离记录开销对控制时序的影响。
                 step=round(t/dt)
                 extending=solver_schedule is not None and step not in solver_schedule
                 if extending and not allow_schedule_extension:raise ValueError("Recorded solver schedule ended before contact")
-                missed=measured_overrun if solver_schedule is None or extending else solver_schedule[step]
+                missed=(measured_overrun and timing.mode() != 'fixed') if solver_schedule is None or extending else solver_schedule[step]
                 overrun+=int(missed)
                 solves.append(dict(seed=seed,scenario=scenario,kind=kind,mode=mode,time_s=t,
-                    wall_ms=1000*info["wall_s"],feasible=info["feasible_candidates"],overrun=int(missed),
-                    measured_overrun=int(measured_overrun),decision_source="measured_extension" if extending else "measured" if solver_schedule is None else "recorded"))
+                    wall_ms=1000*info["wall_s"],cpu_ms=1000*solve_cpu,feasible=info["feasible_candidates"],overrun=int(missed),
+                    measured_overrun=int(measured_overrun),decision_source=("fixed" if timing.mode() == 'fixed' and solver_schedule is None
+                        else "measured_extension" if extending else "measured" if solver_schedule is None else "recorded")))
                 if not missed and plan is not None:
                     pending=plan
-        if close is None:
-            trigger=t>=nominal-.04 if mode=="static_predict" else first_contact is not None
+        if close is None and not getattr(base_controller, "abort_catch", False):
+            trigger=t>=nominal-.04 if mode=="static_predict" else known is not None
             reason = None
             if entry is not None and accepted:
-                reason = entry.decision(model, data, t, first_contact)
+                reason = entry.decision(model, data, t, known)
                 trigger = reason is not None
             if trigger and accepted:
                 close=t
@@ -376,10 +418,23 @@ def run_case(model,p,v,scenario,kind,seed,mode,step_observer=None,solver_schedul
             if not releasing and visual_brake.first_committed is not None and visual_brake.first_effective_command is None:
                 visual_brake.mark_effective_command(t, not np.array_equal(tracker.previous_control, control_data.ctrl[tracker.ids]))
         if control_data is not data:
-            data.ctrl[:] = control_data.ctrl
+            if predictive and close is not None and not releasing:
+                data.ctrl[tracker.ids] = control_data.ctrl[tracker.ids]
+                if base_controller is not None:
+                    data.ctrl[base_controller.ids] = control_data.ctrl[base_controller.ids]
+            else:
+                data.ctrl[:] = control_data.ctrl
         velocity=data.qvel.copy()
         if pre_step_observer is not None:
             pre_step_observer(model, data)
+        if predictive and shadow_engaged and not releasing:
+            mujoco.mj_copyData(shadow_step, model, robot_view)
+            shadow_step.ctrl[:] = data.ctrl
+            mujoco.mj_step(model, shadow_step)
+            shadow_object[:] = shadow_step.joint('flight').qpos
+            shadow_velocity[:] = shadow_step.joint('flight').qvel
+            if shadow_contact is None and contacts_with(shadow_step, projectile) & hand_geoms:
+                shadow_contact = t
         mujoco.mj_step(model,data)
         if release_reset is not None and releasing:
             release_reset.sample(data)
@@ -402,7 +457,7 @@ def run_case(model,p,v,scenario,kind,seed,mode,step_observer=None,solver_schedul
                 if contact_ball_speed > 1e-9:
                     measured_fraction = float((jac @ velocity) @ ball_velocity / contact_ball_speed**2)
                 actual_tilt = float(np.rad2deg(np.arccos(np.clip(rotation[:, 2] @ mpc.orientation[:, 2], -1., 1.))))
-        if hand_controller is not None and (observer is None or first_contact is not None):
+        if hand_controller is not None and (observer is None or known is not None or (not predictive and first_contact is not None)):
             # 已解出的真实接触力只影响下一物理步，避免使用未来接触信息。
             hand_controller.observe(model,data,velocity=velocity)
         if first_contact is not None and t<first_contact+.1-1e-10:

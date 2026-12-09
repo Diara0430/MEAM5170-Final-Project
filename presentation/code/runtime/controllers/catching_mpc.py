@@ -66,6 +66,7 @@ class AccelerationReference:
 class CatchingMPC:
     period=.020
     default_terminal_screen = False
+    fast_demo = False
 
     def __init__(self,model,data,velocity_match=.2,acceleration_limit=4.,follow_through=None,approach=None,velocity_selection=None, *,
                  planning_speed_limit=1., orientation_tolerance=.03, contact_selector=None, workspace_body=None,
@@ -121,8 +122,9 @@ class CatchingMPC:
         return early_position, early_velocity
 
     def solve(self,data,p,v,now,previous,durations=None, *, fixed_target=None, speed_request=None,
-              terminal_velocity=None):
+              terminal_velocity=None, _relaxed=False):
         start=time.perf_counter()
+        terminal_tolerance = .08 if _relaxed else .005
         profile = getattr(self, "planning_profile", None)
         problem_probe = getattr(self, "planning_problem_probe", None)
         candidate_counts = getattr(self, "planning_candidate_counts", None)
@@ -165,8 +167,10 @@ class CatchingMPC:
         zero_velocity_error = np.zeros(3) if optimized_timing else None
         for duration in durations:
             flight_time=lag+duration
-            point=p+v*flight_time+.5*m.opt.gravity*flight_time**2
-            incoming=v+m.opt.gravity*flight_time
+            ball_acceleration = getattr(self, 'ball_acceleration', None)
+            ball_acceleration = m.opt.gravity if ball_acceleration is None else ball_acceleration
+            point=p+v*flight_time+.5*ball_acceleration*flight_time**2
+            incoming=v+ball_acceleration*flight_time
             if fixed_target is not None:
                 point, incoming = fixed_target
             elif adjust_target is not None:
@@ -204,7 +208,7 @@ class CatchingMPC:
             # to see every ordinary candidate.
             if self.certified_terminal_screen and self.contact_selector is None and problem_probe is None:
                 self.terminal_screen_tested += 1
-                if (outside_terminal_box(a_pos, b_pos, .005, self.acceleration_limit)
+                if (outside_terminal_box(a_pos, b_pos, terminal_tolerance, self.acceleration_limit)
                         or outside_terminal_box(a_rot, b_rot, self.orientation_tolerance, self.acceleration_limit)):
                     self.terminal_screen_rejected += 1
                     continue
@@ -274,8 +278,8 @@ class CatchingMPC:
                 lower.extend((ck.lower-q0-v0*t,-self.planning_speed_limit-v0))
                 upper.extend((ck.upper-q0-v0*t,self.planning_speed_limit-v0))
             constraint.extend((a_pos,a_rot))
-            lower.extend((b_pos-.005,b_rot-self.orientation_tolerance))
-            upper.extend((b_pos+.005,b_rot+self.orientation_tolerance))
+            lower.extend((b_pos-terminal_tolerance,b_rot-self.orientation_tolerance))
+            upper.extend((b_pos+terminal_tolerance,b_rot+self.orientation_tolerance))
             if speed_request is not None:
                 projection, requested = speed_request
                 constraint.append((projection @ vmap).reshape(1,-1))
@@ -292,7 +296,11 @@ class CatchingMPC:
                 problem_probe(margin_s, matrix, linear, a, lo, hi)
             if profile is not None:
                 solver_start = time.perf_counter()
-            solver=osqp.OSQP()
+            if self.fast_demo:
+                from controllers.qp import new_solver
+                solver=new_solver()
+            else:
+                solver=osqp.OSQP()
             solver.setup(P=sparse.csc_matrix(2*matrix),q=2*linear,A=sparse.csc_matrix(a),l=lo,u=hi,
                          verbose=False,polishing=False,max_iter=2000,eps_abs=1e-5,eps_rel=1e-5)
             if self.last_solution is not None:
@@ -318,7 +326,14 @@ class CatchingMPC:
                     if candidate_counts is not None:
                         candidate_counts['braking_envelope'] += 1
                     continue
-            probe=mujoco.MjData(m);probe.qpos[:]=data.qpos
+            if self.fast_demo:
+                if not hasattr(self, '_demo_probe'):
+                    self._demo_probe=mujoco.MjData(m)
+                probe=self._demo_probe
+                mujoco.mj_resetData(m, probe)
+            else:
+                probe=mujoco.MjData(m)
+            probe.qpos[:]=data.qpos
             valid=True
             # 五点非线性运动学复核，不把线性化终点误差当作实际位置误差。
             for fraction in np.linspace(0,1,5):
@@ -335,7 +350,8 @@ class CatchingMPC:
                 continue
             end=probe.body(ck.palm)
             actual=end.xpos+end.xmat.reshape(3,3)@ck.local_capture
-            if np.linalg.norm(actual-point)>.012:
+            planned_end = point if not _relaxed else point-b_pos+a_pos@x
+            if np.linalg.norm(actual-planned_end)>.012:
                 if candidate_counts is not None:
                     candidate_counts['nonlinear_endpoint'] += 1
                 continue

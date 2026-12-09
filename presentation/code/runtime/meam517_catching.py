@@ -1,11 +1,15 @@
 """MEAM 5170 vision-guided single- and dual-arm catching in MuJoCo."""
 
 import argparse
-from contextlib import redirect_stdout
+from contextlib import ExitStack, redirect_stdout
+from functools import wraps
 from importlib import metadata
 import json
+import os
+import numpy as np
 from pathlib import Path
 import sys
+import time
 from unittest.mock import patch
 
 
@@ -17,6 +21,13 @@ DUAL_POLICIES = ('anonymous', 'anonymous-continuity')
 FAMILIES = ('burst', 'broad', 'mixed', 'split-wave', 'short-coverage')
 OBJECTS = ('box', 'can', 'capsule')
 EPS = 1.e-8
+
+
+def json_scalar(value):
+    """Convert NumPy scalar results to standard JSON values."""
+    if isinstance(value, np.generic):
+        return value.item()
+    raise TypeError(f"Unsupported JSON type: {type(value).__name__}")
 
 
 def nonnegative_int(text):
@@ -47,6 +58,14 @@ def parser_for(defaults):
     mobile = subs.add_parser('mobile', help='Single cart-mounted arm and hand with spherical objects')
     mobile.add_argument('--policy', choices=MOBILE_POLICIES, default=defaults['mobile']['policy'])
     mobile.add_argument('--shots', type=positive_int, choices=range(1, 14), default=13)
+    mobile.add_argument('--wind-estimate', action='store_true', help='Use wind-gated tracking and bounded fallback')
+    mobile.add_argument('--base-request', action='store_true', help='Move the cart only outside the 0.15 m arm radius')
+    mobile.add_argument('--base-deadline-guard', action='store_true', help='Abort and request a stop when the cart plan misses a revised deadline')
+    mobile.add_argument('--base-locked', action='store_true', help='Keep the cart at its launch pose for arm-only comparison')
+    mobile.add_argument('--base-replan', action='store_true', help='Native cart goal, replanned to each updated deadline (opt-in)')
+    mobile.add_argument('--predictive-contact', action='store_true', help='Predict contact and delay hand contact sensing by 20 ms')
+    mobile.add_argument('--wind-profile', choices=('calm', 'steady', 'gust', 'strong'), default='calm')
+    mobile.add_argument('--integration-audit', action='store_true', help='Record base requests, crossing and solve times')
     for key, sub in (('fixed', fixed), ('mobile', mobile)):
         sub.add_argument('--terminal-screen', action=argparse.BooleanOptionalAction,
                          default=defaults[key]['terminal_screen'], help='Use the optional bounded terminal screen')
@@ -62,10 +81,16 @@ def parser_for(defaults):
                         help='Archived pose, or the matched can-only visual cue and tactile comparator.')
     shapes.add_argument('--profile', choices=('normal', 'noisy'), default=None)
     shapes.add_argument('--cases', type=nonnegative_int, nargs='+', default=[0])
+    shapes.add_argument('--trace-dir', type=Path, help='Save diagnostic box timelines; instrumentation can affect measured timing')
     for sub in (fixed, mobile, dual, shapes):
         sub.add_argument('--seed', type=nonnegative_int, default=defaults[sub.prog.split()[-1]]['seed'])
         sub.add_argument('--output', type=Path, help='Save the full launcher and per-throw audit JSON')
         sub.add_argument('--plan-only', action='store_true', help='Compile scene and print fixture with zero simulation steps')
+    for sub in (fixed, mobile, shapes):
+        sub.add_argument('--timing', choices=('measured', 'fixed'), default=os.environ.get('MEAM_TIMING', 'measured'),
+                         help='Decision deadlines: measured wall time (default) or fixed for reproducible comparisons')
+        sub.add_argument('--fast-demo', action='store_true', help='Use checked demo allocation and solver setup optimizations')
+        sub.add_argument('--profile-times', action='store_true', help='Record per-call timings; fixed decision timing only')
     doctor = subs.add_parser('doctor', help='Verify imports, solver and bundled models without stepping physics')
     doctor.add_argument('--imports-only', action='store_true', help='Skip XML/mesh model compilation and small solver check')
     return parser
@@ -135,6 +160,7 @@ def fixed_trial(args):
 
 
 def mobile_trial(args):
+    from controllers import timing
     from experiments import mobile_plan_gated_confirmation as mobile
     from experiments import mobile_plan_gated_preshape as core
     from experiments.mobile_tactile_material_capture import VideoHand
@@ -143,6 +169,14 @@ def mobile_trial(args):
     from experiments.mixed_mobile_observed_catch import prepare_sequence, short_launch
     from experiments.single_arm_pad_numeric_live import material_profile, model_sha256
     from experiments.wide_observed_catch import launch_conditions
+
+    timing.set_mode(getattr(args, 'timing', 'measured'))
+    if args.base_deadline_guard and not args.base_request:
+        raise ValueError('--base-deadline-guard requires --base-request')
+    if args.base_replan and (args.base_request or args.base_locked):
+        raise ValueError('--base-replan replaces the native cart controller; do not combine it with --base-request/--base-locked')
+    if args.base_request and args.base_locked:
+        raise ValueError('Choose either a requested or a locked base')
 
     tape, groups = launch_tape(args.seed)
     tape, groups = tape[:args.shots], groups[:args.shots]
@@ -163,6 +197,12 @@ def mobile_trial(args):
     result = dict(platform='mobile', seed=args.seed, policy=args.policy, period_s=core.PERIOD_S, terminal_screen=args.terminal_screen,
                   scheduled=args.shots, launchers=tape, groups=groups, launcher_guard=guard, legal_launcher_prefix=len(world),
                   world_launchers=[[entry[0], *[x.tolist() for x in entry[1:]]] for entry in world], material=profile)
+    result.update(timing=args.timing, wind_profile=args.wind_profile, wind_estimate=args.wind_estimate,
+                  base_request=args.base_request, base_locked=args.base_locked, predictive_contact=args.predictive_contact)
+    if args.base_deadline_guard:
+        result['base_deadline_guard'] = True
+    if args.base_replan:
+        result['base_replan'] = True
     if args.plan_only:
         return result
 
@@ -172,6 +212,23 @@ def mobile_trial(args):
         _, actual = material_profile(model, material)
         if actual != profile:
             raise ValueError('Actual model differs from the preflight material calibration')
+        if args.wind_estimate:
+            from controllers.wind_track import WindTrack
+            kwargs['integration_sensor'] = WindTrack
+        kwargs['integration_audit'] = args.integration_audit
+        if args.wind_profile != 'calm':
+            from experiments.wind_profiles import wind_for
+            winds = {}
+            def wind_hook(m, state, info, index, start, p, v, target):
+                if index not in winds:
+                    horizontal_speed = float(np.linalg.norm(np.asarray(v)[:2]))
+                    duration = float(np.linalg.norm((np.asarray(target)-np.asarray(p))[:2]) / horizontal_speed)
+                    # wind_for is specified for flight times above 0.3 s. For short
+                    # frontal throws use its lower supported normalization time.
+                    winds[index] = wind_for(args.wind_profile, args.seed, index, max(.300001, duration))
+                body = m.body('projectile')
+                state.xfrc_applied[body.id, :3] = float(body.mass[0]) * winds[index].at(float(state.time)-start)
+            kwargs['integration_wind'] = wind_hook
         run = stock_sequence(model, data, launches, **kwargs)
         if model_sha256(model) != profile['configured_model_sha256']:
             raise ValueError('A rollout changed the compiled contact material')
@@ -182,7 +239,42 @@ def mobile_trial(args):
         run = dict(rows=[], cadence_failure=None, initial_state_sha256=None)
     else:
         hand = mobile.PlanGatedPreshape if args.policy == 'stock' else VideoHand
-        with patch.object(core, 'run_observed_sequence', with_material), patch.object(mobile, 'PlanGatedPreshape', hand):
+        if args.predictive_contact:
+            from controllers.blind_hand import blind
+            hand = blind(hand)
+        original_prepare = mobile.prepare_sequence
+        def prepare_integration():
+            from functools import partial
+            from experiments.mobile_base_integration import LoggedBase, RequestBase, GuardedRequestBase, LockedBase
+            model, data, options, planner = original_prepare()
+            if args.base_request or args.base_locked or args.integration_audit:
+                base_type = (GuardedRequestBase if args.base_deadline_guard else RequestBase) if args.base_request else LockedBase if args.base_locked else LoggedBase
+                base = base_type(model, options['intercept_origin'])
+                options = dict(options, base_controller=base)
+                planner = partial(planner.func, *planner.args, **dict(planner.keywords, base=base))
+            if args.base_replan:
+                from experiments.mobile_replan_base import ReplanBase
+                native = options['base_controller']
+                base = ReplanBase(model, options['intercept_origin'])
+                for name in ('arm_feedforward', 'checked_handover'):
+                    if hasattr(native, name):
+                        setattr(base, name, getattr(native, name))
+                options = dict(options, base_controller=base)
+                planner = partial(planner.func, *planner.args, **dict(planner.keywords, base=base))
+            return model, data, options, planner
+        from experiments.mobile_base_integration import WindMobileMPC
+        planner_class = WindMobileMPC if args.wind_estimate else mobile.PlanGatedMPC
+        original_release_options = mobile.release_options
+        def release_integration(*call_args, **call_kwargs):
+            options = original_release_options(*call_args, **call_kwargs)
+            if args.integration_audit:
+                options['record_solver_times'] = True
+            if args.predictive_contact:
+                options.update(contact_detection_delay=.020, post_contact_object='predictive')
+            return options
+        with patch.object(core, 'run_observed_sequence', with_material), patch.object(mobile, 'PlanGatedPreshape', hand), \
+             patch.object(mobile, 'prepare_sequence', prepare_integration), patch.object(mobile, 'PlanGatedMPC', planner_class), \
+             patch.object(mobile, 'release_options', release_integration):
             run = mobile.run_policy(args.seed, runnable, 'plan_gated')
     run['unlaunched'] = [dict(shot=i+1, scheduled_s=i*core.PERIOD_S, reason='physical_cadence_stopped' if run['cadence_failure']
                               else 'insufficient_floor_clearance' if i == len(world) else 'launcher_stopped_after_unsafe_slot')
@@ -229,6 +321,8 @@ def shape_trial(args):
     from scene_setup.round_objects import build_round_scene
     from scene_setup.scene import build_scene
 
+    if args.trace_dir is not None and args.object != 'box':
+        raise ValueError('Timeline recording is currently available only for box trials')
     mode = args.policy or config()['shape']['policies'][args.object]
     paired_can = mode in ('visual115', 'tactile-stock')
     if paired_can and args.object != 'can':
@@ -259,8 +353,14 @@ def shape_trial(args):
         if args.plan_only:
             continue
         first = {}
+        audit = None
+        if args.trace_dir is not None:
+            from box_timeline import BoxTimeline
+            audit = BoxTimeline(model, args.seed, case, args.trace_dir)
 
         def observe(_, data, info, observer, tracker):
+            if audit is not None:
+                audit.record(model, data, info)
             if not first and observer.estimate is not None:
                 last_capture = float(observer.frames[-1][0])
                 forecast_s = float(observer.estimate.time)
@@ -286,8 +386,28 @@ def shape_trial(args):
                 raise ValueError('A rollout changed the evaluated glove material')
             rows.append(dict(row, camera=first or None))
         elif args.object == 'box':
-            row = shape_catch.simulate(model, args.seed, case, p, v, profile, mode,
-                                       grasp='original', record_frame=observe)
+            if audit is None:
+                row = shape_catch.simulate(model, args.seed, case, p, v, profile, mode,
+                                           grasp='original', record_frame=observe)
+            else:
+                from experiments import contact_preview
+                original_run = contact_preview.run_case
+
+                def traced_run(*call_args, **call_kwargs):
+                    previous = call_kwargs.get('step_observer')
+
+                    def both(*values):
+                        if previous is not None:
+                            previous(*values)
+                        audit.record_motion(*values)
+
+                    call_kwargs['step_observer'] = both
+                    return original_run(*call_args, **call_kwargs)
+
+                with patch.object(contact_preview, 'run_case', traced_run):
+                    row = shape_catch.simulate(model, args.seed, case, p, v, profile, mode,
+                                               grasp='original', record_frame=observe)
+                audit.save()
             rows.append(dict(row, camera=first or None))
         else:
             rows.append(round_object_catch.simulate(model, args.object, args.seed, case, (p, v), attitude, mode,
@@ -345,9 +465,35 @@ def main(argv=None):
     if args.command == 'doctor':
         print(json.dumps(doctor(args.imports_only), indent=2, allow_nan=False))
         return
+    from controllers import timing
+    timing.set_mode(getattr(args, 'timing', 'measured'))
     runner = {'fixed': fixed_trial, 'mobile': mobile_trial, 'dual': dual_trial, 'shape': shape_trial}[args.command]
+    from controllers.catching_mpc import CatchingMPC
+    from controllers.sphere_cage import SphereCageClosure
+    from controllers.deadline_arm_filter import DeadlineArmFilter
+    if getattr(args, 'profile_times', False) and args.timing != 'fixed':
+        raise ValueError('--profile-times requires --timing fixed; instrumentation changes measured deadlines')
+    profile_rows = []
+    def timed(original, label):
+        @wraps(original)
+        def wrapped(*args, **kwargs):
+            cpu, wall = time.process_time_ns(), time.perf_counter_ns()
+            try:
+                return original(*args, **kwargs)
+            finally:
+                profile_rows.append(dict(component=label, cpu_ms=(time.process_time_ns()-cpu)/1.e6,
+                                         wall_ms=(time.perf_counter_ns()-wall)/1.e6))
+        return wrapped
     # Legacy per-shot diagnostics stay visible on stderr; stdout is valid JSON.
-    with redirect_stdout(sys.stderr):
+    with ExitStack() as stack:
+        stack.enter_context(redirect_stdout(sys.stderr))
+        stack.enter_context(patch.object(CatchingMPC, 'fast_demo', getattr(args, 'fast_demo', False)))
+        stack.enter_context(patch.object(SphereCageClosure, 'fast_demo', getattr(args, 'fast_demo', False)))
+        if getattr(args, 'profile_times', False):
+            for cls, name, label in ((CatchingMPC, 'solve', 'mpc'),
+                                     (DeadlineArmFilter, 'command', 'arm_filter'),
+                                     (SphereCageClosure, 'command', 'hand')):
+                stack.enter_context(patch.object(cls, name, timed(getattr(cls, name), label)))
         if args.command in ('fixed', 'mobile'):
             from controllers.catching_mpc import CatchingMPC
 
@@ -355,7 +501,9 @@ def main(argv=None):
                 result = runner(args)
         else:
             result = runner(args)
-    document = json.dumps(result, indent=2, allow_nan=False) + '\n'
+    if getattr(args, 'profile_times', False):
+        result['compute_profile'] = profile_rows
+    document = json.dumps(result, indent=2, allow_nan=False, default=json_scalar) + '\n'
     if args.output is not None:
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(document, encoding='utf-8')

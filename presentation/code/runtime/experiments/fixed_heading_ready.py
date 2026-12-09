@@ -17,7 +17,7 @@ from experiments.fixed_grasp_factorial import counts
 from experiments.fixed_heading_generalization import ANGLE_BANDS, angle_band, plan
 from experiments.fixed_preshape_tactile_confirmation import PERIOD_S, PreshapeTouchTrace, run_policy
 from experiments.front_catch import POSTURES
-from experiments.learned_velocity_match import ROOT
+from experiments.run_paths import ROOT
 from experiments.level_observed_catch import UnsafeFrontLaunch, launch_conditions
 from experiments.observed_long_arc import capture_center
 from experiments.single_arm_evidence_audit import cluster_interval, rows_pair, scores

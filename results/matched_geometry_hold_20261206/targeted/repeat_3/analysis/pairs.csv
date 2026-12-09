@@ -1,0 +1,2 @@
+seed,case,original_held,active_held,original_qualified,active_qualified,original_drift_mm,active_drift_mm,drift_change_mm,original_accel,active_accel,accel_change,original_tangent_mm_s,active_tangent_mm_s,tangent_change_mm_s,delivered_steps,selected_mask,repeat_held,shadow_held
+21042,0,1,1,0,0,10.925909835882575,10.925909835882575,0.0,8.546192231515315,8.546192231515315,0.0,0.6848621323005162,0.6848621323005162,0.0,0,0,1,1

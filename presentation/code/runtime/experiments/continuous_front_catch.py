@@ -7,7 +7,7 @@ import numpy as np
 
 from experiments.front_catch import FRONT, POSTURES, TARGET, VALIDATION_ANGLE
 from experiments.intercept_tracking import initial
-from experiments.learned_velocity_match import ROOT
+from experiments.run_paths import ROOT
 from experiments.observed_long_arc import capture_center
 from experiments.rolling_reach import compare
 from experiments.rolling_success import StudyTrack
@@ -78,7 +78,7 @@ def run_sequence(count, *, shots=SHOTS, save=True):
 
 def run_observed_sequence(model, data, launches, *, trial_options, release_after, output_name=None, planner_type=None,
                           seed=3201, period=PERIOD, carry_previous_ball=False, first_shot=0, capture_frames=None,
-                          before_launch=None):
+                          before_launch=None, integration_sensor=None, integration_wind=None, integration_audit=False):
     launches = tuple(launches)
     end_shot = first_shot + len(launches)
     frames, results = ([] if capture_frames is None else capture_frames), []
@@ -123,9 +123,10 @@ def run_observed_sequence(model, data, launches, *, trial_options, release_after
         base_travel = base_peak_speed = 0.
         base_at_contact = None
         first_frame = True
+        previous_ball_z = actual_crossing_s = actual_crossing_offset_m = None
 
         def sensor(*args, **kwargs):
-            camera = StudyTrack(*args, **kwargs)
+            camera = (integration_sensor or StudyTrack)(*args, **kwargs)
             camera.min_frames = 4
             camera.noise_m = .001
             return camera
@@ -136,6 +137,9 @@ def run_observed_sequence(model, data, launches, *, trial_options, release_after
             nonlocal release
             nonlocal forecast_s, first_observation_s, last_observation_s, first_prediction_frames, preplan_drift
             nonlocal base_travel, base_peak_speed, base_at_contact
+            nonlocal previous_ball_z, actual_crossing_s, actual_crossing_offset_m
+            if integration_wind is not None:
+                integration_wind(m, state, info, index, start, p, v, target)
             if first_frame:
                 if not (np.array_equal(state.qpos[arm_q], q_before) and np.array_equal(state.qvel[arm_v], v_before)):
                     raise ValueError("Launch altered the arm state")
@@ -145,6 +149,20 @@ def run_observed_sequence(model, data, launches, *, trial_options, release_after
                         raise ValueError("The previous ball's state changed at the next launch")
                 first_frame = False
             time = float(state.time)
+            if integration_audit:
+                z = float(state.joint('flight').qpos[2])
+                level = float(trial_options['intercept_origin'][2])
+                ball_xy = state.joint('flight').qpos[:2].copy()
+                cart_xy = np.zeros(2) if base is None else state.qpos[base.qadr].copy()
+                if actual_crossing_s is None and previous_ball_z is not None and previous_ball_z[1] > level >= z:
+                    old_t, old_z, old_ball, old_cart = previous_ball_z
+                    fraction = (old_z-level)/(old_z-z)
+                    actual_crossing_s = old_t + (time-old_t)*fraction
+                    crossing_ball = old_ball + fraction*(ball_xy-old_ball)
+                    crossing_cart = old_cart + fraction*(cart_xy-old_cart)
+                    actual_crossing_offset_m = float(np.linalg.norm(
+                        crossing_ball - (trial_options['intercept_origin'][:2]+crossing_cart)))
+                previous_ball_z = (time, z, ball_xy, cart_xy)
             if info.get("release_s") is not None:
                 release = info["release_s"]
             palm = capture_center(state).copy()
@@ -243,6 +261,15 @@ def run_observed_sequence(model, data, launches, *, trial_options, release_after
                                base_peak_speed_m_s=base_peak_speed,
                                intercept_height_m=getattr(base, "intercept_height", None),
                                observed_intercept_mode=getattr(base, "mode", None))
+            if hasattr(base, 'request_log'):
+                results[-1]['base_requests'] = base.request_log
+            if hasattr(base, 'guard_events'):
+                results[-1]['base_guard_events'] = base.guard_events
+                results[-1]['base_guard_samples'] = base.guard_samples
+        if integration_audit:
+            results[-1]['actual_crossing_s'] = actual_crossing_s
+            results[-1]['actual_crossing_offset_m'] = actual_crossing_offset_m
+            results[-1]['solver_times'] = result.get('solver_times', [])
             if getattr(base, "retention_preshape_angle", None) is not None:
                 results[-1]["retention_preshape_angle_rad"] = base.retention_preshape_angle
         if carry_previous_ball:

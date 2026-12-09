@@ -1,0 +1,223 @@
+{
+  "team_head": "6ae58d2992092c9f00ea30d5d778b200ae0e4a68",
+  "timing": "fixed",
+  "intervention_s_after_contact": 0.3,
+  "seeds": [
+    21041,
+    21042,
+    21044,
+    21045
+  ],
+  "cases": [
+    0,
+    1
+  ],
+  "profile": "normal",
+  "variants": [
+    [
+      "baseline",
+      0
+    ],
+    [
+      "baseline_repeat",
+      0
+    ],
+    [
+      "noslip_1",
+      1
+    ],
+    [
+      "noslip_3",
+      3
+    ],
+    [
+      "noslip_5",
+      5
+    ],
+    [
+      "noslip_20",
+      20
+    ]
+  ],
+  "source_batch_metadata": {
+    "results": {
+      "seeds": [
+        21042,
+        21045
+      ],
+      "cases": [
+        1
+      ],
+      "timing": "fixed",
+      "intervention_s_after_contact": 0.3,
+      "original_noslip_iterations": 0,
+      "original_impratio": 10.0,
+      "variants": [
+        [
+          "baseline",
+          0
+        ],
+        [
+          "baseline_repeat",
+          0
+        ],
+        [
+          "noslip_5",
+          5
+        ],
+        [
+          "noslip_20",
+          20
+        ]
+      ],
+      "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "packages": {
+        "numpy": "2.5.3",
+        "scipy": "1.18.1",
+        "mujoco": "3.14.0",
+        "osqp": "1.1.3"
+      },
+      "note": "Solver post-processing is changed only after a matched snapshot; this is a model-sensitivity diagnostic, not a controller or hardware result."
+    },
+    "more_a": {
+      "seeds": [
+        21041,
+        21044
+      ],
+      "cases": [
+        0,
+        1
+      ],
+      "timing": "fixed",
+      "intervention_s_after_contact": 0.3,
+      "original_noslip_iterations": 0,
+      "original_impratio": 10.0,
+      "variants": [
+        [
+          "baseline",
+          0
+        ],
+        [
+          "baseline_repeat",
+          0
+        ],
+        [
+          "noslip_5",
+          5
+        ],
+        [
+          "noslip_20",
+          20
+        ]
+      ],
+      "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "packages": {
+        "numpy": "2.5.3",
+        "scipy": "1.18.1",
+        "mujoco": "3.14.0",
+        "osqp": "1.1.3"
+      },
+      "note": "Solver post-processing is changed only after a matched snapshot; this is a model-sensitivity diagnostic, not a controller or hardware result."
+    },
+    "more_b": {
+      "seeds": [
+        21042,
+        21045
+      ],
+      "cases": [
+        0
+      ],
+      "timing": "fixed",
+      "intervention_s_after_contact": 0.3,
+      "original_noslip_iterations": 0,
+      "original_impratio": 10.0,
+      "variants": [
+        [
+          "baseline",
+          0
+        ],
+        [
+          "baseline_repeat",
+          0
+        ],
+        [
+          "noslip_5",
+          5
+        ],
+        [
+          "noslip_20",
+          20
+        ]
+      ],
+      "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "packages": {
+        "numpy": "2.5.3",
+        "scipy": "1.18.1",
+        "mujoco": "3.14.0",
+        "osqp": "1.1.3"
+      },
+      "note": "Solver post-processing is changed only after a matched snapshot; this is a model-sensitivity diagnostic, not a controller or hardware result."
+    },
+    "small_iterations": {
+      "seeds": [
+        21041,
+        21042,
+        21044,
+        21045
+      ],
+      "cases": [
+        0,
+        1
+      ],
+      "timing": "fixed",
+      "intervention_s_after_contact": 0.3,
+      "original_noslip_iterations": 0,
+      "original_impratio": 10.0,
+      "variants": [
+        [
+          "baseline",
+          0
+        ],
+        [
+          "baseline_repeat",
+          0
+        ],
+        [
+          "noslip_1",
+          1
+        ],
+        [
+          "noslip_3",
+          3
+        ]
+      ],
+      "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "packages": {
+        "numpy": "2.5.3",
+        "scipy": "1.18.1",
+        "mujoco": "3.14.0",
+        "osqp": "1.1.3"
+      },
+      "note": "Solver post-processing is changed only after a matched snapshot; this is a model-sensitivity diagnostic, not a controller or hardware result."
+    }
+  },
+  "threads": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "source_sha256": {
+    "experiments/matched_proximal.py": "a6b9958fce657007e6c85a1b872450d8620bdba232d0a7943de9c576ea1cf8fd",
+    "experiments/phase_loss_audit.py": "0f61bd7a8ae5efed79d68f6cfd636bdba4ad98c4b410032c025bd0d3f21e26a0",
+    "experiments/analyze_full_hold_drift.py": "c9acd37910bee2fbc180b7a040fefaf01348043beb267b7bf8b55651ca278912",
+    "controllers/timing.py": "d318aab509aad51ec5266294a77c5db55c554480ace35f4e3e2f72cdf93ba421"
+  },
+  "note": "Two independent batches use fixed decision timing. Baseline and repeated traces matched byte-for-byte across batches. Numerical solver switch changes physics and may change controller predictions; not a hand-controller intervention.",
+  "driver_sha256_after_optional_iterations_and_finite_checks": "0e6dba0132b4fce886213810adba188a487c0acefa90b6c06185a5ef5e64ecf8",
+  "analysis_sha256": "ee52541573b2569559e179013c0658c74210321984ab1fea351bf7da09ab45a3",
+  "cross_batch_validation": "Eight baseline and baseline-repeat snapshot arrays match exactly and each pair of digit, tangent, joint traces is byte-identical across independent fixed-timing batches; 16 checks listed in analysis/cross_batch_baseline_checks.csv.",
+  "benchmark": "mj_step only from reconstructed copied snapshots; 20 warmup and 200 samples per case/option; randomized option ordering; excludes controller and state copy."
+}

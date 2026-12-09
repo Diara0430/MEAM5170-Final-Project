@@ -11,7 +11,7 @@ import numpy as np
 
 from experiments.dual_burst import CAMERA_PERIOD
 from experiments.dual_burst_validation import EPS, GRAVITY, PHYSICS_STEP_S, audit
-from experiments.learned_velocity_match import ROOT
+from experiments.run_paths import ROOT
 from experiments.two_cart_catch import run_two_cart
 from experiments.two_cart_conflict_launches import make_episode as make_conflict_episode
 from experiments.two_cart_launches import make_episode as make_broad_episode

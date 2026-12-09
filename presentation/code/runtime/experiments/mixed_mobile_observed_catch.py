@@ -10,7 +10,7 @@ from controllers.catching_mpc import CatchingMPC
 from experiments.continuous_front_catch import CadenceViolation, home_data, lane_rotation, run_observed_sequence
 from experiments.integrated_observed_catch import HeightAwareBase, IntegratedCatchMPC, OFFSETS, PERIOD, READY_POSTURE
 from experiments.integrated_observed_catch import SHOTS as ARC_SHOTS
-from experiments.learned_velocity_match import ROOT
+from experiments.run_paths import ROOT
 from experiments.observed_long_arc import capture_center
 from experiments.wide_observed_catch import launch_conditions, lower_palm_for_release
 from scene_setup.mobile_scene import build_mobile_scene

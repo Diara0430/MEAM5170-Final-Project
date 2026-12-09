@@ -1,0 +1,41 @@
+{
+  "seeds": [
+    21041,
+    21042,
+    21044,
+    21045
+  ],
+  "cases": [
+    0,
+    1
+  ],
+  "profile": "normal",
+  "timing": "measured",
+  "policies": [
+    "original",
+    "original_repeat",
+    "geometry_shadow",
+    "geometry_active"
+  ],
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "mujoco": "3.14.0",
+    "osqp": "1.1.3"
+  },
+  "note": "Diagnostic geometry support; pre-contact capture matched; post-contact deadline decisions live. Instrumentation affects runtime.",
+  "team_head": "6ae58d2992092c9f00ea30d5d778b200ae0e4a68",
+  "threads": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "source_sha256": {
+    "controllers/geometry_support_grasp.py": "f0a85f7889cbf26b840186f37dbabd1ff3a69f091d1a5e292c0665332e64e563",
+    "experiments/matched_proximal.py": "a6b9958fce657007e6c85a1b872450d8620bdba232d0a7943de9c576ea1cf8fd",
+    "experiments/phase_loss_audit.py": "0f61bd7a8ae5efed79d68f6cfd636bdba4ad98c4b410032c025bd0d3f21e26a0",
+    "experiments/analyze_full_hold_drift.py": "c9acd37910bee2fbc180b7a040fefaf01348043beb267b7bf8b55651ca278912"
+  },
+  "driver_note": "After the main 8-capture run, an optional --audit-gate flag was added. Default non-audit branch behavior is unchanged; the separate gate_probe used the flag."
+}

@@ -10,7 +10,7 @@ import numpy as np
 
 from experiments import fixed_preshape_tactile_confirmation as fixed
 from experiments.fixed_tactile_fallback_validation import SPEED_SCALES
-from experiments.learned_velocity_match import ROOT
+from experiments.run_paths import ROOT
 from experiments.single_arm_paired_validation import fresh_tape
 from experiments.two_cart_early_recovery import write_checkpoint
 

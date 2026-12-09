@@ -7,7 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
-from experiments.learned_velocity_match import ROOT
+from experiments.run_paths import ROOT
 from experiments.mixed_mobile_observed_catch import prepare_sequence, short_launch
 from experiments.mobile_plan_gated_preshape import (
     EPS, GATE_M_S, MIN_PLAN_LEAD_S, MIN_SPEED_M_S, PERIOD_S, POLICIES, PRESHAPE_RAD, RAMP_S, RELEASE_AFTER_S,

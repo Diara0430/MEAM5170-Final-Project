@@ -1,0 +1,28 @@
+{
+  "seed": 874208,
+  "shot": 3,
+  "wind": "gust",
+  "policy": "wind+predictive_contact+base_request",
+  "fixed_timing": true,
+  "score": {
+    "scheduled": 3,
+    "launched": 3,
+    "observed": 3,
+    "touched": 3,
+    "held": 1,
+    "qualified": 1
+  },
+  "selected": {
+    "held": 1,
+    "qualified": 1,
+    "contact_s": 6.021999999999559,
+    "close_s": 6.041999999999557,
+    "launch_s": 5.0,
+    "base_travel_m": 0.4152350376516394,
+    "peak_accel": 3.972979270137924,
+    "peak_speed": 0.7192365265336076
+  },
+  "gust_start_s": 0.26942643366999497,
+  "gust_duration_s": 0.19671571532034818,
+  "match_archived": true
+}

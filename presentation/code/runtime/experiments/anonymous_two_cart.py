@@ -18,7 +18,7 @@ from controllers.anonymous_catch_admission import (
 from controllers.reserved_ball_continuity import ReservedBallContinuity
 from experiments.dual_burst import CAMERA_PERIOD, RELEASE_RECOVERY_WINDOW
 from experiments.dual_burst_validation import violations
-from experiments.learned_velocity_match import ROOT
+from experiments.run_paths import ROOT
 from experiments.two_cart_arm_continuity import ContinuityArm
 from experiments.two_cart_catch import TwoCartWorld
 from experiments.two_cart_conflict_launches import make_episode

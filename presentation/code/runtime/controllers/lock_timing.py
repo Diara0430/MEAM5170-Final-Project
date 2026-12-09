@@ -136,7 +136,10 @@ class TimingMPC(CatchingMPC):
         if self.anchor is None:
             plan, info = super().solve(data,p,v,now,previous,durations=durations)
             if plan is not None and self.lock_s is None:
-                incoming = v+(plan.intercept_time-now)*self.model.opt.gravity
+                gravity = getattr(self, 'ball_acceleration', None)
+                if gravity is None:
+                    gravity = self.model.opt.gravity
+                incoming = v+(plan.intercept_time-now)*gravity
                 passed, metrics = self._gate(now,plan,incoming)
                 if passed:
                     self.proposal = (plan,now,incoming,metrics)

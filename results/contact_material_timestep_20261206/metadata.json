@@ -1,0 +1,20 @@
+{
+  "team_head": "6ae58d2992092c9f00ea30d5d778b200ae0e4a68",
+  "threads": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "source_sha256": {
+    "experiments/matched_proximal.py": "a6b9958fce657007e6c85a1b872450d8620bdba232d0a7943de9c576ea1cf8fd",
+    "experiments/phase_loss_audit.py": "0f61bd7a8ae5efed79d68f6cfd636bdba4ad98c4b410032c025bd0d3f21e26a0",
+    "experiments/analyze_full_hold_drift.py": "c9acd37910bee2fbc180b7a040fefaf01348043beb267b7bf8b55651ca278912",
+    "experiments/analyze_contact_solver_sensitivity.py": "ee52541573b2569559e179013c0658c74210321984ab1fea351bf7da09ab45a3"
+  },
+  "new_scripts_sha256": {
+    "contact_parameter_sensitivity.py": "f6af0048a6e4b1a59113fc56ed6045ee94d274859a67dec735f73ae128323874",
+    "analyze_contact_parameter_sensitivity.py": "54f7bae81bd77a9f728ca7fb5ef80fd54309edd76104cd2d6940f9a32e4f8519",
+    "timestep_exploration.py": "84e041870e8163ffe2e2c07bc14b14a20a6bc304982a36649c7a3861fb6533df",
+    "analyze_timestep_exploration.py": "0ba1b280358159ca4d92b3a20f685c134e493968341ca0d2b73f81afc1408e40"
+  },
+  "note": "Independent material and timestep studies; fixed decision clock. Material switches numerical parameters after a matched hold state; timestep changes full closed-loop cadence."
+}

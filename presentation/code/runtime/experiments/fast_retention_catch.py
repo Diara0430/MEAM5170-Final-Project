@@ -10,7 +10,7 @@ import numpy as np
 from controllers.sphere_cage import SphereCageClosure
 from experiments.continuous_front_catch import CadenceViolation, run_observed_sequence
 from experiments.integrated_observed_catch import PERIOD
-from experiments.learned_velocity_match import ROOT
+from experiments.run_paths import ROOT
 from experiments.mixed_mobile_observed_catch import prepare_sequence, short_launch
 from experiments.observed_long_arc import capture_center
 from experiments.speed_range_catch import SPEED_GROUPS

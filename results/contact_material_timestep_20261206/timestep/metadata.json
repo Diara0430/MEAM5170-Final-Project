@@ -1,0 +1,25 @@
+{
+  "seeds": [
+    21042,
+    21045
+  ],
+  "cases": [
+    0,
+    1
+  ],
+  "timesteps_s": [
+    0.002,
+    0.001
+  ],
+  "timing": "fixed",
+  "profile": "normal",
+  "note": "Full closed-loop runs change both simulation dt and the per-physics-step control cadence; first contact is matched only between repeats at the same dt.",
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "mujoco": "3.14.0",
+    "osqp": "1.1.3"
+  }
+}

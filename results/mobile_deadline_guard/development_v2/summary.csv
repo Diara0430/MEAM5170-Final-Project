@@ -1,0 +1,9 @@
+wind,policy,n,launched,contacted,held,qualified,abort,predicted_speed_sample_n,predicted_speed_le_002,actual_speed_sample_n,actual_speed_le_002
+calm,baseline,18,18,12,12,11,0,18,16,18,16
+calm,guard,18,18,5,3,2,12,18,17,18,17
+steady,baseline,18,18,15,4,3,0,18,15,18,15
+steady,guard,18,18,5,1,1,13,18,17,18,17
+gust,baseline,18,18,7,3,0,0,18,14,18,14
+gust,guard,18,18,2,1,0,13,18,17,18,17
+strong,baseline,18,18,2,0,0,0,18,16,18,16
+strong,guard,18,18,1,1,1,13,18,18,18,18

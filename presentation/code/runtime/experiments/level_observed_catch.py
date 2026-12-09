@@ -6,7 +6,7 @@ import numpy as np
 
 from experiments.continuous_front_catch import home_data, lane_rotation, run_observed_sequence
 from experiments.front_catch import FRONT, PLANES_M, POSTURES
-from experiments.learned_velocity_match import ROOT
+from experiments.run_paths import ROOT
 from experiments.observed_long_arc import capture_center
 from scene_setup.scene import build_scene
 

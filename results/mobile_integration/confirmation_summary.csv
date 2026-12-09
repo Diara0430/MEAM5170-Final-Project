@@ -1,0 +1,9 @@
+profile,policy,scheduled,launched,touched,held,qualified
+calm,native,36,36,36,35,34
+calm,wind,36,36,36,35,34
+steady,native,36,25,24,19,9
+steady,wind,36,32,29,21,21
+gust,native,36,34,28,12,7
+gust,wind,36,32,30,14,6
+strong,native,36,36,8,1,0
+strong,wind,36,36,7,3,2

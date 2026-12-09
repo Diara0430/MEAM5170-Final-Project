@@ -43,7 +43,7 @@ FRAME_MS = 40                 # display time per 10 ms of simulation: quarter sp
 BG, INK, MUTED, TRAIL, WIND = "#172937", "#ffffff", "#9fb3c8", (1., .55, .15, 1.), (.22, .62, 1., 1.)
 
 
-def simulate(task, condition, seed, case):
+def simulate(task, condition, seed, case, object_policy="support"):
     timing.set_mode("fixed")
     model = build_scene("ball" if task == "ball" else task)
     center = capture_center(initial(model))
@@ -63,7 +63,7 @@ def simulate(task, condition, seed, case):
                            post_contact_object="predictive", record_frame=record)
             wind = wind_for(condition, seed, case, duration)
         else:
-            row = shape_catch.simulate(model, seed, case, p, v, "normal", "support", shape=task,
+            row = shape_catch.simulate(model, seed, case, p, v, "normal", object_policy, shape=task,
                                        spins=(2., 5., 10.), hand_factory=blind(LeadClosure), grasp="early_close",
                                        contact_detection_delay=.020, post_contact_object="predictive",
                                        record_frame=record)
@@ -97,15 +97,15 @@ def font(size):
 
 def outcome(row):
     if int(row["qualified"]):
-        return "Held 2 s, fully qualified (first-contact accel ≤ 4 rad/s²)"
+        return "Held 2 s, fully qualified (peak accel ≤ 4 rad/s²)"
     if int(row["held"]):
-        return f"Held 2 s; first-contact accel {float(row['peak_accel']):.1f} rad/s² (> 4)"
-    return "Not held: object slid out of the hand"
+        return f"Held 2 s; peak joint accel {float(row['peak_accel']):.1f} rad/s²"
+    return "Not held during the observation window"
 
 
-def render(name, spec, out):
+def render(name, spec, out, object_policy="support"):
     task, condition, seed, case, caption = spec
-    model, frames, row, wind = simulate(task, condition, seed, case)
+    model, frames, row, wind = simulate(task, condition, seed, case, object_policy)
     contact = next((f["contact"] for f in frames if f["contact"] is not None), None)
     if contact is None:
         raise ValueError(f"{name}: no contact")
@@ -186,9 +186,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=Path("results/videos"))
     parser.add_argument("--clips", nargs="+", choices=tuple(CLIPS), default=list(CLIPS))
+    parser.add_argument("--object-policy", choices=("support", "predictive_tight25"), default="support")
     args = parser.parse_args()
     for name in args.clips:
-        render(name, CLIPS[name], args.output)
+        render(name, CLIPS[name], args.output, args.object_policy)
 
 
 if __name__ == "__main__":

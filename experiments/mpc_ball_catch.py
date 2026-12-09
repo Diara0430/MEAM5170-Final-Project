@@ -31,7 +31,8 @@ def run_case(model,p,v,scenario,kind,seed,mode,step_observer=None,solver_schedul
              buffer_factory=None,closure_duration=.14,frame_observer=None,hand_controller_factory=None,
              allow_schedule_extension=False,tracker_factory=None,mpc_acceleration_limit=4.,follow_through=None,approach=None,
              observer=None, height_offsets=(0.,), velocity_selection=None, planner_factory=CatchingMPC,
-             launch_rotation=None, contact_detection_delay=0., post_contact_object="truth"):
+             launch_rotation=None, contact_detection_delay=0., post_contact_object="truth",
+             contact_prediction_observer=None):
     """``contact_detection_delay`` (s) delays when the *controllers* learn of hand contact
     (tactile / current-spike latency): camera sampling, braking, replanning, hand closure, the
     hand's contact sensing and the tracker's contact mode all switch at first contact + delay.
@@ -161,9 +162,12 @@ def run_case(model,p,v,scenario,kind,seed,mode,step_observer=None,solver_schedul
 
     while data.time < (first_contact + 2.3 if first_contact is not None else flight_deadline) - dt/2:
         t=float(data.time)
+        previous_shadow_contact = shadow_contact
         camera_tick = round(t/dt) % tick == 0
         control_data = data
         known = sensed(t)
+        if known is not None and hand_controller is not None and hasattr(hand_controller, 'contact_detected'):
+            hand_controller.contact_detected(t)
         arm_known = known
         if shadow_contact is not None and (known is None or shadow_contact < known):
             arm_known = shadow_contact
@@ -302,6 +306,15 @@ def run_case(model,p,v,scenario,kind,seed,mode,step_observer=None,solver_schedul
                 if contact_ball_speed > 1e-9:
                     measured_fraction = float((jac @ velocity) @ ball_velocity / contact_ball_speed**2)
                 actual_tilt = float(np.rad2deg(np.arccos(np.clip(rotation[:, 2] @ mpc.orientation[:, 2], -1., 1.))))
+        # Evaluator-only snapshot: copies prevent the callback from modifying either simulation.
+        predicted_onset = previous_shadow_contact is None and shadow_contact is not None
+        if contact_prediction_observer is not None and predictive and (predicted_onset or onset):
+            contact_prediction_observer(
+                t=t, predicted_onset=predicted_onset, actual_onset=onset,
+                predicted_contact=shadow_contact, actual_contact=first_contact,
+                model_pose=shadow_object.copy() if shadow_engaged else None,
+                actual_pose=data.joint("flight").qpos.copy(),
+                first_step_peak_accel=float(np.max(np.abs((data.qvel[tracker.dofs]-velocity[tracker.dofs])/dt))))
         if hand_controller is not None and (observer is None or sensed(t) is not None):
             # 已解出的真实接触力只影响下一物理步，避免使用未来接触信息。
             hand_controller.observe(model,data,velocity=velocity)

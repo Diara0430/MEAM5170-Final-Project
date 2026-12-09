@@ -7,7 +7,7 @@ import numpy as np
 from scipy.spatial.transform import Rotation
 
 from controllers.box_rotation import as_wxyz
-from experiments.learned_velocity_match import ROOT
+from experiments.run_paths import ROOT
 from experiments.observed_long_arc import capture_center
 from experiments.rolling_reach import compare
 from experiments.shape_catch import BoxObserver

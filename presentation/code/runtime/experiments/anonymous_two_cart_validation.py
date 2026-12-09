@@ -13,7 +13,7 @@ from experiments.anonymous_two_cart import CAMERA_LATENCY_S, CameraProfile, run_
 from experiments.dual_burst import CAMERA_PERIOD
 from experiments.dual_burst_launches import _on_grid, make_episode as make_mixed
 from experiments.dual_burst_validation import GRAVITY, PHYSICS_STEP_S
-from experiments.learned_velocity_match import ROOT
+from experiments.run_paths import ROOT
 from experiments.two_cart_conflict_launches import make_episode as make_conflict
 from experiments.two_cart_launches import LANE_Y, make_episode as make_broad
 from experiments.two_cart_spacing_validation import END_BUFFER_S, stagger_second_pair

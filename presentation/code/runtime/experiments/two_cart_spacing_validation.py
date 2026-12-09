@@ -12,7 +12,7 @@ import numpy as np
 from experiments.dual_burst import run_episode
 from experiments.dual_burst_launches import _on_grid, _separate_in_flight
 from experiments.dual_burst_validation import GRAVITY, PHYSICS_STEP_S
-from experiments.learned_velocity_match import ROOT
+from experiments.run_paths import ROOT
 from experiments.two_cart_catch import TwoCartWorld
 from experiments.two_cart_conflict_launches import make_episode as make_conflict
 from experiments.two_cart_launches import make_episode as make_broad
