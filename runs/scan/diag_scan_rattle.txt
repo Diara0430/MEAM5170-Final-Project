@@ -1,0 +1,6 @@
+scan_rattle 1301/2 loss 2300 ms rel_at_loss mm [-59 -33 -48] escape dir [0. 0. 0.] groups_before ['middle', 'palm'] long_axis@300 [ 0.99  0.09 -0.14] rel@300 [-42 -36 -52]
+scan_rattle 1301/4 loss 246 ms rel_at_loss mm [-121  -51  -40] escape dir [-0.34  0.05  0.94] groups_before ['palm'] long_axis@300 [ 0.62 -0.44 -0.65] rel@300 [-134  -50   -8]
+scan_rattle 1301/5 loss 1298 ms rel_at_loss mm [ -43 -105   32] escape dir [ 0.09 -0.64  0.76] groups_before ['palm'] long_axis@300 [-0.27 -0.96 -0.  ] rel@300 [-56 -55   1]
+scan_rattle 1301/6 loss 2300 ms rel_at_loss mm [-24 -43 -50] escape dir [0. 0. 0.] groups_before ['middle', 'palm', 'ring'] long_axis@300 [-0.7  -0.71 -0.07] rel@300 [ -9 -63 -39]
+scan_rattle 1302/7 loss 2300 ms rel_at_loss mm [-42 -54 -49] escape dir [0. 0. 0.] groups_before ['palm'] long_axis@300 [-0.09 -0.92 -0.39] rel@300 [-26 -51 -49]
+scan_rattle 1303/1 loss 2300 ms rel_at_loss mm [ 31 -56  14] escape dir [0. 0. 0.] groups_before ['palm', 'ring'] long_axis@300 [-0.98  0.06  0.17] rel@300 [ 15 -44 -13]

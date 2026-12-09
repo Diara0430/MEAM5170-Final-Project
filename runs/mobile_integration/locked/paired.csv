@@ -1,0 +1,3 @@
+profile,baseline,candidate,outcome,pairs,baseline_only,candidate_only,p_exact
+strong,locked,all,held,36,1,3,0.625
+strong,locked,all,qualified,36,1,1,1.0

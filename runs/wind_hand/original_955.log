@@ -1,0 +1,54 @@
+955 0 calm ls held 1 qualified 0 f200 mm 1.6
+955 0 calm gated held 1 qualified 0 f200 mm 1.6
+955 0 steady ls held 1 qualified 0 f200 mm 16.3
+955 0 steady gated held 1 qualified 0 f200 mm 3.6
+955 0 gust ls held 1 qualified 0 f200 mm 1.4
+955 0 gust gated held 1 qualified 0 f200 mm 21.1
+955 1 calm gated held 1 qualified 0 f200 mm 1.1
+955 1 calm ls held 1 qualified 0 f200 mm 1.1
+955 1 steady gated held 1 qualified 0 f200 mm 7.5
+955 1 steady ls held 1 qualified 0 f200 mm 7.5
+955 1 gust gated held 1 qualified 0 f200 mm 2.0
+955 1 gust ls held 1 qualified 0 f200 mm 1.9
+955 2 calm ls held 1 qualified 0 f200 mm 3.3
+955 2 calm gated held 1 qualified 0 f200 mm 3.3
+955 2 steady ls held 1 qualified 0 f200 mm 24.9
+955 2 steady gated held 1 qualified 0 f200 mm 3.2
+955 2 gust ls held 0 qualified 0 f200 mm 55.9
+955 2 gust gated held 0 qualified 0 f200 mm 35.7
+955 3 calm gated held 1 qualified 0 f200 mm 4.2
+955 3 calm ls held 1 qualified 0 f200 mm 4.2
+955 3 steady gated held 1 qualified 0 f200 mm 6.5
+955 3 steady ls held 1 qualified 0 f200 mm 6.5
+955 3 gust gated held 0 qualified 0 f200 mm 7.3
+955 3 gust ls held 0 qualified 0 f200 mm 7.2
+955 4 calm ls held 1 qualified 0 f200 mm 1.0
+955 4 calm gated held 1 qualified 0 f200 mm 1.0
+955 4 steady ls held 1 qualified 0 f200 mm 19.1
+955 4 steady gated held 0 qualified 0 f200 mm 3.6
+955 4 gust ls held 1 qualified 0 f200 mm 15.2
+955 4 gust gated held 1 qualified 0 f200 mm 4.0
+955 5 calm gated held 1 qualified 0 f200 mm 3.7
+955 5 calm ls held 1 qualified 0 f200 mm 3.7
+955 5 steady gated held 0 qualified 0 f200 mm 5.0
+955 5 steady ls held 0 qualified 0 f200 mm 18.5
+955 5 gust gated held 0 qualified 0 f200 mm 10.9
+955 5 gust ls held 1 qualified 0 f200 mm 3.8
+955 6 calm ls held 1 qualified 0 f200 mm 5.1
+955 6 calm gated held 1 qualified 0 f200 mm 5.1
+955 6 steady ls held 1 qualified 0 f200 mm 19.2
+955 6 steady gated held 0 qualified 0 f200 mm 7.3
+955 6 gust ls held 1 qualified 0 f200 mm 9.4
+955 6 gust gated held 1 qualified 0 f200 mm 12.5
+955 7 calm gated held 0 qualified 0 f200 mm 3.4
+955 7 calm ls held 0 qualified 0 f200 mm 3.4
+955 7 steady gated held 1 qualified 0 f200 mm 4.8
+955 7 steady ls held 1 qualified 0 f200 mm 16.0
+955 7 gust gated held 0 qualified 0 f200 mm 12.4
+955 7 gust ls held 0 qualified 0 f200 mm 8.1
+calm    ls      held 7/8 qualified 0/8 f200 3.3546418226124066
+calm    gated   held 7/8 qualified 0/8 f200 3.354641822612499
+steady  ls      held 7/8 qualified 0/8 f200 17.37316418922471
+steady  gated   held 5/8 qualified 0/8 f200 4.918993859967021
+gust    ls      held 5/8 qualified 0/8 f200 7.657878234976432
+gust    gated   held 4/8 qualified 0/8 f200 11.615083946468056

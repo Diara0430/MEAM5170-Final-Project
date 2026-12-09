@@ -1,0 +1,7 @@
+﻿profile,a,b,outcome,pairs,a_success,b_success,only_a,only_b,p_value
+calm,gated,ls,held,8,5,5,0,0,1.0
+calm,gated,ls,qualified,8,0,0,0,0,1.0
+steady,gated,ls,held,8,2,3,0,1,1.0
+steady,gated,ls,qualified,8,0,0,0,0,1.0
+gust,gated,ls,held,8,4,4,1,1,1.0
+gust,gated,ls,qualified,8,0,0,0,0,1.0

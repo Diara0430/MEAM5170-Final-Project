@@ -1,0 +1,4653 @@
+{
+  "platform": "mobile",
+  "seed": 44003,
+  "policy": "k75-tactile",
+  "period_s": 2.5,
+  "terminal_screen": false,
+  "scheduled": 3,
+  "launchers": [
+    [
+      "arc",
+      [
+        -29.071790197038343,
+        0.6869387006063042,
+        0.44756968209808023,
+        0.918,
+        [
+          0.1489327088130813,
+          -0.19713437768114972,
+          0.07471508980653506
+        ]
+      ]
+    ],
+    [
+      "arc",
+      [
+        -83.01163264702807,
+        0.7516440860590066,
+        0.4930565048917528,
+        0.982,
+        [
+          0.4465318361836078,
+          -0.6510797742383858,
+          0.11546383561662682
+        ]
+      ]
+    ],
+    [
+      "arc",
+      [
+        7.960298457417204,
+        0.9058167240596037,
+        0.10991173301774335,
+        1.024,
+        [
+          0.7425114283172952,
+          -0.07352899836094795,
+          -0.03449667988940339
+        ]
+      ]
+    ]
+  ],
+  "groups": [
+    "arc",
+    "arc",
+    "arc"
+  ],
+  "launcher_guard": null,
+  "legal_launcher_prefix": 3,
+  "world_launchers": [
+    [
+      -29.071790197038343,
+      [
+        1.1593740120854306,
+        -0.545921406886583,
+        0.44756968209808023
+      ],
+      [
+        -0.6540221891530069,
+        0.36360242832835865,
+        5.103633378641998
+      ],
+      [
+        0.5589816424429702,
+        -0.2121343776811497,
+        0.9901383236914335
+      ],
+      [
+        -0.6540221891530069,
+        0.36360242832835865,
+        -3.901946621358002
+      ]
+    ],
+    [
+      -83.01163264702807,
+      [
+        0.9480316718729134,
+        -1.4121398017294706,
+        0.4930565048917528
+      ],
+      [
+        -0.09312719150653426,
+        0.7597352622108806,
+        5.374208965997732
+      ],
+      [
+        0.8565807698134967,
+        -0.6660797742383858,
+        1.0308870695015253
+      ],
+      [
+        -0.09312719150653426,
+        0.7597352622108806,
+        -4.259211034002269
+      ]
+    ],
+    [
+      7.960298457417204,
+      [
+        2.0496488780801245,
+        0.03691474125355265,
+        0.10991173301774335
+      ],
+      [
+        -0.8760630040360747,
+        -0.12250365196728573,
+        5.785474161111086
+      ],
+      [
+        1.152560361947184,
+        -0.08852899836094794,
+        0.880926553995495
+      ],
+      [
+        -0.8760630040360747,
+        -0.12250365196728573,
+        -4.259965838888915
+      ]
+    ]
+  ],
+  "material": {
+    "native_model_sha256": "75a4fc77b588d64e9b1a7a1f23a0cc4f14df8eb41bc0d1cf2ad2c06510c42d56",
+    "configured_model_sha256": "9bf2c6d4751e7e69c5e1d335197db08946a2c87327f2fc125024b340121a0d72",
+    "target_k_multiplier": 0.75,
+    "target_b_multiplier": 1.0,
+    "surfaces": [
+      {
+        "geom_id": 15,
+        "body": "hand/palm_lower",
+        "surface": "palm",
+        "geom_solref": [
+          0.02,
+          1.0
+        ]
+      },
+      {
+        "geom_id": 17,
+        "body": "hand/mcp_joint",
+        "surface": "finger",
+        "geom_solref": [
+          0.02,
+          1.3094010767585034
+        ]
+      },
+      {
+        "geom_id": 19,
+        "body": "hand/pip",
+        "surface": "finger",
+        "geom_solref": [
+          0.02,
+          1.3094010767585034
+        ]
+      },
+      {
+        "geom_id": 21,
+        "body": "hand/dip",
+        "surface": "finger",
+        "geom_solref": [
+          0.02,
+          1.3094010767585034
+        ]
+      },
+      {
+        "geom_id": 23,
+        "body": "hand/fingertip",
+        "surface": "tip",
+        "geom_solref": [
+          0.02,
+          1.3094010767585034
+        ]
+      },
+      {
+        "geom_id": 25,
+        "body": "hand/mcp_joint_2",
+        "surface": "finger",
+        "geom_solref": [
+          0.02,
+          1.3094010767585034
+        ]
+      },
+      {
+        "geom_id": 27,
+        "body": "hand/pip_2",
+        "surface": "finger",
+        "geom_solref": [
+          0.02,
+          1.3094010767585034
+        ]
+      },
+      {
+        "geom_id": 29,
+        "body": "hand/dip_2",
+        "surface": "finger",
+        "geom_solref": [
+          0.02,
+          1.3094010767585034
+        ]
+      },
+      {
+        "geom_id": 31,
+        "body": "hand/fingertip_2",
+        "surface": "tip",
+        "geom_solref": [
+          0.02,
+          1.3094010767585034
+        ]
+      },
+      {
+        "geom_id": 33,
+        "body": "hand/mcp_joint_3",
+        "surface": "finger",
+        "geom_solref": [
+          0.02,
+          1.3094010767585034
+        ]
+      },
+      {
+        "geom_id": 35,
+        "body": "hand/pip_3",
+        "surface": "finger",
+        "geom_solref": [
+          0.02,
+          1.3094010767585034
+        ]
+      },
+      {
+        "geom_id": 37,
+        "body": "hand/dip_3",
+        "surface": "finger",
+        "geom_solref": [
+          0.02,
+          1.3094010767585034
+        ]
+      },
+      {
+        "geom_id": 39,
+        "body": "hand/fingertip_3",
+        "surface": "tip",
+        "geom_solref": [
+          0.02,
+          1.3094010767585034
+        ]
+      },
+      {
+        "geom_id": 41,
+        "body": "hand/pip_4",
+        "surface": "finger",
+        "geom_solref": [
+          0.02,
+          1.3094010767585034
+        ]
+      },
+      {
+        "geom_id": 43,
+        "body": "hand/thumb_pip",
+        "surface": "finger",
+        "geom_solref": [
+          0.02,
+          1.3094010767585034
+        ]
+      },
+      {
+        "geom_id": 45,
+        "body": "hand/thumb_dip",
+        "surface": "finger",
+        "geom_solref": [
+          0.02,
+          1.3094010767585034
+        ]
+      },
+      {
+        "geom_id": 47,
+        "body": "hand/thumb_fingertip",
+        "surface": "tip",
+        "geom_solref": [
+          0.02,
+          1.3094010767585034
+        ]
+      }
+    ],
+    "projectile_geom_solref": [
+      0.02,
+      1.0
+    ],
+    "timestep_s": 0.002,
+    "mujoco_version": "3.14.0"
+  },
+  "timing": "fixed",
+  "wind_profile": "strong",
+  "wind_estimate": false,
+  "base_request": false,
+  "base_locked": false,
+  "predictive_contact": false,
+  "score": {
+    "scheduled": 3,
+    "launched": 3,
+    "observed": 3,
+    "touched": 0,
+    "held": 0,
+    "qualified": 0
+  },
+  "rows": [
+    {
+      "shot": 1,
+      "launch_s": 0.0,
+      "release_s": 1.88,
+      "heading_deg": -29.071790197038343,
+      "launch": [
+        1.1593740120854306,
+        -0.545921406886583,
+        0.44756968209808023
+      ],
+      "palm_at_launch": [
+        0.4100489336298889,
+        -0.014999999999999979,
+        0.9154232338848984
+      ],
+      "arm_q_at_launch": [
+        0.0,
+        0.4,
+        0.0,
+        2.0,
+        0.0,
+        -1.29,
+        0.0
+      ],
+      "arm_peak_speed_at_launch_rad_s": 0.0,
+      "forecast_s": 0.08000000000000006,
+      "plan_s": 0.12000000000000009,
+      "first_observation_s": 0.0,
+      "last_observation_s": 0.06000000000000004,
+      "first_prediction_frames": 4,
+      "preplan_drift_m": 3.7558557217894075e-05,
+      "designed_point": [
+        0.5589816424429702,
+        -0.2121343776811497,
+        0.9901383236914335
+      ],
+      "first_planned_point": [
+        0.5805103233344302,
+        -0.17913605096940255,
+        0.9919999999999995
+      ],
+      "planned_point": [
+        0.7078362040838896,
+        -0.14549826406075816,
+        0.992
+      ],
+      "inbound_at_plane": [
+        -0.6540221891530069,
+        0.36360242832835865,
+        -3.901946621358002
+      ],
+      "contact_s": null,
+      "close_s": null,
+      "peak_contact20_rad_s2": null,
+      "actual_contact_palm": null,
+      "actual_contact_ball": null,
+      "precontact_ball_velocity": null,
+      "precontact_horizontal_speed_m_s": null,
+      "precontact_elevation_deg": null,
+      "incoming_direction": null,
+      "precontact_movement_m": 0.34240579690845485,
+      "held": 0,
+      "qualified": 0,
+      "peak_accel": 3.7899006273424822,
+      "peak_speed": 0.6541840602740465,
+      "margin": 0.40296215289590687,
+      "force_fraction": 0.5638293861020884,
+      "plans": 23,
+      "floor_before_next": true,
+      "detached_before_next": true,
+      "qp_overruns": 0,
+      "arm_deadline_misses": 0,
+      "missed_first_contact_command": null,
+      "base_move_s": 0.10000000000000007,
+      "base_at_launch": [
+        0.0,
+        0.0
+      ],
+      "base_at_contact": null,
+      "base_travel_m": 0.34958627315304625,
+      "base_peak_speed_m_s": 0.8954447140365099,
+      "intercept_height_m": 1.02,
+      "observed_intercept_mode": "arc",
+      "base_requests": [
+        {
+          "time_s": 0.08000000000000006,
+          "crossing_s": 0.9408810440195717,
+          "offset": [
+            0.15070104305382986,
+            -0.17091723137870427,
+            0.0
+          ],
+          "displacement": [
+            0.05149788005400591,
+            -0.05840619880487017,
+            0.0
+          ],
+          "cart_position": [
+            7.805138035476788e-09,
+            -3.7115479167855925e-10
+          ]
+        },
+        {
+          "time_s": 0.10000000000000007,
+          "crossing_s": 0.9399695841975574,
+          "offset": [
+            0.1584873527609273,
+            -0.1565216413583939,
+            0.0
+          ],
+          "displacement": [
+            0.05176154294288836,
+            -0.05111954688829439,
+            0.0
+          ],
+          "cart_position": [
+            4.591499632654856e-09,
+            -3.2400047287191155e-09
+          ]
+        },
+        {
+          "time_s": 0.12000000000000009,
+          "crossing_s": 0.937674997357661,
+          "offset": [
+            0.1688091131740248,
+            -0.15599737206506098,
+            0.0
+          ],
+          "displacement": [
+            0.05864506971318004,
+            -0.05419421136581204,
+            0.0
+          ],
+          "cart_position": [
+            4.5894913636714574e-05,
+            -2.922175652768231e-05
+          ]
+        },
+        {
+          "time_s": 0.1400000000000001,
+          "crossing_s": 0.9371744867488068,
+          "offset": [
+            0.17382548535843112,
+            -0.1628717324125035,
+            0.0
+          ],
+          "displacement": [
+            0.06436673785025648,
+            -0.06031061602845827,
+            0.0
+          ],
+          "cart_position": [
+            0.00046342465167235886,
+            -0.0002466229088653037
+          ]
+        },
+        {
+          "time_s": 0.16000000000000011,
+          "crossing_s": 0.9367402039498741,
+          "offset": [
+            0.18210905060598853,
+            -0.16389829395754119,
+            0.0
+          ],
+          "displacement": [
+            0.0706149738496983,
+            -0.06355353401332456,
+            0.0
+          ],
+          "cart_position": [
+            0.0015235105227789122,
+            -0.0008191686437509426
+          ]
+        },
+        {
+          "time_s": 0.18000000000000013,
+          "crossing_s": 0.9358113000485464,
+          "offset": [
+            0.18812136044311967,
+            -0.1636405259790684,
+            0.0
+          ],
+          "displacement": [
+            0.0749474341492633,
+            -0.0651942847748824,
+            0.0
+          ],
+          "cart_position": [
+            0.003392678359098643,
+            -0.0018718414014824985
+          ]
+        },
+        {
+          "time_s": 0.20000000000000015,
+          "crossing_s": 0.9358931343094768,
+          "offset": [
+            0.18792824006358944,
+            -0.1629253234931754,
+            0.0
+          ],
+          "displacement": [
+            0.07459105158759317,
+            -0.06466708359261285,
+            0.0
+          ],
+          "cart_position": [
+            0.006189299259073204,
+            -0.003502903178220748
+          ]
+        },
+        {
+          "time_s": 0.22000000000000017,
+          "crossing_s": 0.9354204881427999,
+          "offset": [
+            0.18989431895266218,
+            -0.15696244458326752,
+            0.0
+          ],
+          "displacement": [
+            0.07427793063663667,
+            -0.06139649482731102,
+            0.0
+          ],
+          "cart_position": [
+            0.010028063036352418,
+            -0.005786895584283162
+          ]
+        },
+        {
+          "time_s": 0.24000000000000019,
+          "crossing_s": 0.9353068453518106,
+          "offset": [
+            0.19080385880233636,
+            -0.1472327048421733,
+            0.0
+          ],
+          "displacement": [
+            0.07204890984876852,
+            -0.05559612863465943,
+            0.0
+          ],
+          "cart_position": [
+            0.015020020459299805,
+            -0.008795245250214023
+          ]
+        },
+        {
+          "time_s": 0.2600000000000002,
+          "crossing_s": 0.935665860973212,
+          "offset": [
+            0.1784579287452377,
+            -0.1493419488135093,
+            0.0
+          ],
+          "displacement": [
+            0.0634237558822996,
+            -0.053075967938956935,
+            0.0
+          ],
+          "cart_position": [
+            0.021254217735059852,
+            -0.012567960675570157
+          ]
+        },
+        {
+          "time_s": 0.2800000000000002,
+          "crossing_s": 0.9360371271885322,
+          "offset": [
+            0.1744339879415986,
+            -0.1429922701701992,
+            0.0
+          ],
+          "displacement": [
+            0.05842960382875797,
+            -0.047897670604290475,
+            0.0
+          ],
+          "cart_position": [
+            0.02877809057026947,
+            -0.01711969343803833
+          ]
+        },
+        {
+          "time_s": 0.3000000000000002,
+          "crossing_s": 0.936368538627002,
+          "offset": [
+            0.17166141777962313,
+            -0.13473170388037972,
+            0.0
+          ],
+          "displacement": [
+            0.053665221551598474,
+            -0.04212016207420148,
+            0.0
+          ],
+          "cart_position": [
+            0.037586701607538,
+            -0.022432765776832796
+          ]
+        },
+        {
+          "time_s": 0.32000000000000023,
+          "crossing_s": 0.9365354536909638,
+          "offset": [
+            0.16934296928540615,
+            -0.12622166096197313,
+            0.0
+          ],
+          "displacement": [
+            0.049075704448225815,
+            -0.03657912078944387,
+            0.0
+          ],
+          "cart_position": [
+            0.047641333047863235,
+            -0.028478331395007574
+          ]
+        },
+        {
+          "time_s": 0.34000000000000025,
+          "crossing_s": 0.9370136577378516,
+          "offset": [
+            0.1654404352936078,
+            -0.11752784731458943,
+            0.0
+          ],
+          "displacement": [
+            0.04315571911225993,
+            -0.03065755211279333,
+            0.0
+          ],
+          "cart_position": [
+            0.05889589481072427,
+            -0.035206257987813606
+          ]
+        },
+        {
+          "time_s": 0.36000000000000026,
+          "crossing_s": 0.9370031686551852,
+          "offset": [
+            0.16409140158896351,
+            -0.10718086925913253,
+            0.0
+          ],
+          "displacement": [
+            0.038507531670446474,
+            -0.025152266831144073,
+            0.0
+          ],
+          "cart_position": [
+            0.07122150229072309,
+            -0.04255820563703767
+          ]
+        },
+        {
+          "time_s": 0.3800000000000003,
+          "crossing_s": 0.9369932569475059,
+          "offset": [
+            0.1595566927542441,
+            -0.09366888925944697,
+            0.0
+          ],
+          "displacement": [
+            0.03020000530743763,
+            -0.017729127521677348,
+            0.0
+          ],
+          "cart_position": [
+            0.08446060838035553,
+            -0.05042858268240856
+          ]
+        },
+        {
+          "time_s": 0.4000000000000003,
+          "crossing_s": 0.9370258864098691,
+          "offset": [
+            0.15822406277075585,
+            -0.08077931480748879,
+            0.0
+          ],
+          "displacement": [
+            0.024627818378507572,
+            -0.012573424414600612,
+            0.0
+          ],
+          "cart_position": [
+            0.09849698094887777,
+            -0.05878677408591711
+          ]
+        },
+        {
+          "time_s": 0.4200000000000003,
+          "crossing_s": 0.9368952964841328,
+          "offset": [
+            0.1528723162015574,
+            -0.0678144983924075,
+            0.0
+          ],
+          "displacement": [
+            0.015757758665851145,
+            -0.00699017667989269,
+            0.0
+          ],
+          "cart_position": [
+            0.11313473910594422,
+            -0.06748647696333093
+          ]
+        },
+        {
+          "time_s": 0.44000000000000034,
+          "crossing_s": 0.9368590677514401,
+          "offset": [
+            0.13068736532452652,
+            -0.06101254429135963,
+            0.0
+          ],
+          "displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cart_position": [
+            0.1282003281943847,
+            -0.07648453617452802
+          ]
+        },
+        {
+          "time_s": 0.46000000000000035,
+          "crossing_s": 0.9369703033454133,
+          "offset": [
+            0.1187577497350707,
+            -0.050735285588928064,
+            0.0
+          ],
+          "displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cart_position": [
+            0.14348869673146228,
+            -0.0856077315515169
+          ]
+        },
+        {
+          "time_s": 0.48000000000000037,
+          "crossing_s": 0.9370402263412463,
+          "offset": [
+            0.10776488057171096,
+            -0.038399441742718365,
+            0.0
+          ],
+          "displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cart_position": [
+            0.15883656162682497,
+            -0.09480917591959397
+          ]
+        },
+        {
+          "time_s": 0.5000000000000003,
+          "crossing_s": 0.9369903257219077,
+          "offset": [
+            0.09928387627541768,
+            -0.026141732690343783,
+            0.0
+          ],
+          "displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cart_position": [
+            0.1740576336758203,
+            -0.10389333941837985
+          ]
+        },
+        {
+          "time_s": 0.5200000000000004,
+          "crossing_s": 0.9371041271791336,
+          "offset": [
+            0.09176364080087918,
+            -0.013731258434433763,
+            0.0
+          ],
+          "displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cart_position": [
+            0.1889718526479983,
+            -0.11283482111901083
+          ]
+        },
+        {
+          "time_s": 0.5400000000000004,
+          "crossing_s": 0.9371167985423375,
+          "offset": [
+            0.08500624414948499,
+            -0.0007174586003441952,
+            0.0
+          ],
+          "displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cart_position": [
+            0.20339214077999815,
+            -0.12143515111755532
+          ]
+        },
+        {
+          "time_s": 0.5600000000000004,
+          "crossing_s": 0.9367929752962654,
+          "offset": [
+            0.08051625056615197,
+            0.011512472749585417,
+            0.0
+          ],
+          "displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cart_position": [
+            0.21718131168875576,
+            -0.1296970586165328
+          ]
+        },
+        {
+          "time_s": 0.5800000000000004,
+          "crossing_s": 0.9366149819108422,
+          "offset": [
+            0.07709338302837943,
+            0.023153599043921336,
+            0.0
+          ],
+          "displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cart_position": [
+            0.2301409279008395,
+            -0.13744213798462124
+          ]
+        },
+        {
+          "time_s": 0.6000000000000004,
+          "crossing_s": 0.9367739771964382,
+          "offset": [
+            0.07442638273013646,
+            0.03628680497951492,
+            0.0
+          ],
+          "displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cart_position": [
+            0.24211482892458017,
+            -0.14466921855307088
+          ]
+        },
+        {
+          "time_s": 0.6200000000000004,
+          "crossing_s": 0.9365926898030121,
+          "offset": [
+            0.07457178070550985,
+            0.0481274630368414,
+            0.0
+          ],
+          "displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cart_position": [
+            0.2529865767115565,
+            -0.15130668166426645
+          ]
+        },
+        {
+          "time_s": 0.6400000000000005,
+          "crossing_s": 0.93656896477854,
+          "offset": [
+            0.06813756783928038,
+            0.0552616931357135,
+            0.0
+          ],
+          "displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cart_position": [
+            0.2626584006176626,
+            -0.1572723592802242
+          ]
+        },
+        {
+          "time_s": 0.6600000000000005,
+          "crossing_s": 0.9367193365891449,
+          "offset": [
+            0.06259800865212128,
+            0.06180693787007857,
+            0.0
+          ],
+          "displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cart_position": [
+            0.2710581678551095,
+            -0.16250620359566836
+          ]
+        },
+        {
+          "time_s": 0.6800000000000005,
+          "crossing_s": 0.9367260894276823,
+          "offset": [
+            0.0598471396419793,
+            0.06837681130390003,
+            0.0
+          ],
+          "displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cart_position": [
+            0.2781628038998,
+            -0.16690108115087268
+          ]
+        },
+        {
+          "time_s": 0.7000000000000005,
+          "crossing_s": 0.9367200818863688,
+          "offset": [
+            0.05818754539411164,
+            0.07410102527744739,
+            0.0
+          ],
+          "displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cart_position": [
+            0.2840006596865687,
+            -0.1703563182252823
+          ]
+        },
+        {
+          "time_s": 0.7200000000000005,
+          "crossing_s": 0.9365961572550379,
+          "offset": [
+            0.05905891963708776,
+            0.07879956630777493,
+            0.0
+          ],
+          "displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cart_position": [
+            0.28858594681107974,
+            -0.1729372762628094
+          ]
+        },
+        {
+          "time_s": 0.7400000000000005,
+          "crossing_s": 0.9367612420036247,
+          "offset": [
+            0.061871745684498936,
+            0.08293586965571646,
+            0.0
+          ],
+          "displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cart_position": [
+            0.29197585721466685,
+            -0.1747231679336483
+          ]
+        },
+        {
+          "time_s": 0.7600000000000006,
+          "crossing_s": 0.9368563565599319,
+          "offset": [
+            0.06691118053100342,
+            0.08688201894184198,
+            0.0
+          ],
+          "displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cart_position": [
+            0.294278361223288,
+            -0.1758124661001774
+          ]
+        },
+        {
+          "time_s": 0.7800000000000006,
+          "crossing_s": 0.9369420673247639,
+          "offset": [
+            0.0726466515140638,
+            0.08999761192321222,
+            0.0
+          ],
+          "displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cart_position": [
+            0.29565675304231637,
+            -0.17632401456943306
+          ]
+        },
+        {
+          "time_s": 0.8000000000000006,
+          "crossing_s": 0.9369576377680724,
+          "offset": [
+            0.07878982101622689,
+            0.09327546103909935,
+            0.0
+          ],
+          "displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cart_position": [
+            0.2964202233496473,
+            -0.17645829477584044
+          ]
+        },
+        {
+          "time_s": 0.8200000000000006,
+          "crossing_s": 0.936894322136112,
+          "offset": [
+            0.08557093412769934,
+            0.09651325654244372,
+            0.0
+          ],
+          "displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cart_position": [
+            0.29691017710484746,
+            -0.17643657248663008
+          ]
+        },
+        {
+          "time_s": 0.8400000000000006,
+          "crossing_s": 0.9365966308035024,
+          "offset": [
+            0.1087712121161124,
+            0.10649002114340109,
+            0.0
+          ],
+          "displacement": [
+            0.0015871983822133592,
+            0.0015539110578288334,
+            0.0
+          ],
+          "cart_position": [
+            0.2974171741362097,
+            -0.17641377251882973
+          ]
+        },
+        {
+          "time_s": 0.8600000000000007,
+          "crossing_s": 0.9366799801359167,
+          "offset": [
+            0.1101647013141055,
+            0.10781217395967252,
+            0.0
+          ],
+          "displacement": [
+            0.0029602042088640707,
+            0.0028969901185702616,
+            0.0
+          ],
+          "cart_position": [
+            0.2979819678526046,
+            -0.17641285427872933
+          ]
+        },
+        {
+          "time_s": 0.8800000000000007,
+          "crossing_s": 0.9367199102107954,
+          "offset": [
+            0.11261482320828109,
+            0.10990968288757237,
+            0.0
+          ],
+          "displacement": [
+            0.00526733616877524,
+            0.005140808567461797,
+            0.0
+          ],
+          "cart_position": [
+            0.29856561172780344,
+            -0.17642102925581601
+          ]
+        },
+        {
+          "time_s": 0.9000000000000007,
+          "crossing_s": 0.9367736018392449,
+          "offset": [
+            0.11561985508257444,
+            0.11200711686625418,
+            0.0
+          ],
+          "displacement": [
+            0.007883999669350826,
+            0.007637650745261811,
+            0.0
+          ],
+          "cart_position": [
+            0.2991438456840079,
+            -0.1764317426787066
+          ]
+        },
+        {
+          "time_s": 0.9200000000000007,
+          "crossing_s": 0.936748668445012,
+          "offset": [
+            0.1189457843096503,
+            0.11349036682366762,
+            0.0
+          ],
+          "displacement": [
+            0.010420220947673243,
+            0.00994230022189324,
+            0.0
+          ],
+          "cart_position": [
+            0.29969700555510936,
+            -0.1764413233158498
+          ]
+        }
+      ],
+      "actual_crossing_s": 0.9366623117406161,
+      "solver_times": [
+        {
+          "seed": 44003,
+          "scenario": 0,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 0.08000000000000006,
+          "wall_ms": 0.0009999930625781417,
+          "cpu_ms": 0.0,
+          "feasible": 0,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 0,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 0.10000000000000007,
+          "wall_ms": 23.72789999935776,
+          "cpu_ms": 15.625,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 0,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 0.12000000000000009,
+          "wall_ms": 22.686600001179613,
+          "cpu_ms": 15.625,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 0,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 0.1400000000000001,
+          "wall_ms": 24.645999990752898,
+          "cpu_ms": 31.25,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 0,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 0.16000000000000011,
+          "wall_ms": 23.573400001623668,
+          "cpu_ms": 31.25,
+          "feasible": 2,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 0,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 0.18000000000000013,
+          "wall_ms": 22.417500003939494,
+          "cpu_ms": 31.25,
+          "feasible": 2,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 0,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 0.20000000000000015,
+          "wall_ms": 24.967899997136556,
+          "cpu_ms": 31.25,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 0,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 0.22000000000000017,
+          "wall_ms": 22.146100003737956,
+          "cpu_ms": 31.25,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 0,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 0.24000000000000019,
+          "wall_ms": 20.226099994033575,
+          "cpu_ms": 15.625,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 0,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 0.2600000000000002,
+          "wall_ms": 21.32020000135526,
+          "cpu_ms": 15.625,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 0,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 0.2800000000000002,
+          "wall_ms": 20.08039999054745,
+          "cpu_ms": 31.25,
+          "feasible": 3,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 0,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 0.3000000000000002,
+          "wall_ms": 21.049599992693402,
+          "cpu_ms": 15.625,
+          "feasible": 3,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 0,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 0.32000000000000023,
+          "wall_ms": 21.116899995831773,
+          "cpu_ms": 15.625,
+          "feasible": 4,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 0,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 0.34000000000000025,
+          "wall_ms": 20.01219999510795,
+          "cpu_ms": 15.625,
+          "feasible": 4,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 0,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 0.36000000000000026,
+          "wall_ms": 21.648899986757897,
+          "cpu_ms": 31.25,
+          "feasible": 3,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 0,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 0.3800000000000003,
+          "wall_ms": 20.259500000975095,
+          "cpu_ms": 31.25,
+          "feasible": 3,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 0,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 0.4000000000000003,
+          "wall_ms": 22.877999988850206,
+          "cpu_ms": 31.25,
+          "feasible": 3,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 0,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 0.4200000000000003,
+          "wall_ms": 18.040499999187887,
+          "cpu_ms": 15.625,
+          "feasible": 2,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 0,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 0.44000000000000034,
+          "wall_ms": 17.89420000568498,
+          "cpu_ms": 15.625,
+          "feasible": 3,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 0,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 0.46000000000000035,
+          "wall_ms": 19.9750000028871,
+          "cpu_ms": 31.25,
+          "feasible": 3,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 0,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 0.48000000000000037,
+          "wall_ms": 20.184299995889887,
+          "cpu_ms": 15.625,
+          "feasible": 2,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 0,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 0.5000000000000003,
+          "wall_ms": 19.286900002043694,
+          "cpu_ms": 15.625,
+          "feasible": 2,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 0,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 0.5200000000000004,
+          "wall_ms": 16.942499991273507,
+          "cpu_ms": 15.625,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 0,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 0.5400000000000004,
+          "wall_ms": 20.406900002853945,
+          "cpu_ms": 15.625,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 0,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 0.5600000000000004,
+          "wall_ms": 18.92960000259336,
+          "cpu_ms": 15.625,
+          "feasible": 0,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 0,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 0.5800000000000004,
+          "wall_ms": 21.128699998371303,
+          "cpu_ms": 15.625,
+          "feasible": 0,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 0,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 0.6000000000000004,
+          "wall_ms": 12.942900008056313,
+          "cpu_ms": 0.0,
+          "feasible": 0,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 0,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 0.6200000000000004,
+          "wall_ms": 16.902600007597357,
+          "cpu_ms": 15.625,
+          "feasible": 0,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 0,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 0.6400000000000005,
+          "wall_ms": 14.762999999220483,
+          "cpu_ms": 15.625,
+          "feasible": 0,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 0,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 0.6600000000000005,
+          "wall_ms": 13.613999995868653,
+          "cpu_ms": 15.625,
+          "feasible": 0,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 0,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 0.6800000000000005,
+          "wall_ms": 14.202799997292459,
+          "cpu_ms": 0.0,
+          "feasible": 0,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 0,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 0.7000000000000005,
+          "wall_ms": 16.363900009309873,
+          "cpu_ms": 0.0,
+          "feasible": 0,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 0,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 0.7200000000000005,
+          "wall_ms": 14.946600000257604,
+          "cpu_ms": 31.25,
+          "feasible": 0,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 0,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 0.7400000000000005,
+          "wall_ms": 16.602400006377138,
+          "cpu_ms": 15.625,
+          "feasible": 0,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 0,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 0.7600000000000006,
+          "wall_ms": 15.63009999517817,
+          "cpu_ms": 15.625,
+          "feasible": 0,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        }
+      ],
+      "hand_contact_at_interval_end": false,
+      "ball_palm_offset_at_interval_end": [
+        0.7029179067649651,
+        0.8987879221120447,
+        -0.9444908690285939
+      ],
+      "ball_velocity_at_interval_end": [
+        0.7459357502483815,
+        0.6601203765038902,
+        -2.74283635706517e-16
+      ],
+      "physical_hold_without_admission_gate": false,
+      "preshape_trace": {
+        "observed_horizontal_speed_m_s": 0.7429366363952842,
+        "first_opposition_after_touch_s": null,
+        "opposed_steps_first_300ms": 0,
+        "first_loaded_groups": null,
+        "middle_joint_rad_at_first_touch": null,
+        "first_plan": {
+          "applied_s": 0.12000000000000009,
+          "intercept_s": 0.4900000000000001,
+          "lead_s": 0.37,
+          "observed_front_speed_m_s": 0.7429366363952842,
+          "mode": "arc",
+          "delivered_frames": 6,
+          "eligibility": "no_confirmed_front",
+          "pre_cue_state_sha256": "a130fceb9e01d3740203b1660ea09a128c1a0b1e870f2c501c5ea21d09983bd7",
+          "delivered_frames_sha256": "0519ad7feaf1748fedb160eca0910ce75daaa62df7befcfc2b4934a409bf3dff",
+          "first_reference_sha256": "dc295e3e607c6d9befc3184977f15973582d2857b08537dad92954266305b771"
+        },
+        "first_positive_increment_s": null,
+        "last_preshape_reference_rad": [
+          0.3,
+          0.3,
+          0.3
+        ],
+        "last_added_angle_rad": 0.0,
+        "tactile_geometry": {
+          "center_observations": 0,
+          "valid_contact_centers": 0,
+          "ik_requests": 0,
+          "ik_skipped_without_fresh_center": 0,
+          "ik_overruns": 0
+        }
+      }
+    },
+    {
+      "shot": 2,
+      "launch_s": 2.5,
+      "release_s": 4.379999999999946,
+      "heading_deg": -83.01163264702807,
+      "launch": [
+        0.9480316718729134,
+        -1.4121398017294706,
+        0.4930565048917528
+      ],
+      "palm_at_launch": [
+        0.7186879599530283,
+        -0.1489291887257861,
+        0.9691236871861337
+      ],
+      "arm_q_at_launch": [
+        0.07949688468687273,
+        0.4409301795178421,
+        0.018414707594658537,
+        2.199887897810641,
+        0.013557781735686043,
+        -1.041333285932535,
+        -0.15265942577758157
+      ],
+      "arm_peak_speed_at_launch_rad_s": 4.007063560865552e-05,
+      "forecast_s": 2.5799999999999375,
+      "plan_s": 2.619999999999933,
+      "first_observation_s": 2.4999999999999463,
+      "last_observation_s": 2.5599999999999397,
+      "first_prediction_frames": 4,
+      "preplan_drift_m": 4.1779015861604606e-05,
+      "designed_point": [
+        0.8565807698134967,
+        -0.6660797742383858,
+        1.0308870695015253
+      ],
+      "first_planned_point": [
+        0.8360758197221516,
+        -0.7001014215598081,
+        0.9919999999999995
+      ],
+      "planned_point": [
+        0.7806640583390869,
+        -0.8263446264070012,
+        0.992
+      ],
+      "inbound_at_plane": [
+        -0.09312719150653426,
+        0.7597352622108806,
+        -4.259211034002269
+      ],
+      "contact_s": null,
+      "close_s": null,
+      "peak_contact20_rad_s2": null,
+      "actual_contact_palm": null,
+      "actual_contact_ball": null,
+      "precontact_ball_velocity": null,
+      "precontact_horizontal_speed_m_s": null,
+      "precontact_elevation_deg": null,
+      "incoming_direction": null,
+      "precontact_movement_m": 0.5997628572331322,
+      "held": 0,
+      "qualified": 0,
+      "peak_accel": 3.781157031490484,
+      "peak_speed": 0.9670943936659797,
+      "margin": 0.4620896755170638,
+      "force_fraction": 0.6821646826320245,
+      "plans": 27,
+      "floor_before_next": true,
+      "detached_before_next": true,
+      "qp_overruns": 0,
+      "arm_deadline_misses": 0,
+      "missed_first_contact_command": null,
+      "base_move_s": 2.5999999999999353,
+      "base_at_launch": [
+        0.3000066342365934,
+        -0.1765706502706213
+      ],
+      "base_at_contact": null,
+      "base_travel_m": 0.5696212279764402,
+      "base_peak_speed_m_s": 1.3364387701584592,
+      "intercept_height_m": 1.02,
+      "observed_intercept_mode": "arc",
+      "base_requests": [
+        {
+          "time_s": 2.5799999999999375,
+          "crossing_s": 3.5075159033349994,
+          "offset": [
+            0.10399309009828861,
+            -0.4945646838321681,
+            0.0
+          ],
+          "displacement": [
+            0.07312726982124294,
+            -0.3477746939192823,
+            0.0
+          ],
+          "cart_position": [
+            0.30000608951292235,
+            -0.17657095531295103
+          ]
+        },
+        {
+          "time_s": 2.5999999999999353,
+          "crossing_s": 3.5064651671899987,
+          "offset": [
+            0.12406164373909567,
+            -0.49611431195138,
+            0.0
+          ],
+          "displacement": [
+            0.08767217180202233,
+            -0.35059521927917786,
+            0.0
+          ],
+          "cart_position": [
+            0.30000609608373285,
+            -0.17657095615753252
+          ]
+        },
+        {
+          "time_s": 2.619999999999933,
+          "crossing_s": 3.507280454853556,
+          "offset": [
+            0.12438115899612612,
+            -0.4947654185086206,
+            0.0
+          ],
+          "displacement": [
+            0.08780995721915115,
+            -0.3492918910179194,
+            0.0
+          ],
+          "cart_position": [
+            0.3000327553883802,
+            -0.1766523395171978
+          ]
+        },
+        {
+          "time_s": 2.639999999999931,
+          "crossing_s": 3.508626322176015,
+          "offset": [
+            0.12162292897185212,
+            -0.5004355684197674,
+            0.0
+          ],
+          "displacement": [
+            0.08619896823215456,
+            -0.35467843135433114,
+            0.0
+          ],
+          "cart_position": [
+            0.3002956300231638,
+            -0.17717640234326792
+          ]
+        },
+        {
+          "time_s": 2.6599999999999286,
+          "crossing_s": 3.5072422966608356,
+          "offset": [
+            0.1265979040375137,
+            -0.4991744995791537,
+            0.0
+          ],
+          "displacement": [
+            0.08972314382408157,
+            -0.3537776218300016,
+            0.0
+          ],
+          "cart_position": [
+            0.30097533627290524,
+            -0.17853264976710936
+          ]
+        },
+        {
+          "time_s": 2.6799999999999264,
+          "crossing_s": 3.507568324427421,
+          "offset": [
+            0.11638181798337455,
+            -0.5032996344341345,
+            0.0
+          ],
+          "displacement": [
+            0.08258790194850685,
+            -0.3571559679992584,
+            0.0
+          ],
+          "cart_position": [
+            0.3021757096175036,
+            -0.1810417556934452
+          ]
+        },
+        {
+          "time_s": 2.6999999999999242,
+          "crossing_s": 3.507203017498493,
+          "offset": [
+            0.11004376074462763,
+            -0.5041171415463447,
+            0.0
+          ],
+          "displacement": [
+            0.07805355779379129,
+            -0.3575680817910385,
+            0.0
+          ],
+          "cart_position": [
+            0.3039790178567378,
+            -0.18496726974553224
+          ]
+        },
+        {
+          "time_s": 2.719999999999922,
+          "crossing_s": 3.507992362684447,
+          "offset": [
+            0.10954827496385466,
+            -0.5055760673342162,
+            0.0
+          ],
+          "displacement": [
+            0.07778339132570383,
+            -0.35897800402008256,
+            0.0
+          ],
+          "cart_position": [
+            0.3064480397291661,
+            -0.19050104895244074
+          ]
+        },
+        {
+          "time_s": 2.73999999999992,
+          "crossing_s": 3.5085041577577067,
+          "offset": [
+            0.1048063287468447,
+            -0.5024795211128799,
+            0.0
+          ],
+          "displacement": [
+            0.07417871564488657,
+            -0.35563964466347403,
+            0.0
+          ],
+          "cart_position": [
+            0.3096236325290837,
+            -0.19781020006512395
+          ]
+        },
+        {
+          "time_s": 2.7599999999999176,
+          "crossing_s": 3.508015254003281,
+          "offset": [
+            0.09848714926255231,
+            -0.4982814348785023,
+            0.0
+          ],
+          "displacement": [
+            0.06940179553994454,
+            -0.3511283098731841,
+            0.0
+          ],
+          "cart_position": [
+            0.31352381729817624,
+            -0.20698948602221345
+          ]
+        },
+        {
+          "time_s": 2.7799999999999154,
+          "crossing_s": 3.5085439093060273,
+          "offset": [
+            0.09375654565706848,
+            -0.487857273849823,
+            0.0
+          ],
+          "displacement": [
+            0.06544753641235936,
+            -0.3405528272245328,
+            0.0
+          ],
+          "cart_position": [
+            0.3181535347611003,
+            -0.21808884072410498
+          ]
+        },
+        {
+          "time_s": 2.7999999999999132,
+          "crossing_s": 3.508563595162769,
+          "offset": [
+            0.08711665105644051,
+            -0.4767912848789038,
+            0.0
+          ],
+          "displacement": [
+            0.060155828558272804,
+            -0.32923412968057975,
+            0.0
+          ],
+          "cart_position": [
+            0.3235010960294196,
+            -0.23110431435354925
+          ]
+        },
+        {
+          "time_s": 2.819999999999911,
+          "crossing_s": 3.508687354047079,
+          "offset": [
+            0.08001190531762936,
+            -0.46460864271634067,
+            0.0
+          ],
+          "displacement": [
+            0.05455461403673109,
+            -0.316784671992241,
+            0.0
+          ],
+          "cart_position": [
+            0.329548109983685,
+            -0.24600305469624373
+          ]
+        },
+        {
+          "time_s": 2.839999999999909,
+          "crossing_s": 3.5086501153951835,
+          "offset": [
+            0.07133095408358148,
+            -0.45086460034023085,
+            0.0
+          ],
+          "displacement": [
+            0.04789110398482364,
+            -0.30270734122901566,
+            0.0
+          ],
+          "cart_position": [
+            0.33625718350859685,
+            -0.26269981724263836
+          ]
+        },
+        {
+          "time_s": 2.8599999999999066,
+          "crossing_s": 3.508482679610932,
+          "offset": [
+            0.06236019057561093,
+            -0.43818968550373366,
+            0.0
+          ],
+          "displacement": [
+            0.041226147411990495,
+            -0.289685974373142,
+            0.0
+          ],
+          "cart_position": [
+            0.34358665146096523,
+            -0.28109240038212713
+          ]
+        },
+        {
+          "time_s": 2.8799999999999044,
+          "crossing_s": 3.5086055246757106,
+          "offset": [
+            0.051286291545553975,
+            -0.42386563077054,
+            0.0
+          ],
+          "displacement": [
+            0.03326821920733396,
+            -0.27495173259708316,
+            0.0
+          ],
+          "cart_position": [
+            0.35147491092944766,
+            -0.3010221537698955
+          ]
+        },
+        {
+          "time_s": 2.899999999999902,
+          "crossing_s": 3.5085831661519027,
+          "offset": [
+            0.03955590816423171,
+            -0.4111740911393979,
+            0.0
+          ],
+          "displacement": [
+            0.025191873424345063,
+            -0.2618634267312876,
+            0.0
+          ],
+          "cart_position": [
+            0.3598612103620149,
+            -0.32233207405358166
+          ]
+        },
+        {
+          "time_s": 2.9199999999999,
+          "crossing_s": 3.5081552635845266,
+          "offset": [
+            0.027369370088763056,
+            -0.39903849585033285,
+            0.0
+          ],
+          "displacement": [
+            0.01710524055437154,
+            -0.2493900824110276,
+            0.0
+          ],
+          "cart_position": [
+            0.36866594318861834,
+            -0.34480243156627544
+          ]
+        },
+        {
+          "time_s": 2.939999999999898,
+          "crossing_s": 3.508285265879346,
+          "offset": [
+            0.013552555008782274,
+            -0.38326021896814294,
+            0.0
+          ],
+          "displacement": [
+            0.008251682740869553,
+            -0.23335391238566697,
+            0.0
+          ],
+          "cart_position": [
+            0.3778119978065479,
+            -0.3682438508453616
+          ]
+        },
+        {
+          "time_s": 2.9599999999998956,
+          "crossing_s": 3.5081401603165387,
+          "offset": [
+            -0.0009989217059654942,
+            -0.36871062990179665,
+            0.0
+          ],
+          "displacement": [
+            -0.0005925387762489618,
+            -0.218711180393092,
+            0.0
+          ],
+          "cart_position": [
+            0.38719777791071747,
+            -0.3923710305165793
+          ]
+        },
+        {
+          "time_s": 2.9799999999998934,
+          "crossing_s": 3.5082967524199873,
+          "offset": [
+            -0.013613192876122282,
+            -0.3543103819409641,
+            0.0
+          ],
+          "displacement": [
+            -0.007854193159974099,
+            -0.20442097630377637,
+            0.0
+          ],
+          "cart_position": [
+            0.39675998696245784,
+            -0.41702931184049635
+          ]
+        },
+        {
+          "time_s": 2.999999999999891,
+          "crossing_s": 3.5083315045783316,
+          "offset": [
+            -0.028553840669532704,
+            -0.33747727588977894,
+            0.0
+          ],
+          "displacement": [
+            -0.015907575585050893,
+            -0.18801131996866285,
+            0.0
+          ],
+          "cart_position": [
+            0.4063791258809671,
+            -0.44188442016856183
+          ]
+        },
+        {
+          "time_s": 3.019999999999889,
+          "crossing_s": 3.5082735110255356,
+          "offset": [
+            -0.03743311348888956,
+            -0.3115371796551047,
+            0.0
+          ],
+          "displacement": [
+            -0.019538402956935992,
+            -0.16260840696501103,
+            0.0
+          ],
+          "cart_position": [
+            0.41599515749755417,
+            -0.4667852866750162
+          ]
+        },
+        {
+          "time_s": 3.039999999999887,
+          "crossing_s": 3.5081840961126725,
+          "offset": [
+            -0.048204074489513804,
+            -0.289176806507105,
+            0.0
+          ],
+          "displacement": [
+            -0.023540273633326603,
+            -0.14121837677994703,
+            0.0
+          ],
+          "cart_position": [
+            0.42547698845072646,
+            -0.49138599621623985
+          ]
+        },
+        {
+          "time_s": 3.0599999999998846,
+          "crossing_s": 3.5081168339008206,
+          "offset": [
+            -0.058000931926840193,
+            -0.2693896622672983,
+            0.0
+          ],
+          "displacement": [
+            -0.02642868265447039,
+            -0.12274999138699615,
+            0.0
+          ],
+          "cart_position": [
+            0.43477766429955406,
+            -0.5155196814993176
+          ]
+        },
+        {
+          "time_s": 3.0799999999998824,
+          "crossing_s": 3.5080874831886804,
+          "offset": [
+            -0.0687129958888395,
+            -0.2504624340366325,
+            0.0
+          ],
+          "displacement": [
+            -0.029027682995431455,
+            -0.1058074101330283,
+            0.0
+          ],
+          "cart_position": [
+            0.4437579556042867,
+            -0.5388734560244463
+          ]
+        },
+        {
+          "time_s": 3.09999999999988,
+          "crossing_s": 3.5080272163642845,
+          "offset": [
+            -0.0810432689710735,
+            -0.23350775723036443,
+            0.0
+          ],
+          "displacement": [
+            -0.031860911612653725,
+            -0.09179997436481858,
+            0.0
+          ],
+          "cart_position": [
+            0.4523912986067853,
+            -0.5612794139055979
+          ]
+        },
+        {
+          "time_s": 3.119999999999878,
+          "crossing_s": 3.508096121645597,
+          "offset": [
+            -0.09280932580861978,
+            -0.21862262870697002,
+            0.0
+          ],
+          "displacement": [
+            -0.03419455900662821,
+            -0.08054906457267187,
+            0.0
+          ],
+          "cart_position": [
+            0.46052817006394714,
+            -0.5824651505229566
+          ]
+        },
+        {
+          "time_s": 3.139999999999876,
+          "crossing_s": 3.5080621215241945,
+          "offset": [
+            -0.10323333637821919,
+            -0.20628196102470997,
+            0.0
+          ],
+          "displacement": [
+            -0.036103255969887414,
+            -0.07214191366982453,
+            0.0
+          ],
+          "cart_position": [
+            0.4681778509665381,
+            -0.6022864344512043
+          ]
+        },
+        {
+          "time_s": 3.1599999999998736,
+          "crossing_s": 3.508193827956924,
+          "offset": [
+            -0.11406147791791765,
+            -0.19560389054208538,
+            0.0
+          ],
+          "displacement": [
+            -0.038500986898386776,
+            -0.06602529587117767,
+            0.0
+          ],
+          "cart_position": [
+            0.47521455905145177,
+            -0.6205939863799169
+          ]
+        },
+        {
+          "time_s": 3.1799999999998714,
+          "crossing_s": 3.508276925049377,
+          "offset": [
+            -0.12446131316549613,
+            -0.18723447750371935,
+            0.0
+          ],
+          "displacement": [
+            -0.041423411863184365,
+            -0.062315676087329165,
+            0.0
+          ],
+          "cart_position": [
+            0.48156913417608815,
+            -0.6371609812094999
+          ]
+        },
+        {
+          "time_s": 3.199999999999869,
+          "crossing_s": 3.508176813311517,
+          "offset": [
+            -0.13362816857005344,
+            -0.18155000791814468,
+            0.0
+          ],
+          "displacement": [
+            -0.04471108247473358,
+            -0.06074540618328744,
+            0.0
+          ],
+          "cart_position": [
+            0.4872687112047617,
+            -0.6519133654560861
+          ]
+        },
+        {
+          "time_s": 3.219999999999867,
+          "crossing_s": 3.5083638363734413,
+          "offset": [
+            -0.14205015568065438,
+            -0.1766061439436576,
+            0.0
+          ],
+          "displacement": [
+            -0.04803740868963248,
+            -0.05972328205534607,
+            0.0
+          ],
+          "cart_position": [
+            0.4922799501149136,
+            -0.66484444315447
+          ]
+        },
+        {
+          "time_s": 3.2399999999998648,
+          "crossing_s": 3.5083718098129975,
+          "offset": [
+            -0.14977507007916624,
+            -0.17267258760964688,
+            0.0
+          ],
+          "displacement": [
+            -0.051488468899134644,
+            -0.05935999330311177,
+            0.0
+          ],
+          "cart_position": [
+            0.4965727973824589,
+            -0.6758924369348563
+          ]
+        },
+        {
+          "time_s": 3.2599999999998626,
+          "crossing_s": 3.5082716513483976,
+          "offset": [
+            -0.1562422130794472,
+            -0.17181628085863354,
+            0.0
+          ],
+          "displacement": [
+            -0.05532517122116377,
+            -0.06083992904180065,
+            0.0
+          ],
+          "cart_position": [
+            0.500053725903719,
+            -0.6851022240459993
+          ]
+        },
+        {
+          "time_s": 3.2799999999998604,
+          "crossing_s": 3.50813918491721,
+          "offset": [
+            -0.16696893140104652,
+            -0.18420331196329065,
+            0.0
+          ],
+          "displacement": [
+            -0.06622952973470649,
+            -0.07306568128894253,
+            0.0
+          ],
+          "cart_position": [
+            0.5026744059671839,
+            -0.6925494708342246
+          ]
+        },
+        {
+          "time_s": 3.299999999999858,
+          "crossing_s": 3.508189491048206,
+          "offset": [
+            -0.16994249368122183,
+            -0.18096848062253867,
+            0.0
+          ],
+          "displacement": [
+            -0.06725985665891959,
+            -0.07162372284171903,
+            0.0
+          ],
+          "cart_position": [
+            0.5045170394420344,
+            -0.6982841346202455
+          ]
+        },
+        {
+          "time_s": 3.319999999999856,
+          "crossing_s": 3.508263423157615,
+          "offset": [
+            -0.17299116165829298,
+            -0.1794196939874223,
+            0.0
+          ],
+          "displacement": [
+            -0.06887727746100145,
+            -0.07143682906269007,
+            0.0
+          ],
+          "cart_position": [
+            0.5056747674453683,
+            -0.7024239005048621
+          ]
+        },
+        {
+          "time_s": 3.3399999999998538,
+          "crossing_s": 3.508322618955744,
+          "offset": [
+            -0.17533066009208742,
+            -0.1797900827607688,
+            0.0
+          ],
+          "displacement": [
+            -0.07060482191792951,
+            -0.07240061019143317,
+            0.0
+          ],
+          "cart_position": [
+            0.5062588439758401,
+            -0.7051594462567705
+          ]
+        },
+        {
+          "time_s": 3.3599999999998515,
+          "crossing_s": 3.5083700702980054,
+          "offset": [
+            -0.17707439682874926,
+            -0.18181723577724063,
+            0.0
+          ],
+          "displacement": [
+            -0.0724192057172841,
+            -0.0743589137476151,
+            0.0
+          ],
+          "cart_position": [
+            0.5064240339160064,
+            -0.7066492148342737
+          ]
+        },
+        {
+          "time_s": 3.3799999999998493,
+          "crossing_s": 3.50832188183996,
+          "offset": [
+            -0.1788387015690759,
+            -0.18515753929115464,
+            0.0
+          ],
+          "displacement": [
+            -0.07462965137893406,
+            -0.07726651158973497,
+            0.0
+          ],
+          "cart_position": [
+            0.5064091608932032,
+            -0.7072318568860151
+          ]
+        },
+        {
+          "time_s": 3.399999999999847,
+          "crossing_s": 3.508316228100179,
+          "offset": [
+            -0.18005468270403224,
+            -0.18895914209565667,
+            0.0
+          ],
+          "displacement": [
+            -0.07657820491872856,
+            -0.08036531839859944,
+            0.0
+          ],
+          "cart_position": [
+            0.5063758430994921,
+            -0.7074175536620032
+          ]
+        },
+        {
+          "time_s": 3.419999999999845,
+          "crossing_s": 3.5082876320194907,
+          "offset": [
+            -0.18199716998439497,
+            -0.19317075462508015,
+            0.0
+          ],
+          "displacement": [
+            -0.07913571521487023,
+            -0.08399419522381942,
+            0.0
+          ],
+          "cart_position": [
+            0.5063939560223185,
+            -0.7074798622321837
+          ]
+        },
+        {
+          "time_s": 3.4399999999998427,
+          "crossing_s": 3.5083399993518993,
+          "offset": [
+            -0.18382757912547631,
+            -0.1977949763754011,
+            0.0
+          ],
+          "displacement": [
+            -0.08171195366204591,
+            -0.0879205069286165,
+            0.0
+          ],
+          "cart_position": [
+            0.5064337602538365,
+            -0.7074680314887526
+          ]
+        },
+        {
+          "time_s": 3.4599999999998405,
+          "crossing_s": 3.5083232527235992,
+          "offset": [
+            -0.18608347725275975,
+            -0.2028163123121327,
+            0.0
+          ],
+          "displacement": [
+            -0.08467488806670917,
+            -0.09228894900650227,
+            0.0
+          ],
+          "cart_position": [
+            0.5064830364445292,
+            -0.7074124336620636
+          ]
+        },
+        {
+          "time_s": 3.4799999999998383,
+          "crossing_s": 3.508254439027102,
+          "offset": [
+            -0.18944786271638636,
+            -0.209954665937791,
+            0.0
+          ],
+          "displacement": [
+            -0.08896003180002736,
+            -0.09858951951519951,
+            0.0
+          ],
+          "cart_position": [
+            0.5065369923030271,
+            -0.7073267934415362
+          ]
+        },
+        {
+          "time_s": 3.499999999999836,
+          "crossing_s": 3.5082325216161827,
+          "offset": [
+            -0.20124660180510012,
+            -0.23474597760165905,
+            0.0
+          ],
+          "displacement": [
+            -0.10361789453891139,
+            -0.12086606050679626,
+            0.0
+          ],
+          "cart_position": [
+            0.506588402509237,
+            -0.7072234079667314
+          ]
+        }
+      ],
+      "actual_crossing_s": 3.508254419156343,
+      "solver_times": [
+        {
+          "seed": 44003,
+          "scenario": 1,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 2.5799999999999375,
+          "wall_ms": 0.0016999983927235007,
+          "cpu_ms": 0.0,
+          "feasible": 0,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 1,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 2.5999999999999353,
+          "wall_ms": 28.852399991592392,
+          "cpu_ms": 15.625,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 1,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 2.619999999999933,
+          "wall_ms": 30.729399994015694,
+          "cpu_ms": 31.25,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 1,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 2.639999999999931,
+          "wall_ms": 25.350399999297224,
+          "cpu_ms": 31.25,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 1,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 2.6599999999999286,
+          "wall_ms": 29.52119999099523,
+          "cpu_ms": 31.25,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 1,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 2.6799999999999264,
+          "wall_ms": 28.436099993996322,
+          "cpu_ms": 31.25,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 1,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 2.6999999999999242,
+          "wall_ms": 25.35970001190435,
+          "cpu_ms": 15.625,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 1,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 2.719999999999922,
+          "wall_ms": 25.27830000326503,
+          "cpu_ms": 31.25,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 1,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 2.73999999999992,
+          "wall_ms": 24.350100007723086,
+          "cpu_ms": 15.625,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 1,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 2.7599999999999176,
+          "wall_ms": 23.896799990325235,
+          "cpu_ms": 15.625,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 1,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 2.7799999999999154,
+          "wall_ms": 26.18149999761954,
+          "cpu_ms": 15.625,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 1,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 2.7999999999999132,
+          "wall_ms": 21.592999997665174,
+          "cpu_ms": 15.625,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 1,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 2.819999999999911,
+          "wall_ms": 21.476699999766424,
+          "cpu_ms": 15.625,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 1,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 2.839999999999909,
+          "wall_ms": 25.203099998179823,
+          "cpu_ms": 31.25,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 1,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 2.8599999999999066,
+          "wall_ms": 25.662100000772625,
+          "cpu_ms": 31.25,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 1,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 2.8799999999999044,
+          "wall_ms": 35.96409999590833,
+          "cpu_ms": 15.625,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 1,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 2.899999999999902,
+          "wall_ms": 33.60609999799635,
+          "cpu_ms": 31.25,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 1,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 2.9199999999999,
+          "wall_ms": 27.074700003140606,
+          "cpu_ms": 31.25,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 1,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 2.939999999999898,
+          "wall_ms": 28.051800007233396,
+          "cpu_ms": 15.625,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 1,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 2.9599999999998956,
+          "wall_ms": 29.419899990898557,
+          "cpu_ms": 31.25,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 1,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 2.9799999999998934,
+          "wall_ms": 28.930200001923367,
+          "cpu_ms": 15.625,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 1,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 2.999999999999891,
+          "wall_ms": 24.692000006325543,
+          "cpu_ms": 15.625,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 1,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 3.019999999999889,
+          "wall_ms": 21.201299998210743,
+          "cpu_ms": 15.625,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 1,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 3.039999999999887,
+          "wall_ms": 24.2770000040764,
+          "cpu_ms": 15.625,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 1,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 3.0599999999998846,
+          "wall_ms": 19.575999991502613,
+          "cpu_ms": 15.625,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 1,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 3.0799999999998824,
+          "wall_ms": 20.216200005961582,
+          "cpu_ms": 15.625,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 1,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 3.09999999999988,
+          "wall_ms": 22.16769999358803,
+          "cpu_ms": 0.0,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 1,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 3.119999999999878,
+          "wall_ms": 20.928099998855032,
+          "cpu_ms": 31.25,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 1,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 3.139999999999876,
+          "wall_ms": 15.601600010995753,
+          "cpu_ms": 15.625,
+          "feasible": 0,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 1,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 3.1599999999998736,
+          "wall_ms": 11.837099998956546,
+          "cpu_ms": 15.625,
+          "feasible": 0,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 1,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 3.1799999999998714,
+          "wall_ms": 13.772399994195439,
+          "cpu_ms": 15.625,
+          "feasible": 0,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 1,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 3.199999999999869,
+          "wall_ms": 12.408900001901202,
+          "cpu_ms": 15.625,
+          "feasible": 0,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 1,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 3.219999999999867,
+          "wall_ms": 12.396799997077323,
+          "cpu_ms": 15.625,
+          "feasible": 0,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 1,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 3.2399999999998648,
+          "wall_ms": 14.60429999860935,
+          "cpu_ms": 15.625,
+          "feasible": 0,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 1,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 3.2599999999998626,
+          "wall_ms": 13.615000003483146,
+          "cpu_ms": 15.625,
+          "feasible": 0,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 1,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 3.2799999999998604,
+          "wall_ms": 15.782900009071454,
+          "cpu_ms": 15.625,
+          "feasible": 0,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 1,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 3.299999999999858,
+          "wall_ms": 15.967400002409704,
+          "cpu_ms": 15.625,
+          "feasible": 0,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 1,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 3.319999999999856,
+          "wall_ms": 12.928100011777133,
+          "cpu_ms": 15.625,
+          "feasible": 0,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 1,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 3.3399999999998538,
+          "wall_ms": 13.352100009797141,
+          "cpu_ms": 15.625,
+          "feasible": 0,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        }
+      ],
+      "hand_contact_at_interval_end": false,
+      "ball_palm_offset_at_interval_end": [
+        -0.5772919621621591,
+        -0.6078030330100868,
+        -0.9385861392372805
+      ],
+      "ball_velocity_at_interval_end": [
+        -0.42534096787279846,
+        -0.588926128448668,
+        -4.867187597865743e-16
+      ],
+      "physical_hold_without_admission_gate": false,
+      "preshape_trace": {
+        "observed_horizontal_speed_m_s": 0.7317017523030134,
+        "first_opposition_after_touch_s": null,
+        "opposed_steps_first_300ms": 0,
+        "first_loaded_groups": null,
+        "middle_joint_rad_at_first_touch": null,
+        "first_plan": {
+          "applied_s": 2.619999999999933,
+          "intercept_s": 2.9899999999999354,
+          "lead_s": 0.3700000000000023,
+          "observed_front_speed_m_s": 0.7317017523030134,
+          "mode": "arc",
+          "delivered_frames": 6,
+          "eligibility": "no_confirmed_front",
+          "pre_cue_state_sha256": "057ae8fd543007a6931edfd1ce47dbef1df4cfea9199af8d78b1da95e2063748",
+          "delivered_frames_sha256": "f9aea353f62b234a877e02a8b09f93c6db3fa5f748138bbe15ea868acab8af00",
+          "first_reference_sha256": "1c5aa4d972ddaae16617dc63e49b50a89063869055ef715f0e495c2de915728b"
+        },
+        "first_positive_increment_s": null,
+        "last_preshape_reference_rad": [
+          0.3,
+          0.3,
+          0.3
+        ],
+        "last_added_angle_rad": 0.0,
+        "tactile_geometry": {
+          "center_observations": 0,
+          "valid_contact_centers": 0,
+          "ik_requests": 0,
+          "ik_skipped_without_fresh_center": 0,
+          "ik_overruns": 0
+        }
+      }
+    },
+    {
+      "shot": 3,
+      "launch_s": 5.0,
+      "release_s": 6.879999999999671,
+      "heading_deg": 7.960298457417204,
+      "launch": [
+        2.0496488780801245,
+        0.03691474125355265,
+        0.10991173301774335
+      ],
+      "palm_at_launch": [
+        0.8379509514058805,
+        -0.7365846807115404,
+        0.9632189573948203
+      ],
+      "arm_q_at_launch": [
+        -0.06914714438333018,
+        0.0773759158320121,
+        0.014114675349728751,
+        1.6922594377368803,
+        -0.04848817903227779,
+        -1.230878213812741,
+        0.10865963312012326
+      ],
+      "arm_peak_speed_at_launch_rad_s": 3.939410106595284e-05,
+      "forecast_s": 5.079999999999663,
+      "plan_s": 5.119999999999658,
+      "first_observation_s": 4.999999999999671,
+      "last_observation_s": 5.059999999999665,
+      "first_prediction_frames": 4,
+      "preplan_drift_m": 5.294192309161218e-05,
+      "designed_point": [
+        1.152560361947184,
+        -0.08852899836094794,
+        0.880926553995495
+      ],
+      "first_planned_point": [
+        1.213476821000251,
+        -0.10780114980588595,
+        0.9919999999999995
+      ],
+      "planned_point": [
+        1.3333665307733997,
+        -0.11741701677902944,
+        0.991999999999999
+      ],
+      "inbound_at_plane": [
+        -0.8760630040360747,
+        -0.12250365196728573,
+        -4.259965838888915
+      ],
+      "contact_s": null,
+      "close_s": null,
+      "peak_contact20_rad_s2": null,
+      "actual_contact_palm": null,
+      "actual_contact_ball": null,
+      "precontact_ball_velocity": null,
+      "precontact_horizontal_speed_m_s": null,
+      "precontact_elevation_deg": null,
+      "incoming_direction": null,
+      "precontact_movement_m": 0.7210191076310838,
+      "held": 0,
+      "qualified": 0,
+      "peak_accel": 3.798564337792243,
+      "peak_speed": 0.9322868375983798,
+      "margin": 0.4620857939378935,
+      "force_fraction": 0.6853612210080503,
+      "plans": 27,
+      "floor_before_next": true,
+      "detached_before_next": true,
+      "qp_overruns": 0,
+      "arm_deadline_misses": 0,
+      "missed_first_contact_command": null,
+      "base_move_s": 5.09999999999966,
+      "base_at_launch": [
+        0.5067769761716721,
+        -0.7060628339082963
+      ],
+      "base_at_contact": null,
+      "base_travel_m": 0.692823640512613,
+      "base_peak_speed_m_s": 1.603825850300743,
+      "intercept_height_m": 1.02,
+      "observed_intercept_mode": "arc",
+      "base_requests": [
+        {
+          "time_s": 5.079999999999663,
+          "crossing_s": 6.015221048364268,
+          "offset": [
+            0.26987963021146966,
+            0.6152008718624029,
+            0.0
+          ],
+          "displacement": [
+            0.20962016553295362,
+            0.47783713240886777,
+            0.0
+          ],
+          "cart_position": [
+            0.5067776292684805,
+            -0.7060622305063106
+          ]
+        },
+        {
+          "time_s": 5.09999999999966,
+          "crossing_s": 6.0181230697335595,
+          "offset": [
+            0.2810672185913683,
+            0.6105401371833737,
+            0.0
+          ],
+          "displacement": [
+            0.2183410863174406,
+            0.47428511037719046,
+            0.0
+          ],
+          "cart_position": [
+            0.5067776284772121,
+            -0.7060622360383255
+          ]
+        },
+        {
+          "time_s": 5.119999999999658,
+          "crossing_s": 6.022193273616472,
+          "offset": [
+            0.25947373812345287,
+            0.6044328964671098,
+            0.0
+          ],
+          "displacement": [
+            0.20030280607424505,
+            0.46659675896889047,
+            0.0
+          ],
+          "cart_position": [
+            0.506826302275782,
+            -0.7059746414767399
+          ]
+        },
+        {
+          "time_s": 5.139999999999656,
+          "crossing_s": 6.019658611416711,
+          "offset": [
+            0.26315643033572145,
+            0.6077988541579687,
+            0.0
+          ],
+          "displacement": [
+            0.20355785131940285,
+            0.47014708562869906,
+            0.0
+          ],
+          "cart_position": [
+            0.5071951206655052,
+            -0.7053962975556338
+          ]
+        },
+        {
+          "time_s": 5.159999999999654,
+          "crossing_s": 6.018342771639917,
+          "offset": [
+            0.2702217610550065,
+            0.6150178435100269,
+            0.0
+          ],
+          "displacement": [
+            0.2098832050825962,
+            0.477688827409407,
+            0.0
+          ],
+          "cart_position": [
+            0.5081598298435549,
+            -0.7038973630708821
+          ]
+        },
+        {
+          "time_s": 5.1799999999996515,
+          "crossing_s": 6.017859579403275,
+          "offset": [
+            0.2718882998012333,
+            0.6106674648299694,
+            0.0
+          ],
+          "displacement": [
+            0.2108774985945171,
+            0.47363578186535504,
+            0.0
+          ],
+          "cart_position": [
+            0.509976458435075,
+            -0.7011290037033605
+          ]
+        },
+        {
+          "time_s": 5.199999999999649,
+          "crossing_s": 6.016403087141809,
+          "offset": [
+            0.28175483201426843,
+            0.61165450554415,
+            0.0
+          ],
+          "displacement": [
+            0.21899661088774322,
+            0.4754142556873835,
+            0.0
+          ],
+          "cart_position": [
+            0.5127857938184686,
+            -0.696802153864665
+          ]
+        },
+        {
+          "time_s": 5.219999999999647,
+          "crossing_s": 6.016180951544744,
+          "offset": [
+            0.28805721450052524,
+            0.6049255789249699,
+            0.0
+          ],
+          "displacement": [
+            0.22356764919050562,
+            0.46949627646008707,
+            0.0
+          ],
+          "cart_position": [
+            0.5167482422196509,
+            -0.6907094156048722
+          ]
+        },
+        {
+          "time_s": 5.239999999999645,
+          "crossing_s": 6.017443786657856,
+          "offset": [
+            0.2660602457446498,
+            0.5932251035587293,
+            0.0
+          ],
+          "displacement": [
+            0.20467655062092804,
+            0.456360053334218,
+            0.0
+          ],
+          "cart_position": [
+            0.521921189289574,
+            -0.6826880070883309
+          ]
+        },
+        {
+          "time_s": 5.259999999999643,
+          "crossing_s": 6.017291810762501,
+          "offset": [
+            0.26413469533263456,
+            0.5816873915313511,
+            0.0
+          ],
+          "displacement": [
+            0.2021165383027781,
+            0.4451086662531436,
+            0.0
+          ],
+          "cart_position": [
+            0.528390342594027,
+            -0.6726489733974441
+          ]
+        },
+        {
+          "time_s": 5.2799999999996405,
+          "crossing_s": 6.017836964059923,
+          "offset": [
+            0.26138997108091866,
+            0.5679700860568502,
+            0.0
+          ],
+          "displacement": [
+            0.19867963056874968,
+            0.4317077904911001,
+            0.0
+          ],
+          "cart_position": [
+            0.5361520054099964,
+            -0.6605348455387323
+          ]
+        },
+        {
+          "time_s": 5.299999999999638,
+          "crossing_s": 6.017150075097923,
+          "offset": [
+            0.26142202855395047,
+            0.5539937226852034,
+            0.0
+          ],
+          "displacement": [
+            0.19740834966429774,
+            0.41833883366526264,
+            0.0
+          ],
+          "cart_position": [
+            0.5452506206890498,
+            -0.6463581628721818
+          ]
+        },
+        {
+          "time_s": 5.319999999999636,
+          "crossing_s": 6.017304020537946,
+          "offset": [
+            0.261211870636631,
+            0.5352399546644635,
+            0.0
+          ],
+          "displacement": [
+            0.195424074196522,
+            0.40043652058522805,
+            0.0
+          ],
+          "cart_position": [
+            0.5555987788105431,
+            -0.6301530352291156
+          ]
+        },
+        {
+          "time_s": 5.339999999999634,
+          "crossing_s": 6.01756030503177,
+          "offset": [
+            0.2572072773474444,
+            0.5159618296080024,
+            0.0
+          ],
+          "displacement": [
+            0.19028631619307051,
+            0.3817173326698605,
+            0.0
+          ],
+          "cart_position": [
+            0.567177525382979,
+            -0.6120427493808439
+          ]
+        },
+        {
+          "time_s": 5.359999999999632,
+          "crossing_s": 6.01789746600424,
+          "offset": [
+            0.2549431321946751,
+            0.49380001715427463,
+            0.0
+          ],
+          "displacement": [
+            0.1861299405768282,
+            0.360515566975848,
+            0.0
+          ],
+          "cart_position": [
+            0.5798724401867983,
+            -0.5920846655207763
+          ]
+        },
+        {
+          "time_s": 5.3799999999996295,
+          "crossing_s": 6.0175070936042685,
+          "offset": [
+            0.2508477231382067,
+            0.4718735874271279,
+            0.0
+          ],
+          "displacement": [
+            0.18043834885043797,
+            0.33942540883487665,
+            0.0
+          ],
+          "cart_position": [
+            0.5935792863804035,
+            -0.5705349180058261
+          ]
+        },
+        {
+          "time_s": 5.399999999999627,
+          "crossing_s": 6.017109563704843,
+          "offset": [
+            0.24558392892202718,
+            0.44765176282746966,
+            0.0
+          ],
+          "displacement": [
+            0.17343702220831675,
+            0.31614197668345995,
+            0.0
+          ],
+          "cart_position": [
+            0.6081866749312752,
+            -0.5474670068044172
+          ]
+        },
+        {
+          "time_s": 5.419999999999625,
+          "crossing_s": 6.017019838482344,
+          "offset": [
+            0.238899616591574,
+            0.42595110247419193,
+            0.0
+          ],
+          "displacement": [
+            0.16552331612791715,
+            0.295123282304829,
+            0.0
+          ],
+          "cart_position": [
+            0.6235316659169189,
+            -0.5231999843246017
+          ]
+        },
+        {
+          "time_s": 5.439999999999623,
+          "crossing_s": 6.0168287463783505,
+          "offset": [
+            0.23266586312416337,
+            0.39964919992266124,
+            0.0
+          ],
+          "displacement": [
+            0.15719725011804953,
+            0.2700170725354528,
+            0.0
+          ],
+          "cart_position": [
+            0.6395121889936621,
+            -0.497820776578429
+          ]
+        },
+        {
+          "time_s": 5.459999999999621,
+          "crossing_s": 6.016463405757512,
+          "offset": [
+            0.21899785630907465,
+            0.37287980150279176,
+            0.0
+          ],
+          "displacement": [
+            0.14303329964681397,
+            0.24353767328809833,
+            0.0
+          ],
+          "cart_position": [
+            0.6559956827791683,
+            -0.4716848739867738
+          ]
+        },
+        {
+          "time_s": 5.4799999999996185,
+          "crossing_s": 6.016492591281876,
+          "offset": [
+            0.20309157566405678,
+            0.3452236767461161,
+            0.0
+          ],
+          "displacement": [
+            0.12703331917838653,
+            0.21593662549828235,
+            0.0
+          ],
+          "cart_position": [
+            0.6728378074450901,
+            -0.4449269461250326
+          ]
+        },
+        {
+          "time_s": 5.499999999999616,
+          "crossing_s": 6.016559220316611,
+          "offset": [
+            0.18827942088867822,
+            0.31791225828365355,
+            0.0
+          ],
+          "displacement": [
+            0.11184302567873981,
+            0.18884840785561888,
+            0.0
+          ],
+          "cart_position": [
+            0.689893097789328,
+            -0.4179127537476779
+          ]
+        },
+        {
+          "time_s": 5.519999999999614,
+          "crossing_s": 6.0165534887544,
+          "offset": [
+            0.17446957667040297,
+            0.28960753179185206,
+            0.0
+          ],
+          "displacement": [
+            0.09706533520365147,
+            0.1611217994985082,
+            0.0
+          ],
+          "cart_position": [
+            0.706988908976528,
+            -0.39080861697165137
+          ]
+        },
+        {
+          "time_s": 5.539999999999612,
+          "crossing_s": 6.016562785375977,
+          "offset": [
+            0.16220621093472842,
+            0.26252172024123493,
+            0.0
+          ],
+          "displacement": [
+            0.08336101305623025,
+            0.13491515782573663,
+            0.0
+          ],
+          "cart_position": [
+            0.7239769924601849,
+            -0.3639857380735865
+          ]
+        },
+        {
+          "time_s": 5.55999999999961,
+          "crossing_s": 6.016555929963161,
+          "offset": [
+            0.15044545993526048,
+            0.2360441156231173,
+            0.0
+          ],
+          "displacement": [
+            0.06982430538847259,
+            0.10955210228020723,
+            0.0
+          ],
+          "cart_position": [
+            0.7406689424893005,
+            -0.33761164204156446
+          ]
+        },
+        {
+          "time_s": 5.5799999999996075,
+          "crossing_s": 6.016595504643487,
+          "offset": [
+            0.13942350648215251,
+            0.2092529161822202,
+            0.0
+          ],
+          "displacement": [
+            0.05625087411508402,
+            0.08442378005954863,
+            0.0
+          ],
+          "cart_position": [
+            0.7569245352008991,
+            -0.3120408662777655
+          ]
+        },
+        {
+          "time_s": 5.599999999999605,
+          "crossing_s": 6.01651015190701,
+          "offset": [
+            0.13039360833645564,
+            0.18321144016435406,
+            0.0
+          ],
+          "displacement": [
+            0.043416352314852455,
+            0.061002778708005204,
+            0.0
+          ],
+          "cart_position": [
+            0.7725572789971651,
+            -0.2874215002573784
+          ]
+        },
+        {
+          "time_s": 5.619999999999603,
+          "crossing_s": 6.016601098224411,
+          "offset": [
+            0.12265934871062667,
+            0.15870564414326457,
+            0.0
+          ],
+          "displacement": [
+            0.03093137524918717,
+            0.040021277503603674,
+            0.0
+          ],
+          "cart_position": [
+            0.7874419108910315,
+            -0.26407886993770374
+          ]
+        },
+        {
+          "time_s": 5.639999999999601,
+          "crossing_s": 6.0164396646416565,
+          "offset": [
+            0.11632772079544895,
+            0.13523441313206125,
+            0.0
+          ],
+          "displacement": [
+            0.01850920253539901,
+            0.021517494929850566,
+            0.0
+          ],
+          "cart_position": [
+            0.801412185600339,
+            -0.24212301961795235
+          ]
+        },
+        {
+          "time_s": 5.659999999999599,
+          "crossing_s": 6.016544890885451,
+          "offset": [
+            0.11108419563947969,
+            0.11366252774851404,
+            0.0
+          ],
+          "displacement": [
+            0.006241884556207526,
+            0.0063867625136839155,
+            0.0
+          ],
+          "cart_position": [
+            0.8143625550153936,
+            -0.22183582141789096
+          ]
+        },
+        {
+          "time_s": 5.6799999999995965,
+          "crossing_s": 6.016510118197236,
+          "offset": [
+            0.10682226985998167,
+            0.09402679657496534,
+            0.0
+          ],
+          "displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cart_position": [
+            0.8261831223465624,
+            -0.2033464143820307
+          ]
+        },
+        {
+          "time_s": 5.699999999999594,
+          "crossing_s": 6.016412704248356,
+          "offset": [
+            0.10317070790637373,
+            0.07570764399184582,
+            0.0
+          ],
+          "displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cart_position": [
+            0.8368291829654373,
+            -0.18666904481077132
+          ]
+        },
+        {
+          "time_s": 5.719999999999592,
+          "crossing_s": 6.016165400047459,
+          "offset": [
+            0.1005246185774944,
+            0.06086805223886141,
+            0.0
+          ],
+          "displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cart_position": [
+            0.8462341046345938,
+            -0.17192200684436382
+          ]
+        },
+        {
+          "time_s": 5.73999999999959,
+          "crossing_s": 6.016118694164079,
+          "offset": [
+            0.09474899930239733,
+            0.04774877048155646,
+            0.0
+          ],
+          "displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cart_position": [
+            0.854349451393066,
+            -0.15918950572054555
+          ]
+        },
+        {
+          "time_s": 5.759999999999588,
+          "crossing_s": 6.016151479329402,
+          "offset": [
+            0.09063693304543063,
+            0.03669151289952935,
+            0.0
+          ],
+          "displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cart_position": [
+            0.8612091063862607,
+            -0.148511915838445
+          ]
+        },
+        {
+          "time_s": 5.7799999999995855,
+          "crossing_s": 6.01615740096549,
+          "offset": [
+            0.08863054205940424,
+            0.02770247605451684,
+            0.0
+          ],
+          "displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cart_position": [
+            0.8668892469174544,
+            -0.1398767967115888
+          ]
+        },
+        {
+          "time_s": 5.799999999999583,
+          "crossing_s": 6.01620491731612,
+          "offset": [
+            0.08798856995699111,
+            0.019964693004359324,
+            0.0
+          ],
+          "displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cart_position": [
+            0.8713971079097704,
+            -0.13320388441624983
+          ]
+        },
+        {
+          "time_s": 5.819999999999581,
+          "crossing_s": 6.016180938458189,
+          "offset": [
+            0.0891617373856397,
+            0.013936664872889193,
+            0.0
+          ],
+          "displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cart_position": [
+            0.8747926293656253,
+            -0.12835450268488366
+          ]
+        },
+        {
+          "time_s": 5.839999999999579,
+          "crossing_s": 6.016232931984037,
+          "offset": [
+            0.09152636806309267,
+            0.009481868605438482,
+            0.0
+          ],
+          "displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cart_position": [
+            0.8771812218750221,
+            -0.12512642832848098
+          ]
+        },
+        {
+          "time_s": 5.859999999999577,
+          "crossing_s": 6.016207022237589,
+          "offset": [
+            0.09485072171738484,
+            0.00656298142856504,
+            0.0
+          ],
+          "displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cart_position": [
+            0.8786644664592079,
+            -0.12330292597117574
+          ]
+        },
+        {
+          "time_s": 5.8799999999995745,
+          "crossing_s": 6.0161908171889635,
+          "offset": [
+            0.09925317335960626,
+            0.004635879300955825,
+            0.0
+          ],
+          "displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cart_position": [
+            0.8793843056291921,
+            -0.12257572277893856
+          ]
+        },
+        {
+          "time_s": 5.899999999999572,
+          "crossing_s": 6.01609273698891,
+          "offset": [
+            0.10478554337989898,
+            0.0036268247499521844,
+            0.0
+          ],
+          "displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cart_position": [
+            0.8797013355798172,
+            -0.12242323712595155
+          ]
+        },
+        {
+          "time_s": 5.91999999999957,
+          "crossing_s": 6.016104807236509,
+          "offset": [
+            0.11033219060454735,
+            0.0028857853085708374,
+            0.0
+          ],
+          "displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cart_position": [
+            0.8799075565590899,
+            -0.12241331260814849
+          ]
+        },
+        {
+          "time_s": 5.939999999999568,
+          "crossing_s": 6.016091127706595,
+          "offset": [
+            0.1302517165760828,
+            -1.975299353243476e-05,
+            0.0
+          ],
+          "displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cart_position": [
+            0.8800621826141122,
+            -0.12242986744991063
+          ]
+        },
+        {
+          "time_s": 5.959999999999566,
+          "crossing_s": 6.016007793269296,
+          "offset": [
+            0.13325413775912698,
+            -0.0003077529075824481,
+            0.0
+          ],
+          "displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cart_position": [
+            0.8801664198082229,
+            -0.12246707293300409
+          ]
+        },
+        {
+          "time_s": 5.979999999999563,
+          "crossing_s": 6.0160169783586115,
+          "offset": [
+            0.13672015688088313,
+            -0.0011598713582533227,
+            0.0
+          ],
+          "displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cart_position": [
+            0.8802302973260501,
+            -0.12251736855165983
+          ]
+        },
+        {
+          "time_s": 5.999999999999561,
+          "crossing_s": 6.016008088703246,
+          "offset": [
+            0.14043362713437113,
+            -0.0019302444268579633,
+            0.0
+          ],
+          "displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cart_position": [
+            0.8802638282245366,
+            -0.12257416654113067
+          ]
+        }
+      ],
+      "actual_crossing_s": 6.015843980535804,
+      "solver_times": [
+        {
+          "seed": 44003,
+          "scenario": 2,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 5.079999999999663,
+          "wall_ms": 0.000400003045797348,
+          "cpu_ms": 0.0,
+          "feasible": 0,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 2,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 5.09999999999966,
+          "wall_ms": 21.847399999387562,
+          "cpu_ms": 15.625,
+          "feasible": 2,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 2,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 5.119999999999658,
+          "wall_ms": 19.848700001602992,
+          "cpu_ms": 15.625,
+          "feasible": 3,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 2,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 5.139999999999656,
+          "wall_ms": 19.105599989416078,
+          "cpu_ms": 31.25,
+          "feasible": 3,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 2,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 5.159999999999654,
+          "wall_ms": 20.75110000441782,
+          "cpu_ms": 15.625,
+          "feasible": 3,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 2,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 5.1799999999996515,
+          "wall_ms": 22.338099995977245,
+          "cpu_ms": 15.625,
+          "feasible": 3,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 2,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 5.199999999999649,
+          "wall_ms": 19.267299998318776,
+          "cpu_ms": 31.25,
+          "feasible": 2,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 2,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 5.219999999999647,
+          "wall_ms": 17.240400004084222,
+          "cpu_ms": 15.625,
+          "feasible": 2,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 2,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 5.239999999999645,
+          "wall_ms": 18.481999999494292,
+          "cpu_ms": 15.625,
+          "feasible": 2,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 2,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 5.259999999999643,
+          "wall_ms": 17.261899993172847,
+          "cpu_ms": 15.625,
+          "feasible": 2,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 2,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 5.2799999999996405,
+          "wall_ms": 17.472499996074475,
+          "cpu_ms": 31.25,
+          "feasible": 2,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 2,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 5.299999999999638,
+          "wall_ms": 19.08949999778997,
+          "cpu_ms": 15.625,
+          "feasible": 2,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 2,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 5.319999999999636,
+          "wall_ms": 23.923800006741658,
+          "cpu_ms": 15.625,
+          "feasible": 2,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 2,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 5.339999999999634,
+          "wall_ms": 23.963100000401028,
+          "cpu_ms": 31.25,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 2,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 5.359999999999632,
+          "wall_ms": 24.15850000397768,
+          "cpu_ms": 31.25,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 2,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 5.3799999999996295,
+          "wall_ms": 23.291899997275323,
+          "cpu_ms": 15.625,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 2,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 5.399999999999627,
+          "wall_ms": 22.451199998613447,
+          "cpu_ms": 15.625,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 2,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 5.419999999999625,
+          "wall_ms": 22.00460000312887,
+          "cpu_ms": 31.25,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 2,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 5.439999999999623,
+          "wall_ms": 19.789400001172908,
+          "cpu_ms": 31.25,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 2,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 5.459999999999621,
+          "wall_ms": 22.046900005079806,
+          "cpu_ms": 31.25,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 2,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 5.4799999999996185,
+          "wall_ms": 18.40020000236109,
+          "cpu_ms": 15.625,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 2,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 5.499999999999616,
+          "wall_ms": 16.675100006978028,
+          "cpu_ms": 15.625,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 2,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 5.519999999999614,
+          "wall_ms": 17.048499998054467,
+          "cpu_ms": 15.625,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 2,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 5.539999999999612,
+          "wall_ms": 15.458699999726377,
+          "cpu_ms": 15.625,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 2,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 5.55999999999961,
+          "wall_ms": 19.419699994614348,
+          "cpu_ms": 15.625,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 2,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 5.5799999999996075,
+          "wall_ms": 25.835899999947287,
+          "cpu_ms": 31.25,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 2,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 5.599999999999605,
+          "wall_ms": 28.67580000020098,
+          "cpu_ms": 31.25,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 2,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 5.619999999999603,
+          "wall_ms": 18.90399999683723,
+          "cpu_ms": 15.625,
+          "feasible": 1,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 2,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 5.639999999999601,
+          "wall_ms": 20.607000013114884,
+          "cpu_ms": 15.625,
+          "feasible": 0,
+          "overrun": 0,
+          "measured_overrun": 1,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 2,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 5.659999999999599,
+          "wall_ms": 17.611900009796955,
+          "cpu_ms": 15.625,
+          "feasible": 0,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 2,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 5.6799999999995965,
+          "wall_ms": 14.175600008456968,
+          "cpu_ms": 15.625,
+          "feasible": 0,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 2,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 5.699999999999594,
+          "wall_ms": 12.322700000368059,
+          "cpu_ms": 15.625,
+          "feasible": 0,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 2,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 5.719999999999592,
+          "wall_ms": 14.057100008358248,
+          "cpu_ms": 15.625,
+          "feasible": 0,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 2,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 5.73999999999959,
+          "wall_ms": 12.479400000302121,
+          "cpu_ms": 15.625,
+          "feasible": 0,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 2,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 5.759999999999588,
+          "wall_ms": 10.917999999946915,
+          "cpu_ms": 0.0,
+          "feasible": 0,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 2,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 5.7799999999995855,
+          "wall_ms": 13.146299999789335,
+          "cpu_ms": 15.625,
+          "feasible": 0,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 2,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 5.799999999999583,
+          "wall_ms": 15.930499997921288,
+          "cpu_ms": 15.625,
+          "feasible": 0,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 2,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 5.819999999999581,
+          "wall_ms": 13.442800001939759,
+          "cpu_ms": 0.0,
+          "feasible": 0,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        },
+        {
+          "seed": 44003,
+          "scenario": 2,
+          "kind": "long_arc",
+          "mode": "mpc_match",
+          "time_s": 5.839999999999579,
+          "wall_ms": 12.23740000568796,
+          "cpu_ms": 15.625,
+          "feasible": 0,
+          "overrun": 0,
+          "measured_overrun": 0,
+          "decision_source": "measured"
+        }
+      ],
+      "hand_contact_at_interval_end": false,
+      "ball_palm_offset_at_interval_end": [
+        0.4097743468393418,
+        -0.21240490654238892,
+        -0.9565164331302491
+      ],
+      "ball_velocity_at_interval_end": [
+        0.45185301906825903,
+        -0.18360627722978762,
+        -4.912987865725103e-16
+      ],
+      "physical_hold_without_admission_gate": false,
+      "preshape_trace": {
+        "observed_horizontal_speed_m_s": 0.8619608832529333,
+        "first_opposition_after_touch_s": null,
+        "opposed_steps_first_300ms": 0,
+        "first_loaded_groups": null,
+        "middle_joint_rad_at_first_touch": null,
+        "first_plan": {
+          "applied_s": 5.119999999999658,
+          "intercept_s": 5.9994949896979985,
+          "lead_s": 0.8794949896983404,
+          "observed_front_speed_m_s": 0.8619608832529333,
+          "mode": "arc",
+          "delivered_frames": 6,
+          "eligibility": "no_confirmed_front",
+          "pre_cue_state_sha256": "0cbf14784752e97a06387c9d563d4d8baae4a794c4cdb85fbdd4c05117577098",
+          "delivered_frames_sha256": "dda18c3dd9d0f1f450a7150448d86ef65f0edfc10c512e0941707e636d657d48",
+          "first_reference_sha256": "c99fdcaf59d51e5fdfcb5ebbf8d7cd034d46e83023e8da3c13eed0fa4b8e6f71"
+        },
+        "first_positive_increment_s": null,
+        "last_preshape_reference_rad": [
+          0.3,
+          0.3,
+          0.3
+        ],
+        "last_added_angle_rad": 0.0,
+        "tactile_geometry": {
+          "center_observations": 0,
+          "valid_contact_centers": 0,
+          "ik_requests": 0,
+          "ik_skipped_without_fresh_center": 0,
+          "ik_overruns": 0
+        }
+      }
+    }
+  ],
+  "cadence_failure": null,
+  "initial_state_sha256": "c843d4cab9004af9141ff008d085f60877bf0e28dfe0d815a1946007d24b0c78",
+  "unlaunched": []
+}

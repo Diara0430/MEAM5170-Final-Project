@@ -1,0 +1,6 @@
+scan_dino 1301/0 loss 2300 ms rel_at_loss mm [-28 -42 -50] escape dir [0. 0. 0.] groups_before ['palm'] long_axis@300 [ 0.25  0.36 -0.9 ] rel@300 [ -9 -42 -26]
+scan_dino 1301/4 loss 1886 ms rel_at_loss mm [-95 -33 -44] escape dir [-0.99 -0.11  0.01] groups_before ['palm', 'thumb'] long_axis@300 [0.3  0.94 0.16] rel@300 [-47 -10 -42]
+scan_dino 1301/5 loss 144 ms rel_at_loss mm [-42   0  28] escape dir [0.27 0.31 0.91] groups_before ['palm'] long_axis@300 [ 0.35 -0.93  0.13] rel@300 [-44  40 207]
+scan_dino 1301/7 loss 40 ms rel_at_loss mm [ 11 -42   8] escape dir [0.12 0.19 0.97] groups_before ['middle', 'palm', 'ring'] long_axis@300 [-0.93 -0.37  0.05] rel@300 [-14 157 290]
+scan_dino 1302/1 loss 188 ms rel_at_loss mm [-68 -94  26] escape dir [ 0.32 -0.3   0.9 ] groups_before ['palm'] long_axis@300 [-0.2  -0.86  0.48] rel@300 [ -55 -107   82]
+scan_dino 1302/2 loss 2124 ms rel_at_loss mm [ 38 -45  17] escape dir [0.91 0.2  0.35] groups_before ['middle', 'palm'] long_axis@300 [-0.13  0.91 -0.4 ] rel@300 [ -8 -40  -3]

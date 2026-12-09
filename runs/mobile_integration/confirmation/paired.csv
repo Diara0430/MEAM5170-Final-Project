@@ -1,0 +1,9 @@
+profile,baseline,candidate,outcome,pairs,baseline_only,candidate_only,p_exact
+calm,native,wind,held,36,0,0,1.0
+calm,native,wind,qualified,36,0,0,1.0
+steady,native,wind,held,36,4,6,0.75390625
+steady,native,wind,qualified,36,3,15,0.007537841796875
+gust,native,wind,held,36,6,8,0.79052734375
+gust,native,wind,qualified,36,5,4,1.0
+strong,native,wind,held,36,0,2,0.5
+strong,native,wind,qualified,36,0,2,0.5
