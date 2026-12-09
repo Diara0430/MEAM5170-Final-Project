@@ -1,0 +1,37 @@
+{
+  "team_head": "6ae58d2992092c9f00ea30d5d778b200ae0e4a68",
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "mujoco": "3.14.0",
+    "osqp": "1.1.3",
+    "matplotlib": "3.11.2"
+  },
+  "seeds": [
+    21041,
+    21042,
+    21044,
+    21045
+  ],
+  "cases": [
+    0,
+    1
+  ],
+  "profiles": [
+    "normal"
+  ],
+  "threads": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "source_sha256": {
+    "controllers/contact_phase_closure.py": "ce6656114efb1349e92f26b3a454138e1d059d323695798dd9bb6eefc10fd9ad",
+    "controllers/timing.py": "d318aab509aad51ec5266294a77c5db55c554480ace35f4e3e2f72cdf93ba421",
+    "experiments/matched_contact_phase.py": "b78bc7f196396c273c90779b9a3795344858fef88ad13378d165ec2606ac8edb",
+    "experiments/phase_loss_audit.py": "0f61bd7a8ae5efed79d68f6cfd636bdba4ad98c4b410032c025bd0d3f21e26a0"
+  },
+  "timing_note": "Ideal uses MEAM_TIMING=fixed: decision clock frozen, no timing misses, modelled planning latency retained; not evidence of real-time performance. Measured uses actual wall clock.",
+  "note": "Independent captures in each mode; first-contact match within each capture does not match all simulator and controller state."
+}

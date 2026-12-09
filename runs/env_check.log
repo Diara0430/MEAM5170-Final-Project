@@ -1,0 +1,8 @@
+gust ended 0.3 s before forecast: gated 5.1 mm, LS 3.0 mm
+
+steady 0.22 m/s^2, forecast 200 ms ahead: gated 4.9 mm, LS 14.2 mm
+    ~~~~^^
+  File "C:\Users\gaoqi\Documents\GitHub\MEAM5170-Final-Project\presentation\code\run_integration_tests.py", line 41, in main
+    raise AssertionError(f'Fixed-timing default-off regression mismatch for seed {seed}')
+AssertionError: Fixed-timing default-off regression mismatch for seed 18891
+Verified all four CSVs, including stable holds, seven-joint qualification and paired catch counts.

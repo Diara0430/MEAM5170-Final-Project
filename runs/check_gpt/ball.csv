@@ -1,0 +1,3 @@
+seed,case,scenario,shape,wind_profile,setting,contacted,held,qualified,first_contact_s,peak_accel,peak_speed,drift_mm,base_needed,base_first_request_s,base_max_displacement_mm,base_final_displacement_mm,predicted_crossing_s
+4001,0,0,,calm,realizable,1,1,1,0.9080000000000007,3.7971164439044927,0.7168381609868996,3.723803295043614,0,,0.0,0.0,0.9074151609529775
+4001,1,1,,calm,realizable,1,1,1,1.0740000000000007,3.7980412553434704,0.9821358711393171,22.26840111966812,0,,0.0,0.0,1.067497088432767

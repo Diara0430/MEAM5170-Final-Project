@@ -1,0 +1,625 @@
+{
+  "platform": "mobile",
+  "seed": 47111,
+  "policy": "k75-tactile",
+  "period_s": 2.5,
+  "terminal_screen": false,
+  "scheduled": 3,
+  "launchers": [
+    [
+      "arc",
+      [
+        -29.700070663769328,
+        0.7142824795896492,
+        0.4475720811334755,
+        0.92,
+        [
+          0.1333311214084218,
+          -0.21630862352023236,
+          0.07814474151773955
+        ]
+      ]
+    ],
+    [
+      "arc",
+      [
+        -78.53452924861658,
+        0.7665382885808503,
+        0.49913241772235273,
+        0.966,
+        [
+          0.4236826672133229,
+          -0.6779459847788871,
+          0.11089358376794223
+        ]
+      ]
+    ],
+    [
+      "arc",
+      [
+        3.4230495205140676,
+        0.9103276377763305,
+        0.12239269036846166,
+        1.026,
+        [
+          0.7235065574386167,
+          -0.08915576250608613,
+          -0.036035240609419775
+        ]
+      ]
+    ]
+  ],
+  "groups": [
+    "arc",
+    "arc",
+    "arc"
+  ],
+  "launcher_guard": null,
+  "legal_launcher_prefix": 3,
+  "world_launchers": [
+    [
+      -29.700070663769328,
+      [
+        1.1638278905532788,
+        -0.5852068349504805,
+        0.4475720811334755
+      ],
+      [
+        -0.6743998212119218,
+        0.3846719689459219,
+        5.115883798118656
+      ],
+      [
+        0.5433800550383108,
+        -0.23130862352023235,
+        0.993567975402638
+      ],
+      [
+        -0.6743998212119218,
+        0.3846719689459219,
+        -3.909316201881346
+      ]
+    ],
+    [
+      -78.53452924861658,
+      [
+        0.9861020486280787,
+        -1.4441877531213416,
+        0.49913241772235273
+      ],
+      [
+        -0.1577333828000692,
+        0.7776829900025409,
+        5.293779544441499
+      ],
+      [
+        0.8337316008432119,
+        -0.6929459847788871,
+        1.0263168176528406
+      ],
+      [
+        -0.1577333828000692,
+        0.7776829900025409,
+        -4.182680455558501
+      ]
+    ],
+    [
+      3.4230495205140676,
+      [
+        2.042259003097648,
+        -0.04980196479758406,
+        0.12239269036846166
+      ],
+      [
+        -0.8856759376502361,
+        -0.05297641102193182,
+        5.780152186069218
+      ],
+      [
+        1.1335554910685057,
+        -0.1041557625060861,
+        0.8793879932754787
+      ],
+      [
+        -0.8856759376502361,
+        -0.05297641102193182,
+        -4.284907813930783
+      ]
+    ]
+  ],
+  "material": {
+    "native_model_sha256": "75a4fc77b588d64e9b1a7a1f23a0cc4f14df8eb41bc0d1cf2ad2c06510c42d56",
+    "configured_model_sha256": "9bf2c6d4751e7e69c5e1d335197db08946a2c87327f2fc125024b340121a0d72",
+    "target_k_multiplier": 0.75,
+    "target_b_multiplier": 1.0,
+    "surfaces": [
+      {
+        "geom_id": 15,
+        "body": "hand/palm_lower",
+        "surface": "palm",
+        "geom_solref": [
+          0.02,
+          1.0
+        ]
+      },
+      {
+        "geom_id": 17,
+        "body": "hand/mcp_joint",
+        "surface": "finger",
+        "geom_solref": [
+          0.02,
+          1.3094010767585034
+        ]
+      },
+      {
+        "geom_id": 19,
+        "body": "hand/pip",
+        "surface": "finger",
+        "geom_solref": [
+          0.02,
+          1.3094010767585034
+        ]
+      },
+      {
+        "geom_id": 21,
+        "body": "hand/dip",
+        "surface": "finger",
+        "geom_solref": [
+          0.02,
+          1.3094010767585034
+        ]
+      },
+      {
+        "geom_id": 23,
+        "body": "hand/fingertip",
+        "surface": "tip",
+        "geom_solref": [
+          0.02,
+          1.3094010767585034
+        ]
+      },
+      {
+        "geom_id": 25,
+        "body": "hand/mcp_joint_2",
+        "surface": "finger",
+        "geom_solref": [
+          0.02,
+          1.3094010767585034
+        ]
+      },
+      {
+        "geom_id": 27,
+        "body": "hand/pip_2",
+        "surface": "finger",
+        "geom_solref": [
+          0.02,
+          1.3094010767585034
+        ]
+      },
+      {
+        "geom_id": 29,
+        "body": "hand/dip_2",
+        "surface": "finger",
+        "geom_solref": [
+          0.02,
+          1.3094010767585034
+        ]
+      },
+      {
+        "geom_id": 31,
+        "body": "hand/fingertip_2",
+        "surface": "tip",
+        "geom_solref": [
+          0.02,
+          1.3094010767585034
+        ]
+      },
+      {
+        "geom_id": 33,
+        "body": "hand/mcp_joint_3",
+        "surface": "finger",
+        "geom_solref": [
+          0.02,
+          1.3094010767585034
+        ]
+      },
+      {
+        "geom_id": 35,
+        "body": "hand/pip_3",
+        "surface": "finger",
+        "geom_solref": [
+          0.02,
+          1.3094010767585034
+        ]
+      },
+      {
+        "geom_id": 37,
+        "body": "hand/dip_3",
+        "surface": "finger",
+        "geom_solref": [
+          0.02,
+          1.3094010767585034
+        ]
+      },
+      {
+        "geom_id": 39,
+        "body": "hand/fingertip_3",
+        "surface": "tip",
+        "geom_solref": [
+          0.02,
+          1.3094010767585034
+        ]
+      },
+      {
+        "geom_id": 41,
+        "body": "hand/pip_4",
+        "surface": "finger",
+        "geom_solref": [
+          0.02,
+          1.3094010767585034
+        ]
+      },
+      {
+        "geom_id": 43,
+        "body": "hand/thumb_pip",
+        "surface": "finger",
+        "geom_solref": [
+          0.02,
+          1.3094010767585034
+        ]
+      },
+      {
+        "geom_id": 45,
+        "body": "hand/thumb_dip",
+        "surface": "finger",
+        "geom_solref": [
+          0.02,
+          1.3094010767585034
+        ]
+      },
+      {
+        "geom_id": 47,
+        "body": "hand/thumb_fingertip",
+        "surface": "tip",
+        "geom_solref": [
+          0.02,
+          1.3094010767585034
+        ]
+      }
+    ],
+    "projectile_geom_solref": [
+      0.02,
+      1.0
+    ],
+    "timestep_s": 0.002,
+    "mujoco_version": "3.14.0"
+  },
+  "timing": "fixed",
+  "wind_profile": "gust",
+  "wind_estimate": true,
+  "base_request": false,
+  "base_locked": false,
+  "predictive_contact": false,
+  "score": {
+    "scheduled": 3,
+    "launched": 2,
+    "observed": 2,
+    "touched": 2,
+    "held": 1,
+    "qualified": 0
+  },
+  "rows": [
+    {
+      "shot": 1,
+      "launch_s": 0.0,
+      "release_s": 1.6780000000000008,
+      "heading_deg": -29.700070663769328,
+      "launch": [
+        1.1638278905532788,
+        -0.5852068349504805,
+        0.4475720811334755
+      ],
+      "palm_at_launch": [
+        0.4100489336298889,
+        -0.014999999999999979,
+        0.9154232338848984
+      ],
+      "arm_q_at_launch": [
+        0.0,
+        0.4,
+        0.0,
+        2.0,
+        0.0,
+        -1.29,
+        0.0
+      ],
+      "arm_peak_speed_at_launch_rad_s": 0.0,
+      "forecast_s": 0.08000000000000006,
+      "plan_s": 0.12000000000000009,
+      "first_observation_s": 0.0,
+      "last_observation_s": 0.06000000000000004,
+      "first_prediction_frames": 4,
+      "preplan_drift_m": 3.0400414297215058e-05,
+      "designed_point": [
+        0.5433800550383108,
+        -0.23130862352023235,
+        0.993567975402638
+      ],
+      "first_planned_point": [
+        0.5077836960280753,
+        -0.22699915651493202,
+        0.992
+      ],
+      "planned_point": [
+        0.5377560848383172,
+        -0.17207547859624597,
+        0.9920000000000001
+      ],
+      "inbound_at_plane": [
+        -0.6743998212119218,
+        0.3846719689459219,
+        -3.909316201881346
+      ],
+      "contact_s": 0.9060000000000007,
+      "close_s": 0.9080000000000007,
+      "peak_contact20_rad_s2": 8.537319376289105,
+      "actual_contact_palm": [
+        0.5411948099220543,
+        -0.17562082404784318,
+        1.011751074344734
+      ],
+      "actual_contact_ball": [
+        0.5420899435324913,
+        -0.1353906298579164,
+        1.0410584721725145
+      ],
+      "precontact_ball_velocity": [
+        -0.6955869803742067,
+        0.6127590527572122,
+        -3.7719762018813636
+      ],
+      "precontact_horizontal_speed_m_s": 0.9269923969494157,
+      "precontact_elevation_deg": -76.19274890552667,
+      "incoming_direction": "descending",
+      "precontact_movement_m": 0.2587194148509272,
+      "held": 0,
+      "qualified": 0,
+      "peak_accel": 8.537319376289105,
+      "peak_speed": 0.9407874753188166,
+      "margin": 0.4029651245317738,
+      "force_fraction": 0.6856485611931658,
+      "plans": 36,
+      "floor_before_next": true,
+      "detached_before_next": true,
+      "qp_overruns": 0,
+      "arm_deadline_misses": 0,
+      "missed_first_contact_command": 0,
+      "base_move_s": 0.10000000000000007,
+      "base_at_launch": [
+        0.0,
+        0.0
+      ],
+      "base_at_contact": [
+        0.2273076250950895,
+        -0.22321880720944176
+      ],
+      "base_travel_m": 0.3197587231217605,
+      "base_peak_speed_m_s": 0.8208234129528929,
+      "intercept_height_m": 1.02,
+      "observed_intercept_mode": "arc",
+      "hand_contact_at_interval_end": false,
+      "ball_palm_offset_at_interval_end": [
+        0.5859510502576549,
+        -0.6121090965762646,
+        -0.9774495318499298
+      ],
+      "ball_velocity_at_interval_end": [
+        0.40197338223239787,
+        -0.4133764305864159,
+        -1.478226926346148e-16
+      ],
+      "physical_hold_without_admission_gate": false,
+      "preshape_trace": {
+        "observed_horizontal_speed_m_s": 0.805253227344961,
+        "first_opposition_after_touch_s": null,
+        "opposed_steps_first_300ms": 0,
+        "first_loaded_groups": [
+          3
+        ],
+        "middle_joint_rad_at_first_touch": [
+          0.27975292307461463,
+          0.2797564213786104,
+          0.27975991978936937
+        ],
+        "first_plan": {
+          "applied_s": 0.12000000000000009,
+          "intercept_s": 0.4900000000000001,
+          "lead_s": 0.37,
+          "observed_front_speed_m_s": 0.805253227344961,
+          "mode": "arc",
+          "delivered_frames": 6,
+          "eligibility": "no_confirmed_front",
+          "pre_cue_state_sha256": "e35f9f579a993e18b220049d3ac2a40734b23b20ecd614ec8cf179fce7f2e28c",
+          "delivered_frames_sha256": "597c351675b34a8a4fe593ec4539ad174951174156eaaa84394ab780ca5254d5",
+          "first_reference_sha256": "4213dcae81da6e781240854fe5c70fd92ab1e9f759c6e8515ebd3fa514b01ff1"
+        },
+        "first_positive_increment_s": null,
+        "last_preshape_reference_rad": [
+          0.3,
+          0.3,
+          0.3
+        ],
+        "last_added_angle_rad": 0.0,
+        "tactile_geometry": {
+          "center_observations": 797,
+          "valid_contact_centers": 46,
+          "ik_requests": 24,
+          "ik_skipped_without_fresh_center": 24,
+          "ik_overruns": 0
+        }
+      }
+    },
+    {
+      "shot": 2,
+      "launch_s": 2.5,
+      "release_s": 4.247999999999839,
+      "heading_deg": -78.53452924861658,
+      "launch": [
+        0.9861020486280787,
+        -1.4441877531213416,
+        0.49913241772235273
+      ],
+      "palm_at_launch": [
+        0.5532262035179524,
+        -0.12030432837707186,
+        1.0020823500074696
+      ],
+      "arm_q_at_launch": [
+        0.23409564672863484,
+        0.12457617770944028,
+        0.1119069050390854,
+        1.8560421702653966,
+        0.0741649240777293,
+        -1.068588381400798,
+        -0.3879443111343865
+      ],
+      "arm_peak_speed_at_launch_rad_s": 3.252102187113267e-05,
+      "forecast_s": 2.5799999999999375,
+      "plan_s": 2.619999999999933,
+      "first_observation_s": 2.4999999999999463,
+      "last_observation_s": 2.5599999999999397,
+      "first_prediction_frames": 4,
+      "preplan_drift_m": 4.192713106214464e-05,
+      "designed_point": [
+        0.8337316008432119,
+        -0.6929459847788871,
+        1.0263168176528406
+      ],
+      "first_planned_point": [
+        0.8278557393178234,
+        -0.6866909201751158,
+        0.9919999999999992
+      ],
+      "planned_point": [
+        0.7725919180862486,
+        -0.7011522362295189,
+        1.0059999999999998
+      ],
+      "inbound_at_plane": [
+        -0.1577333828000692,
+        0.7776829900025409,
+        -4.182680455558501
+      ],
+      "contact_s": 3.4759999999998388,
+      "close_s": 3.4779999999998386,
+      "peak_contact20_rad_s2": 17.600484522558308,
+      "actual_contact_palm": [
+        0.7699561931380435,
+        -0.6895068081657526,
+        1.0058890092937356
+      ],
+      "actual_contact_ball": [
+        0.7465944319503404,
+        -0.7008473269923408,
+        0.9768922250499765
+      ],
+      "precontact_ball_velocity": [
+        -0.31437405405209934,
+        0.7463819688582828,
+        -4.280780455558517
+      ],
+      "precontact_horizontal_speed_m_s": 0.8098870842888649,
+      "precontact_elevation_deg": -79.28675162428131,
+      "incoming_direction": "descending",
+      "precontact_movement_m": 0.6087581988646035,
+      "held": 1,
+      "qualified": 0,
+      "peak_accel": 17.600484522558308,
+      "peak_speed": 0.9886069386703276,
+      "margin": 0.5112893495604356,
+      "force_fraction": 0.6454610970479325,
+      "plans": 33,
+      "floor_before_next": false,
+      "detached_before_next": false,
+      "qp_overruns": 0,
+      "arm_deadline_misses": 0,
+      "missed_first_contact_command": 0,
+      "base_move_s": 2.5999999999999353,
+      "base_at_launch": [
+        0.22897989982982508,
+        -0.22133969822431995
+      ],
+      "base_at_contact": [
+        0.5095546646301153,
+        -0.6664131799216468
+      ],
+      "base_travel_m": 0.5261147737495475,
+      "base_peak_speed_m_s": 1.265426514781049,
+      "intercept_height_m": 1.02,
+      "observed_intercept_mode": "arc",
+      "hand_contact_at_interval_end": true,
+      "ball_palm_offset_at_interval_end": [
+        -0.06261362272793414,
+        -0.0016356789369686986,
+        -0.06396325900016153
+      ],
+      "ball_velocity_at_interval_end": [
+        -0.009033440439269954,
+        -0.002546771155099873,
+        -0.003771307698834533
+      ],
+      "release_tip_start_s": 4.327999999999745,
+      "release_tip_joint6_target_rad": -1.181679799846545,
+      "release_tip_joint6_delta_rad": 0.24,
+      "physical_hold_without_admission_gate": true,
+      "preshape_trace": {
+        "observed_horizontal_speed_m_s": 0.8149319901247277,
+        "first_opposition_after_touch_s": null,
+        "opposed_steps_first_300ms": 0,
+        "first_loaded_groups": [
+          2
+        ],
+        "middle_joint_rad_at_first_touch": [
+          0.2897641152094061,
+          0.2897590656501653,
+          0.2897549131898984
+        ],
+        "first_plan": {
+          "applied_s": 2.619999999999933,
+          "intercept_s": 2.9899999999999354,
+          "lead_s": 0.3700000000000023,
+          "observed_front_speed_m_s": 0.8149319901247277,
+          "mode": "arc",
+          "delivered_frames": 6,
+          "eligibility": "no_confirmed_front",
+          "pre_cue_state_sha256": "bc3620ef08c3d4706d869b2c446cac75bb35ff9564bf5f332287e85f774af060",
+          "delivered_frames_sha256": "47f0ecd5ade406e25e8397b27e2b8f21f084866f52cee8f39993abf21f38d691",
+          "first_reference_sha256": "8ef31a9fda1ca846dd9513f4f848c0ef044685587451292a7f4fb6d89a3b7a24"
+        },
+        "first_positive_increment_s": null,
+        "last_preshape_reference_rad": [
+          0.3,
+          0.3,
+          0.3
+        ],
+        "last_added_angle_rad": 0.0,
+        "tactile_geometry": {
+          "center_observations": 762,
+          "valid_contact_centers": 347,
+          "ik_requests": 10,
+          "ik_skipped_without_fresh_center": 6,
+          "ik_overruns": 0
+        }
+      }
+    }
+  ],
+  "cadence_failure": "Ball 2 did not leave the hand before the next launch",
+  "initial_state_sha256": "c843d4cab9004af9141ff008d085f60877bf0e28dfe0d815a1946007d24b0c78",
+  "unlaunched": [
+    {
+      "shot": 3,
+      "scheduled_s": 5.0,
+      "reason": "physical_cadence_stopped"
+    }
+  ]
+}

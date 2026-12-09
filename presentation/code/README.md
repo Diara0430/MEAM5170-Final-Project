@@ -13,6 +13,25 @@ python run.py shape --object can --seed 21041 --cases 0 1 --output results/can.j
 
 The fixed and mobile demos use 2.5 s launch slots. Removing `--shots 1` runs the full sequence. The `dual` demo uses two independent cart-mounted arms, delayed ball tracks, and arrival-margin assignment. Add `--plan-only` to inspect a demo's seeded launch sequence before running physics.
 
+## Reproducible demonstration timing
+
+For the fixed-ball, single-cart and shape demos, `--timing fixed` makes the decision clock
+deterministic; `--timing measured` is the original default. `--fast-demo` enables optional
+solver-setup and probe-allocation optimizations. For example:
+
+```sh
+python run.py fixed --seed 16821 --shots 1 --timing fixed --fast-demo --output results/fixed.json
+python run.py shape --object box --seed 21041 --cases 0 --timing fixed --fast-demo --output results/box.json
+```
+
+Fixed timing is suitable for repeatable recording, but assumes the controller meets deadlines and
+does not demonstrate real-time hardware performance. For an explicit per-call timing diagnostic,
+add `--profile-times` under fixed timing. The dual-cart mode is not covered by this timing option.
+Only the documented default one-shot ball and box fixtures were checked for repeatability; other
+policies can contain additional deadline-aware components and need separate validation.
+See [the timing experiment](../../results/demo_timing_optimization/README.md) for fixed-clock
+equivalence checks, measured-deadline outcomes and hardware/software assumptions.
+
 ## The 234-slot single-cart comparison
 
 ```sh

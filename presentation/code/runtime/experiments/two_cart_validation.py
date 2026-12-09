@@ -11,7 +11,7 @@ import numpy as np
 from experiments.dual_burst_validation import (
     EPS, GRAVITY, PHYSICS_STEP_S, _overlapping_holds, audit, counts, launch_summary,
 )
-from experiments.learned_velocity_match import ROOT
+from experiments.run_paths import ROOT
 from experiments.two_cart_catch import run_two_cart
 from experiments.two_cart_launches import EVAL_SEEDS, make_episode
 

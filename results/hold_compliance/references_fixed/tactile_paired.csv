@@ -1,0 +1,5 @@
+group,config,outcome,n,baseline_only,candidate_only,p_exact
+dev,hold_tactile_reference,held,384,0,0,1.0
+dev,hold_tactile_reference,qualified,384,0,0,1.0
+original,hold_tactile_reference,held,192,1,0,1.0
+original,hold_tactile_reference,qualified,192,1,0,1.0

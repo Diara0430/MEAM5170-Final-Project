@@ -22,7 +22,7 @@ def trial(model, seed, case, p, v, preview, tracker_factory=ContactPreviewFilter
           planner_factory=CatchingMPC, record_frame=None, observer_factory=BallObserver,
           launch_rotation=None, approach=None, heights=None, velocity_selection=None,
           hand_controller_factory=SphereCageClosure, contact_detection_delay=0.,
-          post_contact_object="truth", follow_through=None):
+          post_contact_object="truth", follow_through=None, contact_prediction_observer=None):
     observer = observer_factory(model.opt.gravity, np.random.SeedSequence([seed, case, 93]))
     tracker = tracker_factory(model, observer, preview)
     impact = ImpactMeasurement(model)
@@ -70,7 +70,7 @@ def trial(model, seed, case, p, v, preview, tracker_factory=ContactPreviewFilter
         observer=observer, height_offsets=STRATEGIES["seven_heights"] if heights is None else heights,
         launch_rotation=launch_rotation, velocity_selection=velocity_selection, step_observer=touch, frame_observer=flight,
         planner_factory=planner_factory, contact_detection_delay=contact_detection_delay,
-        post_contact_object=post_contact_object)
+        post_contact_object=post_contact_object, contact_prediction_observer=contact_prediction_observer)
     times = tracker.near_times_ms
     result.update(policy="projected_contact" if preview else "robot_only",
                   peak_contact20_accel=peak_20 if tracker.touched else None,

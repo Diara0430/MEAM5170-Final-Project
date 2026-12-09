@@ -41,6 +41,9 @@ from controllers.follow_through import FollowThrough
 from controllers.rigid_rotation import InPalmShift
 from controllers.hand import LeapHand
 from controllers.lead_closure import LeadClosure
+from controllers.hold_compliance import HoldComplianceClosure
+from controllers.hold_force_cap import HoldForceCapClosure
+from controllers.hold_tactile_reference import HoldTactileReference
 from experiments import shape_catch
 from experiments.intercept_tracking import initial
 from experiments.observed_long_arc import capture_center, throws
@@ -53,6 +56,12 @@ assert sorted(DEV + TEST) == sorted(SCANNED_SHAPES)
 
 CONFIGS = {
     "realizable": dict(hand=partial(blind(LeadClosure)), delay=.020, after="predictive"),
+    **{f"hold_g{int(scale*100)}_t{int(delay*1000)}":
+       dict(hand=partial(blind(HoldComplianceClosure), hold_delay=delay, gain_scale=scale), delay=.020, after="predictive")
+       for scale in (.5, .75) for delay in (.15, .30)},
+    "hold_cap": dict(hand=partial(blind(HoldForceCapClosure)), delay=.020, after="predictive"),
+    "tactile_reference_base": dict(hand=partial(LeadClosure), delay=0., after="truth"),
+    "hold_tactile_reference": dict(hand=partial(HoldTactileReference, upper_bound=True), delay=0., after="truth"),
     # Size-adaptive aperture (controllers/aperture_closure.py), designed on DEV objects only.
     "aperture": dict(hand=partial(blind(ApertureClosure)), delay=.020, after="predictive"),
     "aperture_index": dict(hand=partial(blind(ApertureClosure), fingers=("index",)), delay=.020, after="predictive"),
@@ -101,7 +110,7 @@ HOLD = .30
 class Diagnostics:
     """Observer only: reads the simulator state after each physics step; never feeds control."""
 
-    def __init__(self, model):
+    def __init__(self, model, *, per_group=False):
         hand = LeapHand(model)
         self.closed = hand.closed
         self.qadr = np.array([model.jnt_qposadr[model.actuator_trnid[a, 0]] for a in hand.ids])
@@ -123,6 +132,9 @@ class Diagnostics:
         self.contact = None
         self.impact = 0.
         self.loads, self.palm_share, self.loaded_groups, self.speeds = [], [], [], []
+        self.group_loads = [[] for _ in GROUPS]
+        self.group_ratios = [[] for _ in GROUPS]
+        self.per_group = per_group
         self.flex = None
         self.previous = None
 
@@ -132,6 +144,7 @@ class Diagnostics:
             return
         now = float(data.time)
         load = np.zeros(5)
+        ratio = np.full(5, np.nan) if self.per_group else None
         for i, c in enumerate(data.contact):
             if self.projectile not in (c.geom1, c.geom2) or c.efc_address < 0:
                 continue
@@ -140,6 +153,9 @@ class Diagnostics:
                 continue
             mujoco.mj_contactForce(model, data, i, self.wrench)
             load[group] += max(0., self.wrench[0])
+            if self.per_group and self.wrench[0] >= .1 and c.friction[0] > 0.:
+                value = float(np.hypot(self.wrench[1], self.wrench[2]) / (c.friction[0] * self.wrench[0]))
+                ratio[group] = value if not np.isfinite(ratio[group]) else max(ratio[group], value)
         palm = data.body("hand/palm_lower")
         rel = palm.xmat.reshape(3, 3).T @ (data.body("projectile").xpos - palm.xpos)
         if now - onset < .1:
@@ -148,6 +164,11 @@ class Diagnostics:
             q = data.qpos[self.qadr]
             self.flex = [float(q[4*f:4*f+4].sum() / self.closed[4*f:4*f+4].sum()) for f in range(4)]
         if now - onset >= HOLD and load.sum() > 0:
+            if self.per_group:
+                for group in range(len(GROUPS)):
+                    self.group_loads[group].append(float(load[group]))
+                    if np.isfinite(ratio[group]):
+                        self.group_ratios[group].append(float(ratio[group]))
             self.loads.append(load.sum())
             self.palm_share.append(load[4] / load.sum())
             self.loaded_groups.append(int((load > .1).sum()))
@@ -164,6 +185,10 @@ class Diagnostics:
                    hold_slip_p90_mm_s=float(np.percentile(self.speeds, 90)) if self.speeds else None)
         for name, value in zip(GROUPS[:4], self.flex or [None] * 4):
             out[f"flex_{name}"] = value
+        if self.per_group:
+            for group, name in enumerate(GROUPS):
+                out[f"hold_{name}_normal_N"] = med(self.group_loads[group])
+                out[f"hold_{name}_friction_ratio"] = med(self.group_ratios[group])
         return out
 
 
@@ -186,9 +211,9 @@ KEEP = ("seed", "scenario", "accepted", "contacted", "held", "qualified", "first
         "median_support_shift_mm")
 
 
-def run(model, seed, case, p, v, shape, config):
+def run(model, seed, case, p, v, shape, config, *, per_group=False):
     spec = CONFIGS[config]
-    diag = Diagnostics(model)
+    diag = Diagnostics(model, per_group=per_group)
     floor_ms = [None]
 
     def record(m, d, info, *rest):

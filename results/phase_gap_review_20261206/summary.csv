@@ -1,0 +1,9 @@
+timing,policy,n,strict_held,hypothetical_4ms,hypothetical_20ms,drift_over25,runs_with_gap
+ideal,original,8,8,8,8,0,0
+ideal,original_repeat,8,8,8,8,0,0
+ideal,shadow,8,8,8,8,0,0
+ideal,active,8,7,8,8,0,1
+measured,original,8,7,7,7,1,0
+measured,original_repeat,8,7,7,7,1,0
+measured,shadow,8,7,7,7,1,0
+measured,active,8,7,7,7,1,0

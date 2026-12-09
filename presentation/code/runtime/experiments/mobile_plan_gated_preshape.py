@@ -14,7 +14,7 @@ import numpy as np
 from controllers.release_reset import ReleaseReset
 from experiments.continuous_front_catch import CadenceViolation, run_observed_sequence
 from experiments.fast_retention_catch import FastPreshape, GATE_M_S, MobileCaptureTrace, PRESHAPE_RAD
-from experiments.learned_velocity_match import ROOT
+from experiments.run_paths import ROOT
 from experiments.mixed_mobile_observed_catch import MixedBase, MixedCatchMPC, prepare_sequence, short_launch
 from experiments.single_arm_mobile_release import RELEASE_DELAYS_S, ReleaseTrace
 from experiments.single_arm_paired_validation import CAMERA_LATENCY_S, PERIODS, fresh_tape

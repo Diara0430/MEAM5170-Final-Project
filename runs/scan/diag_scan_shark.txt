@@ -1,0 +1,6 @@
+scan_shark 1301/0 loss 362 ms rel_at_loss mm [ 15 -48  12] escape dir [-0.05 -0.04  1.  ] groups_before ['middle', 'palm', 'ring'] long_axis@300 [-0.96  0.25  0.12] rel@300 [ 14 -44 -15]
+scan_shark 1301/1 loss 2300 ms rel_at_loss mm [-38 -47 -47] escape dir [0. 0. 0.] groups_before ['middle', 'palm'] long_axis@300 [ 0.11  0.83 -0.55] rel@300 [-37 -60 -52]
+scan_shark 1301/4 loss 2300 ms rel_at_loss mm [-29 -19 -43] escape dir [0. 0. 0.] groups_before ['palm'] long_axis@300 [ 0.56 -0.22  0.8 ] rel@300 [-25 -21 -42]
+scan_shark 1301/5 loss 10 ms rel_at_loss mm [-119  -28  -13] escape dir [-0.37  0.42  0.83] groups_before ['palm'] long_axis@300 [ 0.6  -0.38 -0.71] rel@300 [-519  426  725]
+scan_shark 1302/1 loss 730 ms rel_at_loss mm [-10 -92  35] escape dir [0.21 0.24 0.95] groups_before ['palm'] long_axis@300 [-0.92 -0.39  0.05] rel@300 [-27 -92  18]
+scan_shark 1302/6 loss 2300 ms rel_at_loss mm [-40 -47 -46] escape dir [0. 0. 0.] groups_before ['middle', 'palm'] long_axis@300 [-0.42 -0.35  0.84] rel@300 [-30 -59 -52]

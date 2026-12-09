@@ -9,6 +9,7 @@ import numpy as np
 
 from controllers.contact_closure import ContactClosure
 from controllers.sphere_cage import SphereCageClosure
+from controllers import timing
 
 
 MIN_LOAD_N = .02  # ContactClosure's existing load threshold.
@@ -138,7 +139,8 @@ class TactileSphereMixin:
         goal, info = super().plan(model, proxy)
         wall = perf_counter() - start
         info.update(tactile_center_status='estimated', tactile_center_age_ms=1000. * (now - estimate.available_s),
-                    plan_ms=1000. * wall, plan_overrun=int(info['plan_overrun'] or wall > self.cage_config.period_s))
+                    plan_ms=1000. * wall, plan_overrun=int(info['plan_overrun'] or (
+                        timing.mode() != 'fixed' and wall > self.cage_config.period_s)))
         self._ik_timed_out += info['plan_overrun']
         return (None if info['plan_overrun'] else goal), info
 

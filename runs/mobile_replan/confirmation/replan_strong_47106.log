@@ -1,0 +1,15 @@
+{
+  "platform": "mobile",
+  "policy": "k75-tactile",
+  "seed": 47106,
+  "terminal_screen": false,
+  "scheduled": 3,
+  "score": {
+    "scheduled": 3,
+    "launched": 3,
+    "observed": 3,
+    "touched": 2,
+    "held": 1,
+    "qualified": 1
+  }
+}

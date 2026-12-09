@@ -8,9 +8,10 @@ import mujoco
 import numpy as np
 
 from controllers.catch_approach import CatchApproach
+from controllers import timing
 from controllers.catching_mpc import AccelerationReference
 from experiments.continuous_front_catch import CadenceViolation, home_data, run_observed_sequence
-from experiments.learned_velocity_match import ROOT
+from experiments.run_paths import ROOT
 from experiments.mobile_observed_catch import MobileCatchMPC, ObservedBase
 from experiments.observed_long_arc import capture_center
 from experiments.wide_observed_catch import READY_POSTURE, launch_conditions, lower_palm_for_release
@@ -72,7 +73,7 @@ class IntegratedCatchMPC(MobileCatchMPC):
     def solve(self, data, p, v, now, previous, durations=None):
         start = time.perf_counter()
         plan, info = super().solve(data, p, v, now, previous, durations)
-        if plan is not None or self.base.goal is None or not durations or info["wall_s"] > .014:
+        if plan is not None or self.base.goal is None or not durations or (timing.mode() != 'fixed' and info["wall_s"] > .014):
             return plan, info
 
         hit = self.observer.estimate.descending_crossing(self.base.intercept_height)

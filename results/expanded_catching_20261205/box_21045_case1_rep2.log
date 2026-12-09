@@ -1,0 +1,17 @@
+STDOUT
+{
+  "platform": "shape",
+  "policy": "pose",
+  "seed": 21045,
+  "scheduled": 1,
+  "score": {
+    "scheduled": 1,
+    "launched": 1,
+    "observed": 1,
+    "touched": 1,
+    "held": 1,
+    "qualified": 0
+  }
+}
+
+STDERR

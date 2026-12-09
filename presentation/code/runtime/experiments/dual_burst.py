@@ -21,7 +21,7 @@ from experiments.dual_burst_dispatch import SharedCart, dispatch
 from experiments.dual_burst_launches import BurstLaunch, DEMO_SEED, make_episode
 from experiments.fast_retention_catch import FastPreshape
 from experiments.integrated_observed_catch import OFFSETS
-from experiments.learned_velocity_match import ROOT
+from experiments.run_paths import ROOT
 from experiments.mixed_mobile_observed_catch import MixedBase, MixedCatchMPC
 from experiments.rolling_success import StudyTrack
 from experiments.wide_observed_catch import READY_POSTURE, lower_palm_for_release

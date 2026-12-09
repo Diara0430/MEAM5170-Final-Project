@@ -1,0 +1,7 @@
+wind,outcome,n,baseline_only,candidate_only,p_exact
+calm,held,48,0,1,1.0
+calm,qualified,48,0,1,1.0
+steady,held,48,0,0,1.0
+steady,qualified,48,0,0,1.0
+gust,held,48,0,0,1.0
+gust,qualified,48,0,0,1.0

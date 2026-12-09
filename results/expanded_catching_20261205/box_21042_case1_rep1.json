@@ -1,0 +1,133 @@
+{
+  "platform": "shape",
+  "object": "box",
+  "seed": 21042,
+  "policy": "pose",
+  "profile": "normal",
+  "scheduled": 1,
+  "launchers": [
+    {
+      "case": 1,
+      "position_m": [
+        1.3452985593997788,
+        0.3786008563748047,
+        0.9061832155364473
+      ],
+      "velocity_m_s": [
+        -0.8996780363251539,
+        -0.36876122974404857,
+        5.0451815921757115
+      ],
+      "quaternion_wxyz": [
+        0.16330600256913247,
+        -0.5901279860231194,
+        -0.6252931029587411,
+        0.48382708174451816
+      ],
+      "angular_velocity_rad_s": [
+        0.25125836679862124,
+        1.9663869262091893,
+        -0.2649371426343725
+      ]
+    }
+  ],
+  "material": null,
+  "score": {
+    "scheduled": 1,
+    "launched": 1,
+    "observed": 1,
+    "touched": 1,
+    "held": 1,
+    "qualified": 1
+  },
+  "rows": [
+    {
+      "close_reason": "contact",
+      "close_minus_contact_ms": 2.0000000000000018,
+      "last_target_fraction": 0.3,
+      "last_predicted_speed": 5.402383909224967,
+      "measured_fraction": 0.07607659470564733,
+      "actual_tilt_deg": 1.502756835211926,
+      "contact_ball_speed": 5.441001200407902,
+      "physical_hold": 1,
+      "first_application_s": 0.18000000000000013,
+      "first_selected_s": 1.0542410642725495,
+      "first_planned_height_offset_m": 4.440892098500626e-16,
+      "seed": 21042,
+      "scenario": 1,
+      "kind": "long_arc",
+      "mode": "mpc_match",
+      "accepted": 1,
+      "contacted": 1,
+      "held": 1,
+      "qualified": 1,
+      "first_contact_s": 1.0600000000000007,
+      "close_s": 1.0620000000000007,
+      "precontact_ball_velocity": [
+        -0.8996780363251539,
+        -0.36876122974404857,
+        -5.353418407824294
+      ],
+      "first_normal_relative_speed_m_s": 3.7855743545454605,
+      "peak_normal_first100ms_N": 613.3171870316586,
+      "normal_impulse_first100ms_Ns": 46.34724316418102,
+      "drift_mm": 21.007127729745925,
+      "peak_speed": 0.9824531188682163,
+      "peak_accel": 3.736491642738704,
+      "force_fraction": 0.6604569489740197,
+      "joint_margin_rad": 0.016610259175000808,
+      "stop_fallbacks": 0,
+      "qp_calls": 45,
+      "qp_overruns": 4,
+      "plans_applied": 35,
+      "policy": "track_reserve_edge",
+      "peak_contact20_accel": 3.7246760640696763,
+      "impulse20_Ns": 0.2879358746599669,
+      "impact20_peak_N": 31.863326482679287,
+      "near_steps": 13,
+      "onset_in_preview_region": 1,
+      "peak_flight_accel": 3.736491642738704,
+      "near_overruns": 0,
+      "near_p95_ms": 1.0892799997236575,
+      "last_near_step_ms": 0.6868999989819713,
+      "onset_poststep_error_mm": 1.802748058855257,
+      "deadline_misses": 0,
+      "command_count": 1680,
+      "onset_deadline_missed": 0,
+      "profile": "normal",
+      "camera_max_ms": 0.12939999578520656,
+      "offset_trials": 0,
+      "offset_deliveries": 0,
+      "first_offset_s": null,
+      "first_parts": "hand/mcp_joint_2|hand/mcp_joint_3|hand/palm_lower|hand/pip_2",
+      "first_dominant": "hand/pip_2",
+      "peak_axis": 6,
+      "peak_ms": 4.0,
+      "breach_axes": "",
+      "breach_ms": null,
+      "breach_dominant": "",
+      "trace_peak": 3.7246760640696763,
+      "palm_travel_mm": 45.44531286747541,
+      "onset_pose_error_deg": 1.8958257670594063,
+      "forecast_100ms_error_deg": 3.4079200817567323,
+      "forecast_100ms_position_mm": 1.5841312646118726,
+      "hold_rotation_deg": 17.033667679235542,
+      "shape": "box",
+      "method": "pose",
+      "grasp": "original",
+      "box_width_mm": null,
+      "slip_steps": 0,
+      "spin_rad_s": 2.0,
+      "launch_q0": 0.16330600256913247,
+      "launch_q1": -0.5901279860231194,
+      "launch_q2": -0.6252931029587411,
+      "launch_q3": 0.48382708174451816,
+      "camera": {
+        "forecast_s": 0.16000000000000011,
+        "first_observed_s": 0.0,
+        "last_observed_s": 0.1400000000000001,
+        "latency_s": 0.02
+      }
+    }
+  ]
+}

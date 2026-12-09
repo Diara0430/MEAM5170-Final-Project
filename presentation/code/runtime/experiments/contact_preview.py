@@ -25,7 +25,7 @@ def trial(model, seed, case, p, v, preview, tracker_factory=ContactPreviewFilter
           initial_arm_q=None, horizontal_approach=None, continuous_state=None, release_after=None, intercept_origin=None,
           release_motion=None, base_controller=None, release_dwell=None, release_motion_delay=.16, release_reset=None,
           early_release_motion=None, arm_acceleration_observer=None, observed_tactile_fallback=None,
-          visual_brake_factory=None):
+          visual_brake_factory=None, contact_detection_delay=0., post_contact_object='truth', record_solver_times=False):
     observer = observer_factory(model.opt.gravity, np.random.SeedSequence([seed, case, 93]))
     tracker = tracker_factory(model, observer, preview)
     impact = ImpactMeasurement(model)
@@ -55,13 +55,14 @@ def trial(model, seed, case, p, v, preview, tracker_factory=ContactPreviewFilter
                 precursor_ms = tracker.near_times_ms[-1]
         if not tracker.touched and hasattr(tracker, "deadline_misses"):
             tracker.onset_missed = int(tracker.last_missed)
-        tracker.touched = True
+        if t >= contact + contact_detection_delay - 1.e-10:
+            tracker.touched = True
         impact(model, data, t, contact, close, previous, ref)
         if t < contact + .020 - 1e-9:
             accel = (data.qvel[tracker.dofs]-previous[tracker.dofs]) / model.opt.timestep
             peak_20 = max(peak_20, float(np.max(np.abs(accel))))
 
-    result, _, _ = run_case(model, p, v, case, "long_arc", seed, "mpc_match",
+    result, solves, _ = run_case(model, p, v, case, "long_arc", seed, "mpc_match",
         tracker_factory=lambda m: tracker, hand_controller_factory=hand_controller_factory,
         mpc_acceleration_limit=3., follow_through=FollowThrough(), approach=approach if approach is not None else CatchApproach(fraction=.30),
         observer=observer, height_offsets=STRATEGIES["seven_heights"] if heights is None else heights,
@@ -72,7 +73,10 @@ def trial(model, seed, case, p, v, preview, tracker_factory=ContactPreviewFilter
         release_motion=release_motion, base_controller=base_controller, release_dwell=release_dwell,
         release_motion_delay=release_motion_delay, release_reset=release_reset,
         early_release_motion=early_release_motion, arm_acceleration_observer=arm_acceleration_observer,
-        observed_tactile_fallback=observed_tactile_fallback, visual_brake_factory=visual_brake_factory)
+        observed_tactile_fallback=observed_tactile_fallback, visual_brake_factory=visual_brake_factory,
+        contact_detection_delay=contact_detection_delay, post_contact_object=post_contact_object)
+    if record_solver_times:
+        result['solver_times'] = solves
     times = tracker.near_times_ms
     result.update(policy="projected_contact" if preview else "robot_only",
                   peak_contact20_accel=peak_20 if tracker.touched else None,

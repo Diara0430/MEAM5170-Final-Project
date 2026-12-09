@@ -102,7 +102,7 @@ def catch_ball(model, seed, case, start, velocity, duration, wind="calm", settin
 
 
 def catch_object(model, seed, case, start, velocity, shape, setting="realizable", *, camera="normal",
-                 base_radius=.15, record_frame=None):
+                 base_radius=.15, record_frame=None, object_policy="support"):
     """One irregular-object throw (no wind) with the final object controller."""
     s = SETTINGS[setting]
     log = BaseLog(capture_center(initial(model)), base_radius)
@@ -112,7 +112,9 @@ def catch_object(model, seed, case, start, velocity, shape, setting="realizable"
         if record_frame is not None:
             record_frame(m, d, info, *rest)
 
-    row = shape_catch.simulate(model, seed, case, start, velocity, camera, "support", shape=shape,
+    if object_policy not in ("support", "predictive_tight25"):
+        raise ValueError("Unknown object policy")
+    row = shape_catch.simulate(model, seed, case, start, velocity, camera, object_policy, shape=shape,
                                spins=(2., 5., 10.), hand_factory=blind(LeadClosure) if s["blind"] else LeadClosure,
                                grasp="early_close", contact_detection_delay=s["contact_detection_delay"],
                                post_contact_object=s["post_contact_object"], record_frame=record)
@@ -129,6 +131,7 @@ def main():
     parser.add_argument("--task", choices=("ball",) + OBJECTS, required=True)
     parser.add_argument("--wind", choices=WINDS, default="calm", help="ball only")
     parser.add_argument("--setting", choices=tuple(SETTINGS), default="realizable")
+    parser.add_argument("--object-policy", choices=("support", "predictive_tight25"), default="support")
     parser.add_argument("--camera", choices=("normal", "noisy"), default="normal")
     parser.add_argument("--seed", type=int, required=True)
     parser.add_argument("--cases", type=int, nargs="+", default=list(range(8)))
@@ -147,7 +150,7 @@ def main():
                              camera=args.camera, base_radius=args.base_radius)
         else:
             row = catch_object(model, args.seed, case, start, velocity, args.task, args.setting,
-                               camera=args.camera, base_radius=args.base_radius)
+                               camera=args.camera, base_radius=args.base_radius, object_policy=args.object_policy)
         row = {k: row.get(k) for k in KEEP}
         row["case"] = case
         rows.append(row)

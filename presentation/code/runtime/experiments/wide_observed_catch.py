@@ -45,7 +45,9 @@ class WideCatchMPC(TimingMPC):
             return intercept, info
 
         capture = capture_center(data)
-        gravity = self.model.opt.gravity
+        gravity = getattr(self, 'ball_acceleration', None)
+        if gravity is None:
+            gravity = self.model.opt.gravity
         candidates = []
         for duration in durations:
             if duration < .34:

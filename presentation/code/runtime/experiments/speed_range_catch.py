@@ -5,7 +5,7 @@ import json
 import numpy as np
 
 from experiments.continuous_front_catch import CadenceViolation
-from experiments.learned_velocity_match import ROOT
+from experiments.run_paths import ROOT
 from experiments.mixed_mobile_observed_catch import SHOTS as BASE_SHOTS
 from experiments.mixed_mobile_observed_catch import run_sequence
 

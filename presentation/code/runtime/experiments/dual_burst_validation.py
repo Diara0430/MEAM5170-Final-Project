@@ -10,7 +10,7 @@ import numpy as np
 
 from experiments.dual_burst import run_episode
 from experiments.dual_burst_launches import EVAL_SEEDS, make_episode
-from experiments.learned_velocity_match import ROOT
+from experiments.run_paths import ROOT
 
 
 GRAVITY = (0., 0., -9.81)

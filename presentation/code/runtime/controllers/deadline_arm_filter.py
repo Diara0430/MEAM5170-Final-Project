@@ -6,6 +6,7 @@ import numpy as np
 
 from controllers.arm_reference_tracker import ArmReferenceTracker
 from controllers.contact_preview import ContactPreviewFilter
+from controllers import timing
 
 
 class DeadlineArmFilter(ContactPreviewFilter):
@@ -24,13 +25,13 @@ class DeadlineArmFilter(ContactPreviewFilter):
         self.input_axes = np.eye(model.nv)[:, self.dofs]
 
     def command(self, data, plan, t, *, prior_wall_s=None):
-        tracker_start = time.perf_counter()
-        start = tracker_start if prior_wall_s is None else tracker_start - prior_wall_s
+        tracker_start = timing.clock()
+        start = tracker_start if prior_wall_s is None or timing.mode() == 'fixed' else tracker_start - prior_wall_s
         self.command_start = start
         last = data.ctrl[self.ids].copy()
         self.previous_control = last
         super().command(data, plan, t)
-        end = time.perf_counter()
+        end = timing.clock()
         self.last_missed = end-start > self.model.opt.timestep
         if prior_wall_s is not None:
             self.last_tracker_missed = end-tracker_start > self.model.opt.timestep
@@ -87,7 +88,7 @@ class DeadlineArmFilter(ContactPreviewFilter):
             self.mass[self.dofs, self.dofs] += dt*self.kd
             response = np.linalg.solve(self.mass, self.input_axes)[self.dofs]
             for _ in range(3):
-                if self.checked_handover and time.perf_counter() > self.command_start + .70 * dt:
+                if self.checked_handover and timing.clock() > self.command_start + .70 * dt:
                     break
                 desired = np.clip(np.clip(acceleration, -3., 3.), low, high)
                 correction = np.linalg.solve(response, desired-acceleration)
@@ -104,15 +105,15 @@ class DeadlineArmFilter(ContactPreviewFilter):
             # Preserve the best already verified torque while time remains. A change
             # of friction regime can invalidate the inertia-only approximation.
             deadline = self.command_start + .80 * dt
-            if self.last_torque is not None and time.perf_counter() < deadline:
+            if self.last_torque is not None and timing.clock() < deadline:
                 previous = np.clip(self.last_torque, lo, hi)
                 prev_acc, prev_error = predicted(previous)
                 if prev_error < error:
                     torque, acceleration, error = previous, prev_acc, prev_error
-            if error > 1e-4 and time.perf_counter() < deadline:
+            if error > 1e-4 and timing.clock() < deadline:
                 jac = np.zeros((7, 7))
                 for joint in range(7):
-                    if time.perf_counter() >= deadline:
+                    if timing.clock() >= deadline:
                         break
                     delta = min(c.difference_torque, hi[joint]-torque[joint])
                     if delta < 1e-6:
@@ -122,7 +123,7 @@ class DeadlineArmFilter(ContactPreviewFilter):
                         shifted[joint] += delta
                         jac[:, joint] = (predicted(shifted)[0] - acceleration) / delta
                 else:
-                    if time.perf_counter() < deadline:
+                    if timing.clock() < deadline:
                         target = np.clip(np.clip(acceleration, -3., 3.), low, high) - acceleration
                         correction = np.linalg.lstsq(jac, target, rcond=1e-4)[0]
                         candidate = np.clip(torque+correction, lo, hi)

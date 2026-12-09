@@ -1,0 +1,9 @@
+wind,outcome,n,baseline,guard,baseline_only,guard_only,p_unadjusted
+calm,held,36,20,7,13,0,0.000244140625
+calm,qualified,36,20,7,13,0,0.000244140625
+steady,held,36,6,1,5,0,0.0625
+steady,qualified,36,4,1,4,1,0.375
+gust,held,36,8,3,7,2,0.1796875
+gust,qualified,36,2,0,2,0,0.5
+strong,held,36,5,2,4,1,0.375
+strong,qualified,36,5,2,4,1,0.375

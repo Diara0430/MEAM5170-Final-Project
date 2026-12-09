@@ -1,0 +1,3 @@
+timing,captures,qp_calls,qp_actual_wall_over20,qp_decision_overruns,median_capture_p95_wall_ms
+ideal,8,358,36,0,20.86409499952424
+measured,8,358,35,35,21.607665002375143

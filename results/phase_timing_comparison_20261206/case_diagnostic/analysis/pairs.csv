@@ -1,0 +1,2 @@
+seed,case,profile,capture,original_held,shadow_held,active_held,repeat_held,original_first_stable_ms,active_first_stable_ms,original_last_load_ms,active_last_load_ms,active_floor_s,regression,shadow_disagrees,repeat_disagrees
+21041,1,normal,1,1,1,0,1,208.0,160.0,800.0,800.0,,1,0,0

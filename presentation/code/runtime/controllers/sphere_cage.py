@@ -38,6 +38,7 @@ class CageConfig:
 
 
 class SphereCageClosure(JointAwareClosure):
+    fast_demo = False
     def __init__(self,model,hand,cage_mode="preshape",cage_config=None):
         super().__init__(model,hand,"compliant")
         if cage_mode not in ("position","force","preshape","clearance"):raise ValueError("Unknown cage mode")
@@ -147,7 +148,12 @@ class SphereCageClosure(JointAwareClosure):
             a=np.vstack([np.eye(4)]+([np.array(constraints)] if constraints else []))
             lo=np.r_[low,limits];hi=np.r_[high,np.full(len(limits),np.inf)]
             if np.any(lo>hi):continue
-            solver=osqp.OSQP();solver.setup(P=sparse.csc_matrix(2.*matrix),q=2.*linear,A=sparse.csc_matrix(a),l=lo,u=hi,
+            if self.fast_demo:
+                from controllers.qp import new_solver
+                solver=new_solver()
+            else:
+                solver=osqp.OSQP()
+            solver.setup(P=sparse.csc_matrix(2.*matrix),q=2.*linear,A=sparse.csc_matrix(a),l=lo,u=hi,
                 verbose=False,polishing=False,eps_abs=1e-7,eps_rel=1e-7,max_iter=1500)
             result=solver.solve(raise_error=False)
             if result.info.status_val!=1:continue
@@ -168,9 +174,11 @@ class SphereCageClosure(JointAwareClosure):
                 if best is None or score<best[0]:best=(score,proposed.copy())
                 break
         wall=time.perf_counter()-start
-        info=dict(plan_called=1,plan_failed=int(best is None),plan_overrun=int(wall>c.period_s),
+        from controllers import timing
+        overrun = wall>c.period_s and timing.mode() != 'fixed'
+        info=dict(plan_called=1,plan_failed=int(best is None),plan_overrun=int(overrun),
             plan_ms=1000.*wall,gap_mm=1000.*smallest_gap,collision_rejections=rejected)
-        return None if best is None or wall>c.period_s else best[1],info
+        return None if best is None or overrun else best[1],info
 
     def command(self,model,data,elapsed):
         if self.index_start is None:self.index_start=self.shape[:4].copy()

@@ -1,0 +1,27 @@
+968 0 calm ls held 1 qualified 0 f200 mm 3.1
+968 0 steady ls held 1 qualified 0 f200 mm 13.1
+968 0 gust ls held 1 qualified 0 f200 mm 9.2
+968 1 calm ls held 1 qualified 0 f200 mm 4.5
+968 1 steady ls held 1 qualified 0 f200 mm 14.3
+968 1 gust ls held 1 qualified 0 f200 mm 4.5
+968 2 calm ls held 1 qualified 0 f200 mm 5.0
+968 2 steady ls held 1 qualified 0 f200 mm 16.2
+968 2 gust ls held 1 qualified 0 f200 mm 3.5
+968 3 calm ls held 0 qualified 0 f200 mm 2.3
+968 3 steady ls held 1 qualified 0 f200 mm 11.2
+968 3 gust ls held 0 qualified 0 f200 mm 2.3
+968 4 calm ls held 1 qualified 0 f200 mm 4.2
+968 4 steady ls held 1 qualified 0 f200 mm 14.0
+968 4 gust ls held 0 qualified 0 f200 mm 45.5
+968 5 calm ls held 1 qualified 0 f200 mm 3.3
+968 5 steady ls held 0 qualified 0 f200 mm 12.5
+968 5 gust ls held 1 qualified 0 f200 mm 3.2
+968 6 calm ls held 0 qualified 0 f200 mm 3.6
+968 6 steady ls held 1 qualified 0 f200 mm 10.1
+968 6 gust ls held 0 qualified 0 f200 mm None
+968 7 calm ls held 0 qualified 0 f200 mm 3.7
+968 7 steady ls held 1 qualified 0 f200 mm 18.1
+968 7 gust ls held 1 qualified 0 f200 mm 3.7
+calm    ls      held 5/8 qualified 0/8 f200 3.6833760277681815
+steady  ls      held 7/8 qualified 0/8 f200 13.53022291197469
+gust    ls      held 5/8 qualified 0/8 f200 3.6992097816585074
